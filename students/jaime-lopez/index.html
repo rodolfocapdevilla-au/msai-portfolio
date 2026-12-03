@@ -24,6 +24,9 @@
   .contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--blue);border-color:var(--blue);background:#fff}
   /* Hidden box for robots: pushed far off the screen so people never see it */
   .contact-form .trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+  .contact-form .form-status{margin:0 0 12px;color:var(--red);font-size:14px;font-weight:600}
+  .contact-form .form-status:empty{display:none}
+  .contact-form button:disabled{opacity:.6;cursor:default}
   .contact-form button{
     font:inherit;font-weight:600;color:#fff;background:var(--blue);border:0;
     border-radius:var(--r);padding:12px 24px;cursor:pointer;
@@ -108,8 +111,62 @@
           <label for="contact-website">Leave this box empty</label>
           <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
         </div>
+        <p class="form-status" role="alert"></p>
         <button type="submit">Send message</button>
       </form>
+      <script>
+        // Sends the form without leaving the page. When the message is sent, the form
+        // is replaced by a thank-you. Without JavaScript the form still works as a normal form.
+        (function () {
+          var form = document.querySelector(".contact-form");
+          if (!form || !window.fetch || !window.FormData) return;
+          var status = form.querySelector(".form-status");
+          var button = form.querySelector("button[type=submit]");
+          var failed = "Something went wrong. Please try again.";
+
+          form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            status.textContent = "";
+            button.disabled = true;
+
+            fetch(form.action, {
+              method: "POST",
+              body: new FormData(form),
+              headers: { Accept: "application/json" }
+            })
+              .then(function (response) {
+                return response.json().then(function (data) {
+                  return { ok: response.ok, data: data };
+                });
+              })
+              .then(function (result) {
+                if (result.ok) {
+                  var thanks = document.createElement("div");
+                  thanks.className = "contact-form";
+                  thanks.setAttribute("role", "status");
+                  var title = document.createElement("h3");
+                  title.textContent = "Thank you";
+                  var text = document.createElement("p");
+                  text.textContent = "Your message was sent.";
+                  thanks.appendChild(title);
+                  thanks.appendChild(text);
+                  form.replaceWith(thanks);
+                } else {
+                  // Show the Worker's reasons (empty box, too long...). For other errors, one simple line.
+                  var problems = result.data && result.data.problems;
+                  status.textContent = (problems && problems.length && result.data.message !== failed)
+                    ? problems.join(" ")
+                    : failed;
+                  button.disabled = false;
+                }
+              })
+              .catch(function () {
+                status.textContent = failed;
+                button.disabled = false;
+              });
+          });
+        })();
+      </script>
 
       <!-- ===== Thursday: fill these in ===== -->
       <h2 id="education">Education &amp; Experience</h2>

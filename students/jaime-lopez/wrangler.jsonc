@@ -3,6 +3,10 @@
   "name": "modulo-5",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
+  // Keep variables that were added in the Cloudflare dashboard (for example CONTACT_TO).
+  // Without this, "wrangler deploy" would delete them.
+  // Secrets (RESEND_API_KEY) are never deleted by a deploy and never go in this file.
+  "keep_vars": true,
   "assets": {
     // This folder (index.html, photo.jpg, resume.pdf and the project images) is the website.
     // Files and folders listed in .assetsignore are left out.
