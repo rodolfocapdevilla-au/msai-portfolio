@@ -1,0 +1,1 @@
+Santiago Morales Pava's professional vision is to combine artificial intelligence with his experience in petroleum engineering and operations to improve decision-making in the energy industry. He is interested in applying data-informed methods to practical industrial challenges, with attention to efficient operations and responsible use of technology.
