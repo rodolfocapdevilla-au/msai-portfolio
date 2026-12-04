@@ -115,6 +115,10 @@ async function chat(data, env) {
       generationConfig: { temperature: 0.2, maxOutputTokens: 1024 },
     }),
   });
+  if (!res.ok) {                                                     // Google's error goes to the private Cloudflare log (no key in it)
+    const detail = await res.clone().text().catch(() => "");
+    console.log(`Gemini error ${res.status} for model ${model}: ${detail.slice(0, 500)}`);
+  }
   if (res.status === 429) return reply(429, { error: DAILY_LIMIT });   // daily limit ran out
   if (!res.ok) return reply(502, { error: "Sorry, the assistant is not available right now. Please try again later." });
 
