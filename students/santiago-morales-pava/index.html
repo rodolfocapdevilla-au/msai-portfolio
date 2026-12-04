@@ -19,6 +19,14 @@
   html.on-github [data-hide-on-github] { display: none !important; }
   .write-me { margin: -8px 0 20px; }
 
+  /* intro video: plays only on click, kept short so it does not push the page down */
+  .intro-video { margin: 0 0 24px; }
+  .intro-video video {
+    display: block; max-height: 420px; max-width: 100%; width: auto; height: auto;
+    border-radius: var(--r, 10px); background: #000;
+  }
+  .intro-video figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft, #4A4A4A); }
+
   /* contact form */
   .contact-form { max-width: 560px; }
   .contact-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
@@ -138,6 +146,13 @@
 
     <!-- ================= MAIN COLUMN ================= -->
     <main>
+      <figure class="intro-video">
+        <video controls preload="none" playsinline poster="my_clip_poster.jpg" src="my_clip.mp4">
+          Your browser cannot play this video.
+        </video>
+        <figcaption>A 30-second highlight from my talk.</figcaption>
+      </figure>
+
       <!-- EDIT 1 — and here -->
       <h1>Santiago Morales Pava</h1>
       <p class="write-me only-on-github"><a href="https://santiago-morales-pava.santiagomoralespava.workers.dev">Write to me, or ask my assistant ›</a></p>
