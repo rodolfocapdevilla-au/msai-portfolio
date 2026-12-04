@@ -1,4 +1,6 @@
 // Cloudflare settings for Sunita Thapa's page.
+// Keys are NOT here: RESEND_API_KEY, CONTACT_TO and GEMINI_API_KEY
+// are Cloudflare secrets (Workers & Pages -> sunita-thapa -> Settings -> Variables and Secrets).
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "sunita-thapa",
@@ -8,5 +10,13 @@
     // This folder (index.html, photo.jpg, resume.pdf) is the website.
     // Files listed in .assetsignore are left out.
     "directory": "./"
+  },
+  // Lets src/index.js read my page and knowledge files as text (the chatbot's sources).
+  "rules": [
+    { "type": "Text", "globs": ["**/*.md", "**/*.html"], "fallthrough": true }
+  ],
+  "vars": {
+    // Which Gemini model answers the chatbot. Not secret.
+    "GEMINI_MODEL": "gemini-3.8-flash"
   }
 }
