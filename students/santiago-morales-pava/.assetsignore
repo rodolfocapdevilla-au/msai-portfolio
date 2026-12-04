@@ -1,0 +1,13 @@
+# Only the personal page and its public files may be served as static assets.
+wrangler.jsonc
+src/
+.assetsignore
+.gitignore
+.wrangler/
+finances/
+knowledge/
+*.md
+.dev.vars
+.env*
+node_modules/
+.DS_Store

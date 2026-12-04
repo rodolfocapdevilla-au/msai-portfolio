@@ -1,0 +1,6 @@
+# Keep personal financial notes and local Cloudflare files out of Git.
+finances/
+.wrangler/
+.dev.vars
+.env*
+node_modules/
