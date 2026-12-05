@@ -27,6 +27,50 @@
   .on-github-io .github-io-only { display: block; }
   .on-github-io .hide-on-github-io { display: none !important; }
   .assistant-link { margin: 4px 0 18px; font-weight: 600; }
+
+  /* Contact form */
+  .contact { margin-top: 40px; }
+  .contact-form { display: grid; gap: 8px; max-width: 560px; }
+  .contact-form label { font-weight: 600; margin-top: 6px; }
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%; box-sizing: border-box; padding: 12px 14px;
+    font: inherit; border: 1px solid var(--line, #d9dee7); border-radius: 8px; background: #fff;
+  }
+  .contact-form textarea { resize: vertical; }
+  .contact-form button {
+    justify-self: start; margin-top: 10px; padding: 12px 28px;
+    font: inherit; font-weight: 700; color: #fff; background: var(--blue, #1a6fe0);
+    border: 0; border-radius: 8px; cursor: pointer;
+  }
+  .contact-form button:hover { filter: brightness(0.92); }
+  .contact-form input.hp { position: absolute; left: -9999px; width: 1px; height: 1px; padding: 0; }
+
+  /* Chat box, bottom right corner */
+  .chat { position: fixed; right: 16px; bottom: 16px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .chat-toggle {
+    padding: 12px 22px; font: inherit; font-weight: 700; color: #fff; background: var(--blue, #1a6fe0);
+    border: 0; border-radius: 999px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  }
+  .chat-toggle:hover { filter: brightness(0.92); }
+  .chat-panel {
+    display: flex; flex-direction: column; width: min(360px, calc(100vw - 32px)); height: min(460px, calc(100vh - 110px));
+    background: #fff; border: 1px solid var(--line, #d9dee7); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0,0,0,.28);
+  }
+  .chat-panel[hidden] { display: none; }
+  .chat-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; color: #fff; background: var(--blue, #1a6fe0); }
+  .chat-close { font: inherit; font-size: 22px; line-height: 1; color: #fff; background: none; border: 0; cursor: pointer; padding: 0 4px; }
+  .chat-log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: #f6f8fb; }
+  .chat-msg { margin: 0; padding: 9px 12px; max-width: 85%; border-radius: 12px; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .chat-msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--line, #d9dee7); }
+  .chat-msg.me { align-self: flex-end; color: #fff; background: var(--blue, #1a6fe0); }
+  .chat-msg.error { color: #8a1f11; background: #fdecea; border-color: #f3c1ba; }
+  .chat-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line, #d9dee7); background: #fff; }
+  .chat-form input { flex: 1; min-width: 0; padding: 10px 12px; font: inherit; border: 1px solid var(--line, #d9dee7); border-radius: 8px; }
+  .chat-form button { padding: 10px 16px; font: inherit; font-weight: 700; color: #fff; background: var(--blue, #1a6fe0); border: 0; border-radius: 8px; cursor: pointer; }
+  .chat-form button:disabled { opacity: .55; cursor: default; }
+  .chat-note { margin: 0; padding: 0 10px 9px; font-size: 12px; line-height: 1.35; text-align: center; color: #5b6472; background: #fff; }
 </style>
 </head>
 <body>
@@ -124,6 +168,30 @@
         </div>
       </div>
 
+      <!-- ===== Contact form. Hidden on github.io (class "hide-on-github-io"), because it only
+           works on my Cloudflare page. It posts to /api/contact. There is NO sending code yet. ===== -->
+      <section class="contact hide-on-github-io" id="contact">
+        <h2>Contact me</h2>
+        <form class="contact-form" action="/api/contact" method="post">
+          <!-- Hidden box: people never see it, robots tend to fill it in. My Worker refuses the form if it is filled. -->
+          <input class="hp" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <label for="contact-name">Name</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" required>
+
+          <label for="contact-phone">Phone Number</label>
+          <input id="contact-phone" name="phone" type="tel" autocomplete="tel">
+
+          <label for="contact-email">Email</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" required>
+
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="6" required></textarea>
+
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
       <footer>
         MS in Artificial Intelligence · Atlantis University
       </footer>
@@ -131,6 +199,92 @@
 
   </div>
 </div>
+
+<!-- ===== Chat box (bottom right corner). Hidden on github.io (class "hide-on-github-io"), because it only
+     works on my Cloudflare page. It sends each message to /api/chat on my Worker, which asks Google
+     Gemini and sends the answer back (the Gemini key stays in the Worker; this page never sees it).
+     Open it straight away by adding #chat to the page address. ===== -->
+<div class="chat hide-on-github-io" id="chat">
+  <section class="chat-panel" id="chat-panel" aria-label="Chat" hidden>
+    <header class="chat-head">
+      <strong>Chat with my assistant</strong>
+      <button class="chat-close" type="button" aria-label="Close chat">&times;</button>
+    </header>
+    <div class="chat-log" id="chat-log" aria-live="polite">
+      <p class="chat-msg bot">Hi! Type a message below.</p>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <input id="chat-input" name="message" type="text" maxlength="500" autocomplete="off" placeholder="Type a message" aria-label="Your message" required>
+      <button type="submit">Send</button>
+    </form>
+    <p class="chat-note">AI assistant · may be wrong · messages are processed by Google Gemini</p>
+  </section>
+  <button class="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">Chat</button>
+</div>
+<script>
+(function () {
+  var box = document.getElementById("chat");
+  if (!box) return;
+  var toggle = box.querySelector(".chat-toggle");
+  var panel = document.getElementById("chat-panel");
+  var closeBtn = box.querySelector(".chat-close");
+  var log = document.getElementById("chat-log");
+  var form = document.getElementById("chat-form");
+  var input = document.getElementById("chat-input");
+  var sendBtn = form.querySelector("button");
+  var conversation = "";   // the number my Worker gives this conversation
+
+  function setOpen(open) {
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) input.focus();
+  }
+  toggle.addEventListener("click", function () { setOpen(panel.hidden); });
+  closeBtn.addEventListener("click", function () { setOpen(false); toggle.focus(); });
+  box.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) { setOpen(false); toggle.focus(); }
+  });
+  if (location.hash === "#chat") setOpen(true);
+
+  // Add one message to the chat. textContent (not innerHTML), so typed text is never run as code.
+  function add(text, who) {
+    var p = document.createElement("p");
+    p.className = "chat-msg " + who;
+    p.textContent = text;
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+    return p;
+  }
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var text = input.value.trim();
+    if (!text) return;
+    add(text, "me");
+    input.value = "";
+    sendBtn.disabled = true;
+    var waiting = add("…", "bot");
+    try {
+      // Same way the contact form sends: a normal POST to my Worker, with the text in "message".
+      var res = await fetch("/api/chat", { method: "POST", body: new URLSearchParams({ message: text, conversation: conversation }) });
+      conversation = res.headers.get("x-conversation-id") || conversation;   // the Worker counts messages per conversation
+      var type = res.headers.get("content-type") || "";
+      var data = type.indexOf("json") !== -1 ? await res.json() : null;
+      if (!res.ok) {
+        var failure = new Error("status " + res.status);
+        failure.userMessage = data && data.error;   // a plain sentence from my Worker, if there is one
+        throw failure;
+      }
+      waiting.textContent = (data ? data.reply : await res.text()) || "(no reply)";
+    } catch (err) {
+      waiting.textContent = (err && err.userMessage) || "Sorry, the assistant could not answer right now.";
+      waiting.classList.add("error");
+    }
+    sendBtn.disabled = false;
+    input.focus();
+  });
+})();
+</script>
 
 <script src="../../assets/feedback.js" defer></script>
 </body>

@@ -1,0 +1,23 @@
+{
+  // The Cloudflare Worker for my personal page.
+  "name": "leonardo-bologni",
+  "main": "src/index.js",
+  "compatibility_date": "2025-11-01",
+
+  // The counter that limits each chat conversation (see "Conversation" in src/index.js).
+  "durable_objects": {
+    "bindings": [{ "name": "CONVERSATIONS", "class_name": "Conversation" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversation"] }],
+
+  // Lets the Worker read my page and my knowledge files as plain text.
+  "rules": [
+    { "type": "Text", "globs": ["**/*.html", "**/*.md"], "fallthrough": true }
+  ],
+
+  // My page (index.html, photo.jpg, the project pictures, resume.pdf) is served
+  // straight from this folder. .assetsignore keeps everything private off the internet.
+  "assets": {
+    "directory": "./"
+  }
+}
