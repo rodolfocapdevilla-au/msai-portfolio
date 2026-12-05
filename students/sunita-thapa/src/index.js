@@ -82,7 +82,11 @@ async function contact(data, env) {
       text: `From: ${name} <${email}>\n\n${message}`,
     }),
   });
-  if (!res.ok) return reply(502, { error: "Sorry, the message could not be sent. Please try again later." });
+  if (!res.ok) {                                                     // Resend's error goes to the private Cloudflare log (no key in it)
+    const detail = await res.text().catch(() => "");
+    console.log(`Resend error ${res.status}: ${detail.slice(0, 500)}`);
+    return reply(502, { error: "Sorry, the message could not be sent. Please try again later." });
+  }
   return reply(200, { ok: true });
 }
 
