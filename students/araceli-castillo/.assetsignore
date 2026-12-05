@@ -1,0 +1,7 @@
+# Allow list: everything is kept off the internet...
+*
+# ...except the files of my page. To publish a new image, add it here
+# and in PAGE_FILES inside src/index.js.
+!index.html
+!photo.jpg
+!resume.pdf

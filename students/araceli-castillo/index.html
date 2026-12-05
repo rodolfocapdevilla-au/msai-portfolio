@@ -100,6 +100,31 @@
         </div>
       </div>
 
+      <!-- Contact form: only on Cloudflare. The Worker checks it and emails it to me. -->
+      <template data-cloudflare-only>
+        <style>
+          .contact { display: flex; flex-direction: column; gap: 6px; max-width: 520px; }
+          .contact label { font-weight: 600; margin-top: 8px; }
+          .contact input, .contact textarea { font: inherit; padding: 10px 12px; border: 1px solid #c9d1dc; border-radius: 8px; }
+          .contact button { font: inherit; font-weight: 700; margin-top: 12px; align-self: flex-start; padding: 10px 22px; border: 0; border-radius: 8px; background: #1E6FE0; color: #fff; cursor: pointer; }
+        </style>
+        <h2 id="contacto">Escríbeme</h2>
+        <form class="contact" method="post" action="contact">
+          <!-- Trap for robots: people never see it, so it must arrive empty. -->
+          <div style="position:absolute; left:-10000px;" aria-hidden="true">
+            <label for="no_llenar">No llenar</label>
+            <input id="no_llenar" name="no_llenar" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name">
+          <label for="correo">Correo</label>
+          <input id="correo" name="correo" type="email" autocomplete="email">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5"></textarea>
+          <button type="submit">Enviar</button>
+        </form>
+      </template>
+
       <footer>
         MS in Artificial Intelligence · Atlantis University
       </footer>
@@ -107,6 +132,63 @@
 
   </div>
 </div>
+
+<!-- Chat box: only on Cloudflare. The Worker asks Gemini; no key is in this page. -->
+<template data-cloudflare-only>
+  <style>
+    .chat { position: fixed; right: 18px; bottom: 76px; z-index: 9000; width: min(300px, calc(100vw - 36px)); display: flex; flex-direction: column; align-items: flex-end; }
+    .chat summary { list-style: none; cursor: pointer; font-weight: 700; padding: 10px 20px; border-radius: 999px; background: #1E6FE0; color: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+    .chat summary::-webkit-details-marker { display: none; }
+    .chat-panel { width: min(300px, calc(100vw - 36px)); margin-top: 8px; background: #fff; color: #111; border: 1px solid #c9d1dc; border-radius: 12px; box-shadow: 0 8px 28px rgba(0,0,0,.18); }
+    .chat-log { height: 220px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+    .chat-log p { margin: 0; padding: 8px 10px; border-radius: 10px; background: #eef2f7; align-self: flex-start; max-width: 85%; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .chat-log p.mine { background: #1E6FE0; color: #fff; align-self: flex-end; }
+    .chat-note { margin: 0; padding: 0 12px 10px; font-size: 11px; line-height: 1.4; text-align: center; color: #5b6574; }
+    .chat-form { display: flex; gap: 6px; padding: 10px; border-top: 1px solid #e4e8ef; }
+    .chat-form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 8px 10px; border: 1px solid #c9d1dc; border-radius: 8px; }
+    .chat-form button { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 12px; border: 0; border-radius: 8px; background: #1E6FE0; color: #fff; cursor: pointer; }
+  </style>
+  <details class="chat" style="flex-direction: column-reverse">
+    <summary>Chat</summary>
+    <div class="chat-panel" style="margin: 0 0 8px">
+      <div class="chat-log" role="log" aria-live="polite"><p>Hola. Escribe un mensaje.</p></div>
+      <form class="chat-form" method="post" action="chat">
+        <input name="mensaje" type="text" maxlength="500" aria-label="Tu mensaje" placeholder="Escribe aquí" autocomplete="off" required>
+        <button type="submit">Enviar</button>
+      </form>
+      <p class="chat-note">Asistente de IA · puede equivocarse · los mensajes los procesa Google Gemini</p>
+    </div>
+  </details>
+  <script>
+    (function () {
+      var form = document.querySelector(".chat-form");
+      var log = document.querySelector(".chat-log");
+      var token = ""; // the Worker's message counter for this conversation
+      function add(text, mine) {
+        var p = document.createElement("p");
+        p.textContent = text; // text only, never HTML
+        if (mine) p.className = "mine";
+        log.appendChild(p);
+        log.scrollTop = log.scrollHeight;
+      }
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var text = form.elements.mensaje.value.trim();
+        if (!text) return;
+        var button = form.querySelector("button");
+        if (button.disabled) return;
+        button.disabled = true;
+        add(text, true);
+        fetch("chat", { method: "POST", body: new URLSearchParams({ mensaje: text, token: token }) })
+          .then(function (r) { return r.json(); })
+          .then(function (data) { if (data.token) token = data.token; add(data.reply); })
+          .catch(function () { add("Algo salió mal. Inténtalo de nuevo."); })
+          .finally(function () { button.disabled = false; });
+        form.reset();
+      });
+    })();
+  </script>
+</template>
 
 <script src="../../assets/feedback.js" defer></script>
 </body>
