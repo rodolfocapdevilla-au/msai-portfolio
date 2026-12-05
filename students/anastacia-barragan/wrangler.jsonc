@@ -4,7 +4,12 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-24",
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    // Lets the Worker read files from this folder (used for videos).
+    "binding": "ASSETS",
+    // Videos go to the Worker first, so it can send them in pieces (Safari and iPhones need that).
+    // Everything else is still served straight from the folder.
+    "run_worker_first": ["/*.mp4"]
   },
   // Save the Worker's own log lines so they can be read later in the Cloudflare dashboard.
   // The Worker only logs safe lines (never a key or anyone's message).
