@@ -10,6 +10,50 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
+
+<!-- github.io marker: the page is marked when it is opened on github.io.
+     - Things shown only there carry class="only-on-github".
+     - Any contact form or chat box on this page must carry the attribute data-hide-on-github. -->
+<style>
+  .only-on-github { display: none; }
+  html.on-github .only-on-github { display: block; }
+  html.on-github [data-hide-on-github] { display: none !important; }
+  .write-me { margin: -8px 0 20px; }
+
+  /* contact form */
+  .contact-form { max-width: 560px; }
+  .contact-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .contact-form .field { margin-bottom: 18px; }
+  .contact-form label { display: block; font-weight: 600; margin: 0 0 6px; }
+  .contact-form input, .contact-form textarea {
+    width: 100%; font: inherit; color: var(--ink, #111111); background: #fff;
+    border: 1px solid var(--line, #E4E8EF); border-radius: var(--r, 10px); padding: 12px 14px;
+  }
+  .contact-form textarea { min-height: 140px; resize: vertical; }
+  .contact-form input:focus, .contact-form textarea:focus {
+    outline: 2px solid var(--blue, #1E6FE0); outline-offset: 1px; border-color: var(--blue, #1E6FE0);
+  }
+  .contact-form button {
+    font: inherit; font-weight: 600; color: #fff; background: var(--blue, #1E6FE0);
+    border: 0; border-radius: var(--r, 10px); padding: 12px 28px; cursor: pointer;
+  }
+  .contact-form button:hover { background: var(--blue-dark, #1857B4); }
+  .contact-form button:disabled { opacity: .6; cursor: default; }
+  .contact-status { margin: 0 0 14px; }
+  .contact-status.error { color: #B42318; font-weight: 600; }
+  .contact-status ul { margin: 6px 0 0; padding-left: 20px; font-weight: 400; }
+  .contact-thanks {
+    max-width: 560px; padding: 20px 24px; background: var(--bg-soft, #F7F9FC);
+    border: 1px solid var(--line, #E4E8EF); border-radius: var(--r, 10px);
+  }
+  .contact-thanks h3 { font-size: 22px; margin: 0 0 4px; }
+  .contact-thanks p { margin: 0; }
+</style>
+<script>
+  if (/(^|\.)github\.io$/.test(location.hostname)) {
+    document.documentElement.classList.add('on-github');
+  }
+</script>
 </head>
 <body>
 
@@ -39,6 +83,8 @@
     <!-- ================= MAIN COLUMN ================= -->
     <main>
       <h1>Josue D. Candelaria Perez</h1>
+
+      <p class="write-me only-on-github"><a href="https://josue-candelaria.josue-candelaria.workers.dev/">Write to me, or ask my assistant &rsaquo;</a></p>
 
       <p class="quote">
         Changing education through technology.
@@ -89,6 +135,35 @@
         </div>
       </div>
 
+      <!-- Contact form (hidden on github.io). Send posts to /contact, where my Worker checks it:
+           empty boxes, a name over 100 characters, an email over 200, a message over 5,000, or
+           anything in the hidden "website" box are refused. A good message is emailed to me with
+           Resend (always to my saved address, never to one from the form; the visitor's email is
+           the Reply-To). The script at the bottom of the page shows the thank-you. -->
+      <section id="contact" data-hide-on-github>
+        <h2>Contact</h2>
+        <form class="contact-form" method="post" action="/contact">
+          <div class="field">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message"></textarea>
+          </div>
+          <!-- Hidden box: people never see it, so only robots fill it in. -->
+          <div class="hp" aria-hidden="true">
+            <label for="contact-website">Leave this box empty</label>
+            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
       <footer>
         MS in Artificial Intelligence · Atlantis University
       </footer>
@@ -97,6 +172,70 @@
   </div>
 </div>
 
+<script>
+  /* Contact form: send it to my Worker (/contact) without leaving the page, then put a
+     thank-you where the form was. Everything shown comes from textContent, never from web code.
+     Without JavaScript the form still works: the Worker answers with a small page instead. */
+  (function () {
+    var form = document.querySelector('.contact-form');
+    if (!form || !window.fetch) return;
+    var button = form.querySelector('button[type="submit"]');
+    var status = document.createElement('div');
+    status.className = 'contact-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    form.insertBefore(status, button);
+
+    function showProblem(message, details) {
+      status.className = 'contact-status error';
+      status.textContent = message;
+      if (details && details.length) {
+        var list = document.createElement('ul');
+        details.forEach(function (line) {
+          var item = document.createElement('li');
+          item.textContent = line;
+          list.appendChild(item);
+        });
+        status.appendChild(list);
+      }
+      button.disabled = false;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      button.disabled = true;
+      status.className = 'contact-status';
+      status.textContent = 'Sending…';
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new URLSearchParams(new FormData(form))
+      })
+        .then(function (response) {
+          return response.json().then(function (data) { return { ok: response.ok && data.ok, data: data }; });
+        })
+        .then(function (result) {
+          if (result.ok) {
+            var thanks = document.createElement('div');
+            thanks.className = 'contact-thanks';
+            thanks.setAttribute('role', 'status');
+            var heading = document.createElement('h3');
+            heading.textContent = 'Thank you!';
+            var note = document.createElement('p');
+            note.textContent = 'Your message has been sent.';
+            thanks.appendChild(heading);
+            thanks.appendChild(note);
+            form.replaceWith(thanks);
+          } else {
+            showProblem(result.data.message || 'Something went wrong. Please try again.', result.data.details);
+          }
+        })
+        .catch(function () {
+          showProblem('Something went wrong. Please try again.');
+        });
+    });
+  })();
+</script>
 <script src="../../assets/feedback.js" defer></script>
 </body>
 </html>

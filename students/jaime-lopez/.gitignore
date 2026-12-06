@@ -1,0 +1,6 @@
+# Mis notas privadas y cosas de Cloudflare: Git nunca las guarda ni las envia a GitHub
+finances/
+knowledge/
+.wrangler/
+.dev.vars
+node_modules/

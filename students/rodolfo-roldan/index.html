@@ -10,7 +10,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="https://rodolfocapdevilla-au.github.io/msai-portfolio/assets/style.css">
+<style>
+  /* Contact form (only my own address; hidden on the class site) */
+  .contact{max-width:560px;display:grid;gap:16px}
+  .contact label{display:block;font-weight:600;font-size:14px;margin:0 0 5px}
+  .contact input,.contact textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);
+    border:1px solid var(--line);border-radius:var(--r);padding:11px 13px}
+  .contact textarea{min-height:140px;resize:vertical}
+  .contact input:focus,.contact textarea:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .contact button{justify-self:start;background:var(--blue);color:#fff;border:0;border-radius:var(--r);
+    padding:12px 26px;font:700 16px var(--font);cursor:pointer}
+  .contact button:hover{background:var(--blue-dark)}
+  .contact .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .contact .status{margin:0;font-size:15px;min-height:1.4em}
+  .contact .status.err{color:var(--red)}
+</style>
 </head>
 <body>
 
@@ -19,7 +34,7 @@
   <a class="badge" href="#top">Rodolfo Roldan</a>
   <a class="pill" href="#projects">Projects</a>
   <a class="pill" href="#education">Education &amp; Experience</a>
-  <a class="pill" href="../../">All students</a>
+  <a class="pill" href="https://rodolfocapdevilla-au.github.io/msai-portfolio/">All students</a>
   <span class="spacer"></span>
   <a class="pill" href="https://atlantisuniversity.edu/program/master-of-science-in-artificial-intelligence/" target="_blank" rel="noopener">MS in AI</a>
 </nav>
@@ -45,6 +60,9 @@
     <main>
       <!-- EDIT 1 — and here -->
       <h1>Rodolfo Roldan</h1>
+
+      <!-- Only on the class site (GitHub Pages). Hidden on my own Cloudflare address. -->
+      <p class="class-only" hidden style="margin:6px 0 14px;font-weight:600"><a href="https://mai500fcos.capdevilla-hub.workers.dev/">Write to me, or ask my assistant ›</a></p>
 
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">
@@ -94,6 +112,32 @@
         </div>
       </div>
 
+      <!-- Contact form: preview only, nothing is sent yet. Hidden on the class site. -->
+      <section class="hide-on-class" id="contact-section">
+        <h2 id="contact">Contact</h2>
+        <form class="contact">
+          <div>
+            <label for="c-name">Name</label>
+            <input id="c-name" name="name" type="text" autocomplete="name">
+          </div>
+          <div>
+            <label for="c-email">Email</label>
+            <input id="c-email" name="email" type="email" autocomplete="email">
+          </div>
+          <div>
+            <label for="c-message">Message</label>
+            <textarea id="c-message" name="message"></textarea>
+          </div>
+          <!-- Trap for robots: people never see it, so it must stay empty. -->
+          <div class="trap" aria-hidden="true">
+            <label for="c-website">Leave this empty</label>
+            <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="button" id="c-send">Send</button>
+          <p class="status" id="c-status" role="status"></p>
+        </form>
+      </section>
+
       <footer>
         MS in Artificial Intelligence · Atlantis University
       </footer>
@@ -102,6 +146,52 @@
   </div>
 </div>
 
-<script src="../../assets/feedback.js" defer></script>
+<script>
+  /* Where am I? On the class site (GitHub Pages) or on my own address?
+     .class-only      -> shown only on the class site
+     .hide-on-class   -> contact forms and chat boxes: hidden on the class site */
+  (function () {
+    var onClass = /\.github\.io$/.test(location.hostname);
+    [].forEach.call(document.querySelectorAll('.class-only'), function (e) { e.hidden = !onClass; });
+    if (onClass) [].forEach.call(document.querySelectorAll('.hide-on-class'), function (e) { e.hidden = true; });
+  })();
+</script>
+<script>
+  /* Contact form: sends the three boxes (and the hidden trap) to my Worker.
+     The Worker decides what is valid and sends the email. */
+  (function () {
+    var btn = document.getElementById('c-send');
+    if (!btn) return;
+    var status = document.getElementById('c-status');
+    function show(text, isErr) { status.textContent = text; status.className = 'status' + (isErr ? ' err' : ''); }
+    btn.addEventListener('click', function () {
+      var body = {
+        name: document.getElementById('c-name').value,
+        email: document.getElementById('c-email').value,
+        message: document.getElementById('c-message').value,
+        website: document.getElementById('c-website').value
+      };
+      btn.disabled = true; show('Sending...', false);
+      fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) {
+          if (x.ok) {
+            // Thank-you message where the form was.
+            var form = document.querySelector('form.contact');
+            var thanks = document.createElement('p');
+            thanks.textContent = 'Thank you. Your message has been sent.';
+            thanks.style.fontWeight = '600';
+            thanks.setAttribute('role', 'status');
+            form.replaceWith(thanks);
+          } else {
+            show(x.d.error || 'Something went wrong. Please try again.', true);
+            btn.disabled = false;
+          }
+        })
+        .catch(function () { show('Something went wrong. Please try again.', true); btn.disabled = false; });
+    });
+  })();
+</script>
+<script src="https://rodolfocapdevilla-au.github.io/msai-portfolio/assets/feedback.js" defer></script>
 </body>
 </html>

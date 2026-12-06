@@ -210,8 +210,8 @@
     if (paused) { for (var i = 0; i < 240; i++) step(1 / 60); draw(); }
   }
 
-  // Feed anywhere on the page except links, buttons, cards, the photo and the top bar.
-  var SKIP = "a, button, input, textarea, select, label, .card, .photo-card, .rail-link, header, nav, #bact-bar";
+  // Feed anywhere on the page except links, buttons, cards, the photo, the top bar and the chat box.
+  var SKIP = "a, button, input, textarea, select, label, .card, .photo-card, .rail-link, header, nav, #bact-bar, .chat-box";
   document.addEventListener("pointerdown", function (e) {
     if (e.button !== undefined && e.button !== 0) return;
     if (e.target.closest && e.target.closest(SKIP)) return;

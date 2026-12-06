@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "anastacia-barragan",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-24",
+  "assets": {
+    "directory": "./"
+  },
+  // Save the Worker's own log lines so they can be read later in the Cloudflare dashboard.
+  // The Worker only logs safe lines (never a key or anyone's message).
+  // Invocation logs are off, so visitors' request details (such as their internet address)
+  // are not saved, and query strings are removed from saved addresses.
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "invocation_logs": false,
+      "persist": true
+    }
+  }
+}

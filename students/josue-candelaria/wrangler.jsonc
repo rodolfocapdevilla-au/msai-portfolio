@@ -1,0 +1,15 @@
+// Cloudflare settings for Josue D. Candelaria Perez's page.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "josue-candelaria",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // RESEND_API_KEY and CONTACT_TO are saved in Cloudflare itself, never in this folder.
+  // keep_vars: publishing does not erase variables already set in the Cloudflare dashboard.
+  "keep_vars": true,
+  "assets": {
+    // This folder (index.html, the .jpg pictures, photo.jpg and the public
+    // résumé PDF) is the website. Files listed in .assetsignore are left out.
+    "directory": "./"
+  }
+}

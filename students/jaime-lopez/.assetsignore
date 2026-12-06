@@ -1,0 +1,19 @@
+# Files and folders that must never be put on the internet.
+# (This list uses the same rules as .gitignore.)
+
+# Cloudflare settings and the Worker code.
+wrangler.jsonc
+src/
+.assetsignore
+.gitignore
+.wrangler/
+
+# My private notes and folders.
+finances/
+knowledge/
+*.md
+
+# Secret settings, downloaded tools and system files.
+.dev.vars
+node_modules/
+.DS_Store

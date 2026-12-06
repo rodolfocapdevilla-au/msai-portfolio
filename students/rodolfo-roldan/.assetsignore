@@ -1,0 +1,6 @@
+# Lista de lo ÚNICO que puede ir a internet: se ignora todo menos estos archivos.
+*
+!index.html
+!photo.jpg
+!volgo.jpg
+!weatherae.jpg

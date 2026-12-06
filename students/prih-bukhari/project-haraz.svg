@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#F5E6D3"/>
+<g stroke="#8B5E34" stroke-width="14" fill="none" stroke-linecap="round"><path d="M300 230 h200 v120 a100 100 0 0 1 -200 0 z"/><path d="M500 260 h40 a45 45 0 0 1 0 90 h-40"/><path d="M330 180 q15 -25 0 -50 M390 180 q15 -25 0 -50 M450 180 q15 -25 0 -50"/></g>
+<text x="40" y="540" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#5C3D21">Haraz Coffee House</text>
+</svg>

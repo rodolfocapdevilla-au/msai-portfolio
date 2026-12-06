@@ -11,6 +11,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
+<style>
+  /* Contact form (only on my page; same colors as the shared style) */
+  .contact-form{max-width:560px;border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .contact-form label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+  .contact-form .field{margin-bottom:16px}
+  .contact-form input,.contact-form textarea{
+    width:100%;font:inherit;color:var(--ink);padding:10px 12px;
+    border:1px solid var(--line);border-radius:var(--r);background:var(--bg-soft);
+  }
+  .contact-form textarea{min-height:140px;resize:vertical}
+  .contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--blue);border-color:var(--blue);background:#fff}
+  /* Hidden box for robots: pushed far off the screen so people never see it */
+  .contact-form .trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+  .contact-form button{
+    font:inherit;font-weight:600;color:#fff;background:var(--blue);border:0;
+    border-radius:var(--r);padding:12px 24px;cursor:pointer;
+  }
+  .contact-form button:hover{background:var(--blue-dark)}
+</style>
 </head>
 <body>
 
@@ -19,6 +38,7 @@
   <a class="badge" href="#top">Jaime Lopez</a>
   <a class="pill" href="#projects">Projects</a>
   <a class="pill" href="#education">Education &amp; Experience</a>
+  <a class="pill" href="#contact">Contact</a>
   <a class="pill" href="../../">All students</a>
   <span class="spacer"></span>
   <a class="pill" href="https://atlantisuniversity.edu/program/master-of-science-in-artificial-intelligence/" target="_blank" rel="noopener">MS in AI</a>
@@ -67,6 +87,29 @@
         </article>
 
       </div>
+
+      <!-- ===== Contact form. My Worker checks the message; it does not send email yet ===== -->
+      <h2 id="contact">Contact</h2>
+      <form class="contact-form" method="post" action="https://modulo-5.mikecrv2019.workers.dev/contact">
+        <div class="field">
+          <label for="contact-name">Name</label>
+          <input type="text" id="contact-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="contact-email">Email</label>
+          <input type="email" id="contact-email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" required></textarea>
+        </div>
+        <!-- Hidden box for robots. People never see it or fill it in. -->
+        <div class="trap" aria-hidden="true">
+          <label for="contact-website">Leave this box empty</label>
+          <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit">Send message</button>
+      </form>
 
       <!-- ===== Thursday: fill these in ===== -->
       <h2 id="education">Education &amp; Experience</h2>

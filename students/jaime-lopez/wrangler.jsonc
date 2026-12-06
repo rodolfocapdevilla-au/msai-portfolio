@@ -1,0 +1,11 @@
+// Cloudflare settings for Jaime Lopez's page (Worker "modulo-5").
+{
+  "name": "modulo-5",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // This folder (index.html, photo.jpg, resume.pdf and the project images) is the website.
+    // Files and folders listed in .assetsignore are left out.
+    "directory": "./"
+  }
+}

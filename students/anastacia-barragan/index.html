@@ -10,6 +10,104 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
+
+<!-- github.io marker: the page is marked when it is opened on github.io.
+     - Things shown only there carry class="only-on-github".
+     - Any contact form or chat box on this page must carry the attribute data-hide-on-github. -->
+<style>
+  .only-on-github { display: none; }
+  html.on-github .only-on-github { display: block; }
+  html.on-github [data-hide-on-github] { display: none !important; }
+  .write-me { margin: -8px 0 20px; }
+
+  /* contact form */
+  .contact-form { max-width: 560px; }
+  .contact-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .contact-form .field { margin-bottom: 18px; }
+  .contact-form label { display: block; font-weight: 600; margin: 0 0 6px; }
+  .contact-form input, .contact-form textarea {
+    width: 100%; font: inherit; color: var(--ink, #111111); background: #fff;
+    border: 1px solid var(--line, #E4E8EF); border-radius: var(--r, 10px); padding: 12px 14px;
+  }
+  .contact-form textarea { min-height: 140px; resize: vertical; }
+  .contact-form input:focus, .contact-form textarea:focus {
+    outline: 2px solid var(--blue, #1E6FE0); outline-offset: 1px; border-color: var(--blue, #1E6FE0);
+  }
+  .contact-form button {
+    font: inherit; font-weight: 600; color: #fff; background: var(--blue, #1E6FE0);
+    border: 0; border-radius: var(--r, 10px); padding: 12px 28px; cursor: pointer;
+  }
+  .contact-form button:hover { background: var(--blue-dark, #1857B4); }
+  .contact-form button:disabled { opacity: .6; cursor: default; }
+  .contact-status { margin: 0 0 14px; }
+  .contact-status.error { color: #B42318; font-weight: 600; }
+  .contact-status ul { margin: 6px 0 0; padding-left: 20px; font-weight: 400; }
+  .contact-thanks {
+    max-width: 560px; padding: 20px 24px; background: var(--bg-soft, #F7F9FC);
+    border: 1px solid var(--line, #E4E8EF); border-radius: var(--r, 10px);
+  }
+  .contact-thanks h3 { font-size: 22px; margin: 0 0 4px; }
+  .contact-thanks p { margin: 0; }
+
+  /* chat box, fixed in the bottom-right corner */
+  .chat-box[hidden] { display: none; }
+  .chat-box {
+    position: fixed; right: 20px; bottom: 20px; z-index: 20;
+    width: 320px; max-width: calc(100vw - 32px);
+    display: flex; flex-direction: column; overflow: hidden;
+    background: #fff; border: 1px solid var(--line, #E4E8EF); border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(16, 24, 40, .18); font-size: 15px;
+  }
+  .chat-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--blue, #1E6FE0); color: #fff; padding: 8px 10px 8px 16px; font-weight: 700;
+  }
+  .chat-toggle {
+    font: inherit; font-size: 20px; line-height: 1; color: #fff; background: transparent;
+    border: 0; border-radius: 8px; width: 32px; height: 32px; cursor: pointer;
+  }
+  .chat-toggle:hover { background: rgba(255, 255, 255, .18); }
+  .chat-box.is-minimized .chat-body { display: none; }
+  .chat-log {
+    height: 220px; max-height: 40vh; overflow-y: auto; padding: 12px;
+    display: flex; flex-direction: column; gap: 8px; background: var(--bg-soft, #F7F9FC);
+  }
+  .chat-msg {
+    max-width: 85%; padding: 8px 12px; border-radius: 12px; line-height: 1.4;
+    overflow-wrap: anywhere; white-space: pre-wrap;
+  }
+  .chat-msg.you { align-self: flex-end; background: var(--blue, #1E6FE0); color: #fff; border-bottom-right-radius: 4px; }
+  .chat-msg.bot {
+    align-self: flex-start; background: #fff; color: var(--ink, #111111);
+    border: 1px solid var(--line, #E4E8EF); border-bottom-left-radius: 4px;
+  }
+  .chat-msg.error { color: #B42318; font-weight: 600; }
+  .chat-form { display: flex; gap: 8px; padding: 10px; background: #fff; border-top: 1px solid var(--line, #E4E8EF); }
+  .chat-form input {
+    flex: 1; min-width: 0; font: inherit; color: var(--ink, #111111); background: #fff;
+    border: 1px solid var(--line, #E4E8EF); border-radius: 10px; padding: 9px 12px;
+  }
+  .chat-form input:focus { outline: 2px solid var(--blue, #1E6FE0); outline-offset: 1px; border-color: var(--blue, #1E6FE0); }
+  .chat-form button {
+    font: inherit; font-weight: 600; color: #fff; background: var(--blue, #1E6FE0);
+    border: 0; border-radius: 10px; padding: 9px 14px; cursor: pointer;
+  }
+  .chat-form button:hover { background: var(--blue-dark, #1857B4); }
+  .chat-form button:disabled { opacity: .6; cursor: default; }
+  .chat-note {
+    margin: 0; padding: 0 12px 10px; background: #fff;
+    font-size: 12px; line-height: 1.4; color: var(--ink-soft, #4A4A4A); text-align: center;
+  }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+</style>
+<script>
+  if (/(^|\.)github\.io$/.test(location.hostname)) {
+    document.documentElement.classList.add('on-github');
+  }
+</script>
 </head>
 <body>
 
@@ -40,6 +138,8 @@
     <!-- ================= MAIN COLUMN ================= -->
     <main>
       <h1>Anastacia Barragan</h1>
+
+      <p class="write-me only-on-github"><a href="https://anastacia-barragan.anastacia-barragan.workers.dev">Write to me, or ask my assistant ›</a></p>
 
       <p class="quote">
         I ran teams in a spare-parts store in Venezuela and a bakery in Brickell; now I am learning how AI makes decisions under uncertainty.
@@ -93,6 +193,33 @@
         </div>
       </div>
 
+      <!-- Contact form (hidden on github.io). Send posts to /contact, where my Worker checks it
+           (empty or too-long boxes and the hidden "website" box are refused) and then emails it
+           to me with Resend. The script at the bottom of the page shows the thank-you. -->
+      <section id="contact" data-hide-on-github>
+        <h2>Contact</h2>
+        <form class="contact-form" method="post" action="/contact">
+          <div class="field">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message"></textarea>
+          </div>
+          <!-- Hidden box: people never see it, so only robots fill it in. -->
+          <div class="hp" aria-hidden="true">
+            <label for="contact-website">Leave this box empty</label>
+            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
       <footer>
         MS in Artificial Intelligence · Atlantis University
       </footer>
@@ -101,6 +228,182 @@
   </div>
 </div>
 
+<!-- Chat box in the bottom-right corner (hidden on github.io). Each message goes to the Worker's
+     /chat address, which asks Google Gemini and sends the answer back. The Gemini key lives only
+     in the Worker, never on this page. It stays hidden until the script below runs, because it
+     needs JavaScript. -->
+<section class="chat-box" data-hide-on-github hidden aria-label="Chat with my assistant">
+  <div class="chat-header">
+    <span>Ask my assistant</span>
+    <button type="button" class="chat-toggle" aria-expanded="true" aria-label="Minimize chat">–</button>
+  </div>
+  <div class="chat-body">
+    <div class="chat-log" role="log" aria-live="polite">
+      <div class="chat-msg bot">Hi! I'm an AI assistant for Anastacia's page. Ask me about her background, projects or experience.</div>
+    </div>
+    <form class="chat-form" method="post" action="/chat">
+      <label class="visually-hidden" for="chat-input">Your message</label>
+      <input id="chat-input" name="message" type="text" autocomplete="off" maxlength="500" placeholder="Type a message…">
+      <button type="submit">Send</button>
+    </form>
+    <p class="chat-note">AI assistant · may be wrong · messages are processed by Google Gemini</p>
+  </div>
+</section>
+
+<script>
+  /* Contact form: send it without leaving the page, then show a thank-you where the form was.
+     Without JavaScript the form still works: the Worker answers with a small page instead. */
+  (function () {
+    var form = document.querySelector('.contact-form');
+    if (!form || !window.fetch) return;
+    var button = form.querySelector('button[type="submit"]');
+    var status = document.createElement('div');
+    status.className = 'contact-status';
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+    form.insertBefore(status, button);
+
+    function showProblem(message, details) {
+      status.className = 'contact-status error';
+      status.textContent = message;
+      if (details && details.length) {
+        var list = document.createElement('ul');
+        details.forEach(function (line) {
+          var item = document.createElement('li');
+          item.textContent = line;
+          list.appendChild(item);
+        });
+        status.appendChild(list);
+      }
+      button.disabled = false;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      button.disabled = true;
+      status.className = 'contact-status';
+      status.textContent = 'Sending…';
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new URLSearchParams(new FormData(form))
+      })
+        .then(function (response) {
+          return response.json().then(function (data) { return { ok: response.ok && data.ok, data: data }; });
+        })
+        .then(function (result) {
+          if (result.ok) {
+            var thanks = document.createElement('div');
+            thanks.className = 'contact-thanks';
+            thanks.setAttribute('role', 'status');
+            var heading = document.createElement('h3');
+            heading.textContent = 'Thank you!';
+            var note = document.createElement('p');
+            note.textContent = 'Your message has been sent.';
+            thanks.appendChild(heading);
+            thanks.appendChild(note);
+            form.replaceWith(thanks);
+          } else {
+            showProblem(result.data.message || 'Something went wrong. Please try again.', result.data.details);
+          }
+        })
+        .catch(function () {
+          showProblem('Something went wrong. Please try again.');
+        });
+    });
+  })();
+</script>
+<script>
+  /* Chat box: send each message to my Worker (/chat) the same way the contact form does,
+     and show the answer in the box as plain text (textContent: nothing in an answer is ever
+     treated as web code; the Worker also removes formatting marks). The Worker asks Gemini. The last few messages are sent
+     along so follow-up questions make sense; nothing is stored on this page or by the Worker. */
+  (function () {
+    var box = document.querySelector('.chat-box');
+    if (!box || !window.fetch) return;
+    var history = []; /* earlier messages: { role: 'user' | 'model', text } */
+    /* The Worker allows 10 visitor messages per conversation and counts them from this history.
+       The box switches itself off after the 10th answer. */
+    var MAX_MESSAGES = 10;
+    var FULL_TEXT = 'This conversation has reached its limit of 10 messages. Reload the page to start a new one.';
+    var full = false;
+    function switchOff() {
+      full = true;
+      input.disabled = true;
+      button.disabled = true;
+      input.placeholder = 'Reload the page to start a new conversation';
+    }
+    var log = box.querySelector('.chat-log');
+    var form = box.querySelector('.chat-form');
+    var input = form.querySelector('input');
+    var button = form.querySelector('button');
+    var toggle = box.querySelector('.chat-toggle');
+    box.hidden = false;
+
+    toggle.addEventListener('click', function () {
+      var minimized = box.classList.toggle('is-minimized');
+      toggle.setAttribute('aria-expanded', String(!minimized));
+      toggle.setAttribute('aria-label', minimized ? 'Open chat' : 'Minimize chat');
+      toggle.textContent = minimized ? '+' : '–';
+    });
+
+    function add(kind, text) {
+      var line = document.createElement('div');
+      line.className = 'chat-msg ' + kind;
+      line.textContent = text;
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (full) return;
+      var text = input.value.trim();
+      if (!text) return;
+      add('you', text);
+      input.value = '';
+      input.disabled = true;
+      button.disabled = true;
+      fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, history: history })
+      })
+        .then(function (response) {
+          return response.json().then(function (data) { return { ok: response.ok && data.ok, data: data }; });
+        })
+        .then(function (result) {
+          if (result.ok) {
+            var reply = result.data.reply || 'Message received.';
+            add('bot', reply);
+            history.push({ role: 'user', text: text }, { role: 'model', text: reply });
+            if (history.length / 2 >= MAX_MESSAGES) {
+              add('bot', FULL_TEXT);
+              switchOff();
+            }
+          } else {
+            var problem = (result.data.details && result.data.details[0]) || result.data.message || 'Something went wrong. Please try again.';
+            add('bot error', problem);
+            if (problem === FULL_TEXT) {
+              switchOff();
+            } else {
+              input.value = text;
+            }
+          }
+        })
+        .catch(function () {
+          add('bot error', 'Something went wrong. Please try again.');
+          input.value = text;
+        })
+        .then(function () {
+          if (full) return;
+          input.disabled = false;
+          button.disabled = false;
+          input.focus();
+        });
+    });
+  })();
+</script>
 <script src="../../assets/feedback.js" defer></script>
 </body>
 </html>

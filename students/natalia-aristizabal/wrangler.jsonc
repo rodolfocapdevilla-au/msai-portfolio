@@ -1,0 +1,12 @@
+// Cloudflare Worker for my portfolio page.
+// My page stays where it is: this folder (./) is served as static assets,
+// and src/index.js only runs for requests that no file here matches.
+{
+  "name": "natalia-aristizabal",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    // Serve this folder. .assetsignore keeps config, code and notes off the internet.
+    "directory": "./"
+  }
+}

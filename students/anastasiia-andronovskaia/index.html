@@ -46,6 +46,16 @@
       <!-- EDIT 1 — and here -->
       <h1>Anastasiia Andronovskaia</h1>
 
+      <!-- Shown only when this page is opened on github.io (the class site). Hidden everywhere else. -->
+      <p id="assistant-link" hidden style="margin:-8px 0 20px;font-weight:600">
+        <a href="https://anastasiia-andronovskaia.andronovskaia.workers.dev">Write to me, or ask my assistant ›</a>
+      </p>
+      <script>
+        if (/(^|\.)github\.io$/.test(location.hostname)) {
+          document.getElementById('assistant-link').hidden = false;
+        }
+      </script>
+
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">
         Results-driven business professional with a strong background in business analytics, operations management, and strategic development, combining analytical thinking, commercial acumen, and cross-functional leadership to optimize business performance, drive revenue growth, and deliver measurable results in dynamic corporate environments.

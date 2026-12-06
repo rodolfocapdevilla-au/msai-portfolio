@@ -1,0 +1,17 @@
+{
+  // The name of my Worker on Cloudflare (it becomes part of my workers.dev address).
+  "name": "sebastian-hoyos",
+  // The code that runs when a file is not found in my folder.
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  // My page and its pictures are served straight from this folder.
+  // Files listed in .assetsignore are kept off the internet.
+  "assets": {
+    "directory": "./"
+  },
+  // Lets src/index.js read my knowledge/*.md files as text. They are packed inside
+  // the Worker's code when I deploy, so they never become public pages.
+  "rules": [
+    { "type": "Text", "globs": ["**/*.md"], "fallthrough": true }
+  ]
+}

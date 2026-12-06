@@ -1,0 +1,12 @@
+// Cloudflare settings for Sunita Thapa's page.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "sunita-thapa",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // This folder (index.html, photo.jpg, resume.pdf) is the website.
+    // Files listed in .assetsignore are left out.
+    "directory": "./"
+  }
+}

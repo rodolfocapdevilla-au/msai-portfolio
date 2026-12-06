@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#1F2A44"/>
+<g stroke="#7FB3FF" stroke-width="10" fill="none" stroke-linecap="round"><path d="M120 300 h40 l30 -70 l40 140 l40 -180 l40 180 l40 -140 l30 70 h60"/><rect x="520" y="180" width="180" height="240" rx="8" stroke="#E8EEF7" stroke-width="8"/><circle cx="610" cy="300" r="45" stroke="#E8EEF7" stroke-width="8"/></g>
+<text x="40" y="540" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#E8EEF7">Whisper and YOLO</text>
+</svg>

@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- ========== EDIT 1 of 5 — your name in the browser tab ========== -->
 <title>Bijay Rumba Tamang — MS in Artificial Intelligence</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,11 +14,10 @@
 <body>
 
 <nav class="nav">
-  <!-- EDIT 1 — your name here too -->
   <a class="badge" href="#top">Bijay Rumba Tamang</a>
   <a class="pill" href="#projects">Projects</a>
   <a class="pill" href="#education">Education &amp; Experience</a>
-  <a class="pill" href="../../">All students</a>
+  <a class="pill" href="https://rodolfocapdevilla-au.github.io/msai-portfolio/">All students</a>
   <span class="spacer"></span>
   <a class="pill" href="https://atlantisuniversity.edu/program/master-of-science-in-artificial-intelligence/" target="_blank" rel="noopener">MS in AI</a>
 </nav>
@@ -29,41 +27,44 @@
 
     <!-- ================= LEFT RAIL ================= -->
     <aside>
-      <!-- ===== EDIT 2 of 5 — replace photo.jpg in this folder with your own ===== -->
       <div class="photo-card">
         <img src="photo.jpg" alt="Photograph of Bijay Rumba Tamang">
       </div>
 
-      <!-- ===== EDIT 3 of 5 — your four links. Every href must start with https:// ===== -->
       <a class="rail-link" href="https://www.linkedin.com/in/bijay-rumba/">LinkedIn profile</a>
       <a class="rail-link" href="https://github.com/bijayrumba-source">GitHub profile</a>
-      <a class="rail-link" href="resume.pdf">Résumé</a>
-      <a class="rail-link" href="https://CHANGE-ME">Your fourth link</a>
+      <a class="rail-link" href="https://rodolfocapdevilla-au.github.io/msai-portfolio/students/bijay-rumba-tamang/resume.pdf">Résumé</a>
+      <a class="rail-link" href="https://docuguard-fraud.netlify.app">DocuGuard prototype</a>
     </aside>
 
     <!-- ================= MAIN COLUMN ================= -->
     <main>
-      <!-- EDIT 1 — and here -->
       <h1>Bijay Rumba Tamang</h1>
 
-      <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
+      <!-- Shown only on the class site (github.io). My form and chatbot run on my Cloudflare site. -->
+      <p id="worker-link" hidden style="margin:-8px 0 24px;font-weight:600">
+        <a href="https://bijay-rumba-tamang.mmikodude.workers.dev">Write to me, or ask my assistant ›</a>
+      </p>
+      <script>
+        if (location.hostname.endsWith(".github.io")) {
+          document.getElementById("worker-link").hidden = false;
+        }
+      </script>
+
       <p class="quote">
         After an MBA and two years in hotel management in South Korea, I now build AI that catches forged financial documents.
       </p>
 
-      <!-- ===== EDIT 5 of 5 — four project cards ===== -->
       <h2 id="projects">Current Projects</h2>
       <div class="cards">
 
         <article class="card">
-          <img src="../../assets/placeholder.jpg" alt="">
           <h3>DocuGuard</h3>
           <p>A fraud detection project I built. It checks financial documents such as bank statements, invoices and tax forms, and flags the ones that look forged.</p>
         </article>
 
       </div>
 
-      <!-- ===== Thursday: fill these in ===== -->
       <h2 id="education">Education &amp; Experience</h2>
       <div class="split">
         <div>
@@ -80,9 +81,9 @@
               <div class="where">Atlantis University, Master of AI program</div>
               <div class="where">Built a deep learning system that flags forged financial documents, using a CNN plus an autoencoder for anomaly detection. Deployed a live prototype and now working on AI-assisted fraud alert triage.</div>
             </li>
-            <li>Hotel Management Assistant · 2 years
-              <div class="where">Pudowon daily, South Korea</div>
-              <div class="where">Helped with daily hotel operations, guest services and coordination between departments.</div>
+            <li>Assistant Hotel Manager · Sep 2019 – Nov 2022
+              <div class="where">Podowon Blackpork Restaurant, Jeju, South Korea</div>
+              <div class="where">Promoted from server, bartender and food runner (2019–2021) to assistant manager (2021–2022). Supervised staff, trained new hires, enforced food safety standards, and managed orders and customer records.</div>
             </li>
           </ul>
         </div>

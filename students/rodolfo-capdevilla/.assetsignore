@@ -1,0 +1,10 @@
+wrangler.jsonc
+src/
+knowledge/
+finances/
+.wrangler/
+*.md
+.gitignore
+.assetsignore
+resume-master.pdf
+.dev.vars

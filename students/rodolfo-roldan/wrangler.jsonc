@@ -1,0 +1,11 @@
+{
+  "name": "mai500fcos",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-02",
+  // Keep variables added in the Cloudflare dashboard when I deploy again.
+  "keep_vars": true,
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  }
+}

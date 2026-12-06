@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#EAF0FA"/>
+<g fill="#2E5FA3"><rect x="140" y="360" width="90" height="120" rx="6"/><rect x="270" y="300" width="90" height="180" rx="6"/><rect x="400" y="230" width="90" height="250" rx="6" fill="#7FB3FF"/><rect x="530" y="160" width="90" height="320" rx="6"/></g><g stroke="#1E2A44" stroke-width="8" stroke-linecap="round"><path d="M110 480 h580 M110 480 v-360"/></g>
+<text x="40" y="540" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#1E2A44">Staffing Simulation</text>
+</svg>
