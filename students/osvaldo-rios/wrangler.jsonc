@@ -1,0 +1,23 @@
+{
+  "name": "osvaldo-rios",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-03",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "rules": [
+    {"type":"Text","globs":["**/*.md"],"fallthrough":true}
+  ],
+  "ratelimits": [
+    {
+      "name": "CHAT_RATE_LIMITER",
+      "namespace_id": "2026120501",
+      "simple": {
+        "limit": 10,
+        "period": 60
+      }
+    }
+  ]
+}

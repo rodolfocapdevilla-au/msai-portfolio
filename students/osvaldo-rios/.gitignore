@@ -1,0 +1,10 @@
+finances/
+
+.wrangler/
+node_modules/
+.dev.vars*
+.env*
+
+*.bak
+*-backup.*
+*-validated-*
