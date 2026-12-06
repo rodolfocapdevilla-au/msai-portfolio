@@ -22,6 +22,21 @@
   html.on-github form,
   html.on-github .chat,
   html.on-github .hide-on-github { display: none !important; }
+
+  /* Contact form and chat box */
+  .box { border: 1px solid rgba(0,0,0,.12); border-radius: 14px; padding: 18px; margin: 12px 0 28px; }
+  .box label { display: block; font-weight: 600; margin: 10px 0 4px; }
+  .box input, .box textarea { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid rgba(0,0,0,.2); border-radius: 8px; font: inherit; }
+  .box textarea { min-height: 110px; resize: vertical; }
+  .box button { margin-top: 12px; padding: 10px 18px; border: 0; border-radius: 999px; background: #111; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .box button:disabled { opacity: .5; cursor: default; }
+  .box .ts { margin-top: 12px; }
+  .status { margin: 10px 0 0; font-weight: 600; }
+  .chat-log { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+  .chat-log p { margin: 0; padding: 10px 12px; border-radius: 12px; max-width: 85%; white-space: pre-wrap; }
+  .chat-log .you { align-self: flex-end; background: #111; color: #fff; }
+  .chat-log .bot { align-self: flex-start; background: rgba(0,0,0,.06); }
+  .note { font-size: .85em; opacity: .75; margin: 10px 0 0; }
 </style>
 <script>
   if (location.hostname.endsWith("github.io")) {
@@ -60,9 +75,15 @@
 
     <!-- ================= MAIN COLUMN ================= -->
     <main>
+      <!-- My 30-second clip: plays only when clicked (no autoplay), works on phones too. -->
+      <video class="clip" src="clip.mp4" poster="clip-poster.jpg" controls playsinline preload="none"
+             width="720" height="1280"
+             style="display:block;width:100%;max-width:320px;height:auto;border-radius:12px;margin:0 0 16px;background:#000">
+        Your browser cannot play this video.
+      </video>
       <!-- EDIT 1 — and here -->
       <h1>Sunita Thapa</h1>
-      <p class="github-only"><a href="https://sunita-thapa.sunita-thapa.workers.dev">Write to me, or ask my assistant ›</a></p>
+      <p class="github-only"><a href="https://sunita-thapa.magarsamaira249.workers.dev">Write to me, or ask my assistant ›</a></p>
 
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">
@@ -106,6 +127,42 @@
         </div>
       </div>
 
+      <!-- ===== Contact form and chat box: only on my Cloudflare page, hidden on github.io ===== -->
+      <section class="hide-on-github" id="contact">
+        <h2>Write to me</h2>
+        <form class="box" id="contact-form">
+          <label for="c-name">Your name</label>
+          <input id="c-name" name="name" autocomplete="name">
+          <label for="c-email">Your email</label>
+          <input id="c-email" name="email" type="email" autocomplete="email">
+          <label for="c-message">Message</label>
+          <textarea id="c-message" name="message"></textarea>
+          <!-- Hidden trap box: people never see it, spam robots fill it in. If it is filled, the message is refused. -->
+          <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+            <label for="c-website">Leave this empty</label>
+            <input id="c-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit">Send message</button>
+          <p class="status" id="contact-status" role="status"></p>
+        </form>
+      </section>
+
+      <section class="chat hide-on-github" id="assistant">
+        <h2>Ask my assistant</h2>
+        <div class="box">
+          <div class="chat-log" id="chat-log" aria-live="polite">
+            <p class="bot">Hello! Ask me anything about Sunita: her studies, her work in hospitality or her plans.</p>
+          </div>
+          <form id="chat-form">
+            <label for="chat-input">Your question</label>
+            <textarea id="chat-input" name="message" style="min-height:70px"></textarea>
+            <button type="submit">Ask</button>
+            <p class="status" id="chat-status" role="status"></p>
+          </form>
+          <p class="note">AI assistant · may be wrong · messages are processed by Google Gemini</p>
+        </div>
+      </section>
+
       <footer>
         MS in Artificial Intelligence · Atlantis University
       </footer>
@@ -115,5 +172,69 @@
 </div>
 
 <script src="../../assets/feedback.js" defer></script>
+
+<!-- Contact form and chat box. Runs only off github.io (my Cloudflare page). -->
+<script>
+  // No keys here. Every key is a Cloudflare secret, used only by the Worker.
+  if (!document.documentElement.classList.contains("on-github")) {
+    async function post(path, body) {
+      const res = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const data = await res.json().catch(() => ({}));
+      return { ok: res.ok, data };
+    }
+
+    // Contact form
+    const cForm = document.getElementById("contact-form");
+    const cStatus = document.getElementById("contact-status");
+    cForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = cForm.querySelector("button");
+      btn.disabled = true;
+      cStatus.textContent = "Sending…";
+      const { ok, data } = await post("/api/contact", {
+        name: cForm.elements.name.value, email: cForm.elements.email.value, message: cForm.elements.message.value, website: cForm.elements.website.value,
+      });
+      cStatus.textContent = ok ? "Thank you! Your message was sent." : (data.error || "Something went wrong.");
+      if (ok) cForm.reset();
+      btn.disabled = false;
+    });
+
+    // Chat box
+    const MAX_MESSAGES = 10;
+    const history = [];
+    const log = document.getElementById("chat-log");
+    const chatForm = document.getElementById("chat-form");
+    const chatStatus = document.getElementById("chat-status");
+    function bubble(text, who) {
+      const p = document.createElement("p");
+      p.className = who;
+      p.textContent = text;
+      log.appendChild(p);
+      log.scrollTop = log.scrollHeight;
+    }
+    chatForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = chatForm.elements.message;
+      const question = input.value.trim();
+      if (!question) return;
+      const btn = chatForm.querySelector("button");
+      btn.disabled = true;
+      chatStatus.textContent = "Thinking…";
+      bubble(question, "you");
+      input.value = "";
+      const { ok, data } = await post("/api/chat", { message: question, history });
+      chatStatus.textContent = "";
+      if (ok) {
+        bubble(data.reply, "bot");
+        history.push({ role: "user", text: question }, { role: "assistant", text: data.reply });
+      } else {
+        bubble(data.error || "Something went wrong.", "bot");
+      }
+      const used = history.filter((m) => m.role === "user").length;
+      btn.disabled = used >= MAX_MESSAGES;
+      if (used >= MAX_MESSAGES) chatStatus.textContent = "You have reached the 10-message limit for this conversation.";
+    });
+  }
+</script>
 </body>
 </html>
