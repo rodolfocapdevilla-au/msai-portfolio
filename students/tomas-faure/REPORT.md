@@ -12,7 +12,7 @@ Line numbers below are in `src/index.js` unless a file is named. Checked on 6 De
 - My Worker checks the message (Turnstile, hidden box, empty boxes, lengths) and then asks Resend to send a plain-text email from `onboarding@resend.dev` to the address saved as `CONTACT_TO`, with Reply-To set to the visitor's email (lines 87-101). The Resend key is the Cloudflare secret `RESEND_API_KEY` (line 90).
 
 ## Which model answers my chatbot, and which account owns its key
-- Google Gemini, model `gemini-3.8-flash` (line 117). The key is the Cloudflare secret `GEMINI_API_KEY` (lines 196 and 242), created in Google AI Studio under the account: [WRITE YOUR GOOGLE ACCOUNT HERE].
+- Google Gemini, model `gemini-3.8-flash` (line 117). The key is the Cloudflare secret `GEMINI_API_KEY` (lines 196 and 242), created in Google AI Studio under the Google account faure.tomi@gmail.com.
 - Not yet verified: at the time of writing Google was answering my Worker with "busy", "quota exceeded" or timeouts, so I have not seen a real chatbot reply on my live site.
 
 ## Contact form guardrails and the line that enforces each
