@@ -28,12 +28,19 @@ const SOMETHING_WRONG = "Something went wrong. Please try again";
 
 // Chat with Google Gemini. The key is read from the Cloudflare secret GEMINI_API_KEY
 // and only ever used here on the Worker; the page never sees it.
+const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models/";
+// First choice. Google docs for gemini-3.8-flash: lowest thinking level is "low";
+// "minimal" returns an error; thinking tokens count toward maxOutputTokens.
 const GEMINI_MODEL = "gemini-3.8-flash";
-const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
-// Speed settings (Google docs for gemini-3.8-flash: lowest thinking level is "low";
-// "minimal" returns an error; thinking tokens count toward maxOutputTokens).
-const GEMINI_TIME_LIMIT_MS = 25000; // stop waiting for Gemini after 25 seconds
 const GEMINI_THINKING_LEVEL = "LOW";
+// Backup, tried once if the first choice answers 503 (busy) or 429 (limit) or is too slow.
+// Google docs: gemini-3.5-flash-lite is stable, on the free tier, and its lowest
+// thinking level is "minimal". Same key, same generateContent request.
+const GEMINI_FALLBACK_MODEL = "gemini-3.5-flash-lite";
+const GEMINI_FALLBACK_THINKING_LEVEL = "MINIMAL";
+const GEMINI_TIME_LIMIT_MS = 25000; // both tries together never wait more than 25 seconds
+const GEMINI_FIRST_TRY_MS = 15000; // the first choice gets 15 s, the backup gets what is left
+const GEMINI_MIN_FALLBACK_MS = 3000; // not worth trying the backup with less than 3 s left
 const GEMINI_MAX_OUTPUT_TOKENS = 768; // was 1024; still room for a 150-word reply after a little thinking
 const MAX_CHAT_MESSAGE = 500;
 const MAX_REPLY_WORDS = 150;
@@ -276,16 +283,36 @@ async function handleChat(request, env) {
   });
 }
 
-// Asks Gemini (generateContent, REST, as in Google's docs) and returns only the answer text,
-// or "" if anything fails. Never returns Google's error or the key.
+// Asks Gemini and returns only the answer text, or "" if anything fails.
+// Tries the first choice; if it is busy (503), over its limit (429) or too slow,
+// tries the backup model once, all within 25 seconds. Never returns Google's error or the key.
 async function askGemini(env, message) {
   if (!env.GEMINI_API_KEY) {
     console.log("chat refused: missing GEMINI_API_KEY");
     return "";
   }
 
+  const start = Date.now();
+  const first = await callGemini(env, message, GEMINI_MODEL, GEMINI_THINKING_LEVEL, GEMINI_FIRST_TRY_MS);
+  if (first.answer || !first.tryBackup) {
+    return first.answer;
+  }
+
+  const timeLeft = GEMINI_TIME_LIMIT_MS - (Date.now() - start);
+  if (timeLeft < GEMINI_MIN_FALLBACK_MS) {
+    console.log("chat failed: no time left for " + GEMINI_FALLBACK_MODEL);
+    return "";
+  }
+  console.log("chat: trying " + GEMINI_FALLBACK_MODEL);
+  const backup = await callGemini(env, message, GEMINI_FALLBACK_MODEL, GEMINI_FALLBACK_THINKING_LEVEL, timeLeft);
+  return backup.answer;
+}
+
+// One generateContent call (REST, as in Google's docs). Returns { answer, tryBackup }.
+// tryBackup is true only for 503, 429 or a time-out.
+async function callGemini(env, message, model, thinkingLevel, timeLimitMs) {
   try {
-    const res = await fetch(GEMINI_URL, {
+    const res = await fetch(GEMINI_BASE_URL + model + ":generateContent", {
       method: "POST",
       headers: {
         "x-goog-api-key": env.GEMINI_API_KEY,
@@ -296,17 +323,17 @@ async function askGemini(env, message) {
         contents: [{ role: "user", parts: [{ text: message }] }],
         generationConfig: {
           maxOutputTokens: GEMINI_MAX_OUTPUT_TOKENS,
-          thinkingConfig: { thinkingLevel: GEMINI_THINKING_LEVEL },
+          thinkingConfig: { thinkingLevel },
         },
       }),
-      // Give up after 25 seconds, so the visitor gets the short message quickly.
-      signal: AbortSignal.timeout(GEMINI_TIME_LIMIT_MS),
+      // Give up in time, so the visitor gets the short message quickly.
+      signal: AbortSignal.timeout(timeLimitMs),
     });
 
     if (!res.ok) {
-      // Only the status number goes to the log, never the key or Google's message.
-      console.log("chat failed: Gemini status " + res.status);
-      return "";
+      // Only the model and status number go to the log, never the key or Google's message.
+      console.log("chat failed: " + model + " status " + res.status);
+      return { answer: "", tryBackup: res.status === 503 || res.status === 429 };
     }
 
     const data = await res.json();
@@ -319,16 +346,18 @@ async function askGemini(env, message) {
 
     if (!answer) {
       const why = data?.promptFeedback?.blockReason || data?.candidates?.[0]?.finishReason || "no text";
-      console.log("chat failed: empty answer (" + why + ")");
+      console.log("chat failed: " + model + " empty answer (" + why + ")");
+    } else {
+      console.log("chat answered by " + model);
     }
-    return answer;
+    return { answer, tryBackup: false };
   } catch (err) {
     if (err && (err.name === "TimeoutError" || err.name === "AbortError")) {
-      console.log("chat failed: Gemini took longer than " + GEMINI_TIME_LIMIT_MS / 1000 + " seconds");
-    } else {
-      console.log("chat failed: could not reach Gemini");
+      console.log("chat failed: " + model + " took longer than " + Math.round(timeLimitMs / 1000) + " seconds");
+      return { answer: "", tryBackup: true };
     }
-    return "";
+    console.log("chat failed: could not reach " + model);
+    return { answer: "", tryBackup: false };
   }
 }
 
