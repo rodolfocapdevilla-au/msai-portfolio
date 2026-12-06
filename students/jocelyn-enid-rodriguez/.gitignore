@@ -1,0 +1,7 @@
+# Carpeta privada: nunca se sube al repositorio.
+/finances/
+
+# Generados por build.mjs y Wrangler: se recrean en cada deploy.
+/dist/
+/.wrangler/
+/node_modules/

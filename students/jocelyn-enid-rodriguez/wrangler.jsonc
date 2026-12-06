@@ -1,0 +1,16 @@
+// Worker de Cloudflare para la página de Jocelyn Enid Rodriguez.
+// Solo sirve archivos estáticos: no hay código de servidor ni secretos.
+{
+  "name": "jocelyn-enid-rodriguez",
+  "compatibility_date": "2026-12-01",
+
+  // Antes de cada deploy, Wrangler arma dist/ con la lista blanca de build.mjs.
+  "build": {
+    "command": "node build.mjs"
+  },
+
+  // Lo único que sube a internet es el contenido de dist/.
+  "assets": {
+    "directory": "./dist"
+  }
+}
