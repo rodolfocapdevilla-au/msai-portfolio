@@ -35,7 +35,8 @@
   .chat-box .chat-form { display: flex; gap: .4rem; padding: .5rem; border-top: 1px solid #ddd; }
   .chat-box .chat-form input { flex: 1; min-width: 0; padding: .5rem; font: inherit; }
   .chat-box .chat-form button { padding: .5rem .8rem; font: inherit; font-weight: 600; cursor: pointer; }
-  .chat-box.chat-closed .chat-log, .chat-box.chat-closed .chat-form { display: none; }
+  .chat-box .chat-note { margin: 0; padding: .3rem .6rem .5rem; font-size: .75rem; color: #555; }
+  .chat-box.chat-closed .chat-log, .chat-box.chat-closed .chat-form, .chat-box.chat-closed .chat-note { display: none; }
   .contact-form button { padding: .6rem 1.4rem; font: inherit; font-weight: 600; cursor: pointer; }
 </style>
 </head>
@@ -191,9 +192,10 @@
     <p>Hi! Type a message below.</p>
   </div>
   <form class="chat-form" id="chat-form" action="/api/chat" method="post">
-    <input type="text" name="message" id="chat-input" placeholder="Type a message" maxlength="1000" required autocomplete="off" aria-label="Your message">
+    <input type="text" name="message" id="chat-input" placeholder="Type a message" maxlength="500" required autocomplete="off" aria-label="Your message">
     <button type="submit">Send</button>
   </form>
+  <p class="chat-note">AI assistant · may be wrong · messages are processed by Google Gemini</p>
 </div>
 <script>
   // Chat box: send the message to /api/chat, the same way the contact form sends to /api/contact.
@@ -217,6 +219,11 @@
       log.scrollTop = log.scrollHeight;
     }
 
+    // The conversation so far, sent back with each message. The Worker checks it
+    // and enforces the limits (500 characters a message, 10 messages a conversation).
+    var turns = [];
+    var MAX_MESSAGES = 10;
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var text = input.value.trim();
@@ -227,14 +234,24 @@
       button.disabled = true;
       var data = new FormData();
       data.append("message", text);
+      data.append("history", JSON.stringify(turns));
+      var done = false;
       fetch(form.action, { method: "POST", body: data })
         .then(function (res) {
           if (!res.ok) throw new Error("failed");
           return res.text();
         })
-        .then(function (reply) { add(reply, false); })
+        .then(function (reply) {
+          turns.push({ role: "user", text: text }, { role: "model", text: reply });
+          add(reply, false);
+          if (turns.length / 2 >= MAX_MESSAGES) {
+            done = true;
+            add("This conversation has reached its limit. Reload the page to start a new one.", false);
+            input.disabled = true;
+          }
+        })
         .catch(function () { add("Something went wrong. Please try again", false); })
-        .then(function () { button.disabled = false; input.focus(); });
+        .then(function () { button.disabled = done; if (!done) input.focus(); });
     });
   })();
 </script>
