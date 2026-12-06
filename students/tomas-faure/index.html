@@ -17,6 +17,9 @@
   if (/\.github\.io$/.test(location.hostname)) document.documentElement.classList.add("on-github");
 </script>
 <style>
+  .intro-clip { margin: 0 0 1.2rem; }
+  .intro-clip video { display: block; max-width: 100%; max-height: 24rem; border-radius: .5rem; background: #000; }
+  .intro-clip figcaption { margin-top: .4rem; font-size: .85rem; color: #555; }
   .only-github { display: none; }
   .on-github .only-github { display: block; }
   .on-github .contact-form, .on-github .chat-box { display: none !important; }
@@ -75,6 +78,11 @@
       <h1>Tomas Faure</h1>
 
       <p class="only-github"><a href="https://tomas-faure.tomas-faure.workers.dev/">Write to me, or ask my assistant ›</a></p>
+
+      <figure class="intro-clip">
+        <video controls preload="metadata" playsinline src="my_clip.mp4" aria-label="Thirty-second introduction to Tomas Faure, with subtitles"></video>
+        <figcaption>Thirty seconds about me. AI-generated video made from my photo, with a script I wrote and edited with a tool I built.</figcaption>
+      </figure>
 
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">
