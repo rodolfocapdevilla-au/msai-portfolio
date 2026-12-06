@@ -1,6 +1,7 @@
 // Sunita Thapa's Worker.
 // Cloudflare first serves the files in this folder (index.html, photo.jpg, resume.pdf).
 // This code runs only when a request does not match one of those files:
+//   /clip.mp4                              -> my clip, sent in pieces for phones
 //   /assets/style.css, /assets/feedback.js -> fetched from the class site
 //   POST /api/contact                      -> contact form, sent by email with Resend
 //   POST /api/chat                         -> chatbot, answered by Google Gemini
@@ -34,6 +35,9 @@ const DAILY_LIMIT = "Sunita's assistant has reached its daily limit. Please try 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // My clip: sent in pieces when asked (iPhone Safari will not play a video otherwise).
+    if (url.pathname === "/clip.mp4") return serveVideo(request, env);
 
     // Shared class files (my page links them as ../../assets/...).
     const shared = url.pathname.match(/^\/assets\/([^/]+)$/);
@@ -154,6 +158,31 @@ ${clean(VISION)}
 
 === SOURCE 3: Sunita's voice file ===
 ${clean(VOICE)}`;
+}
+
+// ---------- Video ----------
+// Answers "Range: bytes=start-end" requests with 206 Partial Content, as phones expect.
+async function serveVideo(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response("Use GET.", { status: 405 });
+  const file = await env.ASSETS.fetch(new Request(new URL("/clip.mp4", request.url)));
+  if (!file.ok) return file;
+  const data = await file.arrayBuffer();
+  const size = data.byteLength;
+  const headers = { "Content-Type": "video/mp4", "Accept-Ranges": "bytes", "Cache-Control": "public, max-age=3600" };
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("Range") || "");
+  if (!range || (range[1] === "" && range[2] === "")) {
+    return new Response(request.method === "HEAD" ? null : data, { status: 200, headers: { ...headers, "Content-Length": String(size) } });
+  }
+  let start, end;
+  if (range[1] === "") { start = Math.max(0, size - Number(range[2])); end = size - 1; }   // "bytes=-500": last 500 bytes
+  else { start = Number(range[1]); end = range[2] === "" ? size - 1 : Math.min(Number(range[2]), size - 1); }
+  if (start >= size || start > end) {
+    return new Response(null, { status: 416, headers: { ...headers, "Content-Range": `bytes */${size}` } });
+  }
+  return new Response(request.method === "HEAD" ? null : data.slice(start, end + 1), {
+    status: 206,
+    headers: { ...headers, "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": String(end - start + 1) },
+  });
 }
 
 // ---------- Helpers ----------

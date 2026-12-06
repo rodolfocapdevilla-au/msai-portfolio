@@ -9,7 +9,10 @@
   "assets": {
     // This folder (index.html, photo.jpg, resume.pdf) is the website.
     // Files listed in .assetsignore are left out.
-    "directory": "./"
+    "directory": "./",
+    // Lets src/index.js read the files, and serve clip.mp4 in pieces (phones need this to play video).
+    "binding": "ASSETS",
+    "run_worker_first": ["/clip.mp4"]
   },
   // Lets src/index.js read my page and knowledge files as text (the chatbot's sources).
   "rules": [
