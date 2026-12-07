@@ -141,6 +141,14 @@
     .chat-panel, .chat-toggle, .chat-msg { transition: none; animation: none; }
   }
 
+  /* My clip at the top of the page: never taller than 360px. */
+  .my-clip { margin: 0 0 1.5rem; }
+  .my-clip video {
+    display: block; width: 100%; max-height: 360px; background: #000;
+    border-radius: var(--r); border: 1px solid var(--line);
+  }
+  .my-clip figcaption { margin-top: .5rem; font-size: .9rem; color: var(--ink-soft); }
+
   .contact-thanks {
     margin: 0 0 2rem; padding: 1rem 1.2rem; max-width: 560px; font-weight: 600;
     background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--r);
@@ -178,6 +186,12 @@
 
     <!-- ================= MAIN COLUMN ================= -->
     <main>
+      <!-- My clip: plays only when clicked; nothing downloads until then. -->
+      <figure class="my-clip">
+        <video src="my-clip.mp4" poster="my-clip-poster.jpg" controls preload="none" playsinline></video>
+        <figcaption>A 27-second clip I made: me replacing a phone screen at Geeks Hollywood, where I work as a repair technician.</figcaption>
+      </figure>
+
       <!-- EDIT 1 — and here -->
       <h1>Sebastian Hoyos</h1>
       <p class="contact-line github-only"><a href="https://sebastian-hoyos.hoyos9195.workers.dev">Write to me, or ask my assistant ›</a></p>
