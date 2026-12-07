@@ -85,6 +85,11 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
+    // My clip: answer range requests so it plays on iPhone (see wrangler.jsonc).
+    if (url.pathname === "/my-clip.mp4") {
+      return serveVideo(request, env);
+    }
+
     if (url.pathname === "/api/contact") {
       try {
         return await handleContact(request, env);
@@ -112,6 +117,52 @@ export default {
     return new Response("Not found", { status: 404 });
   },
 };
+
+// Sends my clip. Players ask for parts of a video with a "Range: bytes=start-end"
+// header; iPhone Safari will not play a video unless it gets back exactly that part
+// with status 206 (Partial Content). No Range header: the whole file, status 200.
+async function serveVideo(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+  }
+  const asset = await env.ASSETS.fetch(new Request(new URL("/my-clip.mp4", request.url)));
+  if (!asset.ok) return asset;
+  const data = await asset.arrayBuffer();
+  const size = data.byteLength;
+  const headers = {
+    "Content-Type": "video/mp4",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "public, max-age=3600",
+  };
+  const body = (part) => (request.method === "HEAD" ? null : part);
+
+  const range = request.headers.get("Range");
+  const m = range ? /^bytes=(\d*)-(\d*)$/.exec(range.trim()) : null;
+  if (!m || (m[1] === "" && m[2] === "")) {
+    // No range (or one we do not handle, like several ranges at once): whole file.
+    return new Response(body(data), { status: 200, headers: { ...headers, "Content-Length": String(size) } });
+  }
+  let start, end;
+  if (m[1] === "") {
+    // "bytes=-500": the last 500 bytes.
+    start = Math.max(size - Number(m[2]), 0);
+    end = size - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1);
+  }
+  if (start >= size || start > end) {
+    return new Response(null, { status: 416, headers: { ...headers, "Content-Range": `bytes */${size}` } });
+  }
+  return new Response(body(data.slice(start, end + 1)), {
+    status: 206,
+    headers: {
+      ...headers,
+      "Content-Range": `bytes ${start}-${end}/${size}`,
+      "Content-Length": String(end - start + 1),
+    },
+  });
+}
 
 // The contact form. Checks run in this order, and the first one that fails refuses:
 // 1. Turnstile token, 2. honeypot, 3. empty boxes, 4. lengths.
