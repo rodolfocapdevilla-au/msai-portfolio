@@ -141,13 +141,30 @@
     .chat-panel, .chat-toggle, .chat-msg { transition: none; animation: none; }
   }
 
-  /* My clip at the top of the page: never taller than 360px. */
-  .my-clip { margin: 0 0 1.5rem; }
+  /* My clip: the first thing under the top menu on every screen size.
+     16:9, never wider than 640px (so never taller than 360px), centred. */
+  .my-clip { max-width: 640px; margin: 0 auto 2.5rem; }
   .my-clip video {
-    display: block; width: 100%; max-height: 360px; background: #000;
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000;
     border-radius: var(--r); border: 1px solid var(--line);
   }
   .my-clip figcaption { margin-top: .5rem; font-size: .9rem; color: var(--ink-soft); }
+
+  /* Nothing may stick out past the screen edge (clip keeps the sticky menu working). */
+  html, body { max-width: 100%; overflow-x: clip; }
+  video, iframe { max-width: 100%; }
+  /* The "Verify you are human" box: never wider than the space it is in. */
+  .cf-turnstile { max-width: 100%; }
+
+  @media (max-width: 860px) {
+    .wrap { padding-top: 24px; }
+  }
+  @media (max-width: 480px) {
+    /* Room at the bottom so the Chat button never hides the last buttons. */
+    body { padding-bottom: 76px; }
+    /* A smaller Chat button that stays inside the screen. */
+    .chat-toggle { padding: .6rem .95rem; font-size: .92rem; max-width: calc(100vw - 24px); }
+  }
 
   .contact-thanks {
     margin: 0 0 2rem; padding: 1rem 1.2rem; max-width: 560px; font-weight: 600;
@@ -168,6 +185,12 @@
 </nav>
 
 <div class="wrap" id="top">
+  <!-- My clip: first thing under the top menu. Plays only when tapped; nothing downloads until then. -->
+  <figure class="my-clip">
+    <video src="my-clip.mp4" poster="my-clip-poster.jpg" controls preload="none" playsinline></video>
+    <figcaption>A 27-second clip I made: me replacing a phone screen at Geeks Hollywood, where I work as a repair technician.</figcaption>
+  </figure>
+
   <div class="cols">
 
     <!-- ================= LEFT RAIL ================= -->
@@ -186,12 +209,6 @@
 
     <!-- ================= MAIN COLUMN ================= -->
     <main>
-      <!-- My clip: plays only when clicked; nothing downloads until then. -->
-      <figure class="my-clip">
-        <video src="my-clip.mp4" poster="my-clip-poster.jpg" controls preload="none" playsinline></video>
-        <figcaption>A 27-second clip I made: me replacing a phone screen at Geeks Hollywood, where I work as a repair technician.</figcaption>
-      </figure>
-
       <!-- EDIT 1 — and here -->
       <h1>Sebastian Hoyos</h1>
       <p class="contact-line github-only"><a href="https://sebastian-hoyos.hoyos9195.workers.dev">Write to me, or ask my assistant ›</a></p>
@@ -259,6 +276,14 @@
         </div>
         <!-- Cloudflare Turnstile: adds a hidden "cf-turnstile-response" value to the form. -->
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAGb6ipyyidvltVTV"></div>
+        <script>
+          /* The normal check box is 300px wide. If there is less room (narrow phones),
+             use Cloudflare's compact box so it never sticks out past the screen edge. */
+          (function () {
+            var ts = document.currentScript.previousElementSibling;
+            if (ts.parentElement.clientWidth < 300) ts.setAttribute("data-size", "compact");
+          })();
+        </script>
         <p class="contact-error" role="alert" hidden></p>
         <button type="submit">Send</button>
       </form>
