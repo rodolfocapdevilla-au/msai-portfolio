@@ -121,6 +121,13 @@ export default {
 // Sends my clip. Players ask for parts of a video with a "Range: bytes=start-end"
 // header; iPhone Safari will not play a video unless it gets back exactly that part
 // with status 206 (Partial Content). No Range header: the whole file, status 200.
+// It also sends the file's "ID card" (ETag and Last-Modified), so a phone that asks
+// for the video in several parts can be sure every part comes from the same file.
+
+// When my-clip.mp4 was last changed. Update this date whenever the clip is replaced.
+const VIDEO_LAST_MODIFIED = new Date("2026-12-07T03:26:18Z").toUTCString();
+let videoTag = null; // { size, etag }: worked out once, then reused.
+
 async function serveVideo(request, env) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
@@ -129,14 +136,38 @@ async function serveVideo(request, env) {
   if (!asset.ok) return asset;
   const data = await asset.arrayBuffer();
   const size = data.byteLength;
+  if (!videoTag || videoTag.size !== size) {
+    // The ETag is the start of the file's SHA-256 fingerprint: it changes only if the file does.
+    const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", data));
+    const hex = [...hash.slice(0, 16)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    videoTag = { size, etag: `"${hex}"` };
+  }
+  const etag = videoTag.etag;
+  const lastModified = asset.headers.get("Last-Modified") || VIDEO_LAST_MODIFIED;
   const headers = {
     "Content-Type": "video/mp4",
     "Accept-Ranges": "bytes",
     "Cache-Control": "public, max-age=3600",
+    "ETag": etag,
+    "Last-Modified": lastModified,
+    "X-Content-Type-Options": "nosniff",
   };
   const body = (part) => (request.method === "HEAD" ? null : part);
 
-  const range = request.headers.get("Range");
+  // "Do you still have the same file I have?" Yes: 304, nothing to send again.
+  const ifNoneMatch = request.headers.get("If-None-Match");
+  const ifModifiedSince = request.headers.get("If-Modified-Since");
+  const sameTag = (value) => value.split(",").some((t) => t.trim().replace(/^W\//, "") === etag || t.trim() === "*");
+  if (ifNoneMatch ? sameTag(ifNoneMatch)
+      : ifModifiedSince && Date.parse(ifModifiedSince) >= Date.parse(lastModified)) {
+    return new Response(null, { status: 304, headers });
+  }
+
+  // "Send this part, but only if the file is still the same one." If it changed,
+  // ignore the part request and send the whole new file.
+  const ifRange = request.headers.get("If-Range");
+  const rangeAllowed = !ifRange || ifRange.trim() === etag || ifRange.trim() === lastModified;
+  const range = rangeAllowed ? request.headers.get("Range") : null;
   const m = range ? /^bytes=(\d*)-(\d*)$/.exec(range.trim()) : null;
   if (!m || (m[1] === "" && m[2] === "")) {
     // No range (or one we do not handle, like several ranges at once): whole file.

@@ -61,8 +61,12 @@
     position: fixed; right: 20px; bottom: 20px; z-index: 50;
     display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
     font-family: var(--font);
+    /* The box is as big as the hidden panel: let taps pass through it to the page
+       (video controls, buttons). Only the Chat button and the open panel take taps. */
+    pointer-events: none;
   }
   .chat-toggle {
+    pointer-events: auto;
     display: inline-flex; align-items: center; gap: .5rem;
     font: inherit; font-weight: 700; color: #fff; cursor: pointer;
     padding: .8rem 1.15rem; border-radius: 999px;
