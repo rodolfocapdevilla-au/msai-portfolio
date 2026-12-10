@@ -3,6 +3,18 @@
   "name": "modulo-5",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
+  // Keep variables that were added in the Cloudflare dashboard (for example CONTACT_TO).
+  // Without this, "wrangler deploy" would delete them.
+  // Secrets (RESEND_API_KEY) are never deleted by a deploy and never go in this file.
+  "keep_vars": true,
+  // Lets the Worker read my .md files (knowledge folder) as plain text, inside the Worker only.
+  // This does not publish them: .assetsignore keeps knowledge/ off the website.
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+  // The small memory for the counters of the chat and the contact form (see Conversation in src/index.js).
+  "durable_objects": { "bindings": [{ "name": "CONVERSATIONS", "class_name": "Conversation" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversation"] }],
+  // Keeps a record of errors that I can read in the Cloudflare dashboard.
+  "observability": { "enabled": true },
   "assets": {
     // This folder (index.html, photo.jpg, resume.pdf and the project images) is the website.
     // Files and folders listed in .assetsignore are left out.

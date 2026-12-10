@@ -24,6 +24,9 @@
   .contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--blue);border-color:var(--blue);background:#fff}
   /* Hidden box for robots: pushed far off the screen so people never see it */
   .contact-form .trap{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+  .contact-form .form-status{margin:0 0 12px;color:var(--red);font-size:14px;font-weight:600}
+  .contact-form .form-status:empty{display:none}
+  .contact-form button:disabled{opacity:.6;cursor:default}
   .contact-form button{
     font:inherit;font-weight:600;color:#fff;background:var(--blue);border:0;
     border-radius:var(--r);padding:12px 24px;cursor:pointer;
@@ -45,6 +48,21 @@
 </nav>
 
 <div class="wrap" id="top">
+  <!-- ===== Short video. It only plays when the visitor presses play ===== -->
+  <!-- Subtitles are separate files (English is the default). The visitor picks them in the player's menu -->
+  <style>.clip video::cue{font-size:13px;line-height:1.3}</style>
+  <figure class="clip" style="margin:0 0 28px;text-align:center">
+    <video controls playsinline preload="none" poster="my_clip-poster.jpg" width="404" height="720"
+           aria-label="24-second clip from a talk about trading, spoken in Spanish, with English and Spanish subtitles"
+           style="display:inline-block;width:auto;height:360px;max-width:100%;border-radius:12px;background:#000">
+      <source src="my_clip.mp4" type="video/mp4">
+      <track kind="subtitles" src="my_clip.en.vtt" srclang="en" label="English" default>
+      <track kind="subtitles" src="my_clip.es.vtt" srclang="es" label="Español">
+      Your browser cannot play this video. <a href="my_clip.mp4">Download the clip</a>.
+    </video>
+    <figcaption style="margin-top:8px;font-size:14px;color:#5b6577">A 24-second clip from a talk about trading, in Spanish, that I cut and subtitled with AI tools.<br>Subtitles in English or Spanish: choose in the video player's menu.</figcaption>
+  </figure>
+
   <div class="cols">
 
     <!-- ================= LEFT RAIL ================= -->
@@ -65,9 +83,16 @@
       <!-- EDIT 1 — and here -->
       <h1>Jaime Lopez</h1>
 
+      <!-- Only on the class site (GitHub Pages). Hidden on my own Cloudflare address. -->
+      <p class="class-only" hidden style="margin:6px 0 14px;font-weight:600"><a href="https://modulo-5.mikecrv2019.workers.dev/#contact">Write to me ›</a></p>
+      <script>
+        // Shows the link above only when the page is opened on the class site.
+        if (/\.github\.io$/.test(location.hostname)) document.querySelector(".class-only").hidden = false;
+      </script>
+
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">
-        Bachelor's in Business Administration with experience in commercial aviation and ramp handling, supervising teams, KPIs, and process improvement to optimize customer service and reduce costs. Currently combining aircraft component repair and data analysis with my Master's in Artificial Intelligence, focused on data-driven decision-making.
+        Bachelor's in Business Administration with experience in commercial aviation and ramp handling, supervising teams, KPIs, and process improvement to optimize customer service and reduce costs. Currently combining aircraft maintenance and data analysis with my Master's in Artificial Intelligence, focused on data-driven decision-making.
       </p>
 
       <!-- ===== EDIT 5 of 5 — four project cards ===== -->
@@ -88,7 +113,7 @@
 
       </div>
 
-      <!-- ===== Contact form. My Worker checks the message; it does not send email yet ===== -->
+      <!-- ===== Contact form. My Worker checks the message and sends it to me by email ===== -->
       <h2 id="contact">Contact</h2>
       <form class="contact-form" method="post" action="https://modulo-5.mikecrv2019.workers.dev/contact">
         <div class="field">
@@ -108,8 +133,62 @@
           <label for="contact-website">Leave this box empty</label>
           <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
         </div>
+        <p class="form-status" role="alert"></p>
         <button type="submit">Send message</button>
       </form>
+      <script>
+        // Sends the form without leaving the page. When the message is sent, the form
+        // is replaced by a thank-you. Without JavaScript the form still works as a normal form.
+        (function () {
+          var form = document.querySelector(".contact-form");
+          if (!form || !window.fetch || !window.FormData) return;
+          var status = form.querySelector(".form-status");
+          var button = form.querySelector("button[type=submit]");
+          var failed = "Something went wrong. Please try again.";
+
+          form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            status.textContent = "";
+            button.disabled = true;
+
+            fetch(form.action, {
+              method: "POST",
+              body: new FormData(form),
+              headers: { Accept: "application/json" }
+            })
+              .then(function (response) {
+                return response.json().then(function (data) {
+                  return { ok: response.ok, data: data };
+                });
+              })
+              .then(function (result) {
+                if (result.ok) {
+                  var thanks = document.createElement("div");
+                  thanks.className = "contact-form";
+                  thanks.setAttribute("role", "status");
+                  var title = document.createElement("h3");
+                  title.textContent = "Thank you";
+                  var text = document.createElement("p");
+                  text.textContent = "Your message was sent.";
+                  thanks.appendChild(title);
+                  thanks.appendChild(text);
+                  form.replaceWith(thanks);
+                } else {
+                  // Show the Worker's reasons (empty box, too long...). For other errors, one simple line.
+                  var problems = result.data && result.data.problems;
+                  status.textContent = (problems && problems.length && result.data.message !== failed)
+                    ? problems.join(" ")
+                    : failed;
+                  button.disabled = false;
+                }
+              })
+              .catch(function () {
+                status.textContent = failed;
+                button.disabled = false;
+              });
+          });
+        })();
+      </script>
 
       <!-- ===== Thursday: fill these in ===== -->
       <h2 id="education">Education &amp; Experience</h2>
@@ -141,6 +220,122 @@
 
   </div>
 </div>
+
+<!-- ===== Chat box (bottom right). It sends each message to my Worker, which asks Google Gemini ===== -->
+<style>
+  .chat{position:fixed;right:18px;bottom:18px;z-index:9000;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  .chat[hidden],.chat-panel[hidden]{display:none}
+  /* On the class site the red Feedback button already sits in this corner, so the chat goes above it */
+  .chat.raised{bottom:76px}
+  .chat button{font:inherit;font-weight:600;font-size:14px;cursor:pointer;border:0;color:#fff;background:var(--blue)}
+  .chat button:hover{background:var(--blue-dark)}
+  .chat button:disabled{opacity:.6;cursor:default}
+  .chat .chat-toggle{border-radius:999px;padding:12px 22px;box-shadow:0 4px 16px rgba(0,0,0,.22)}
+  .chat-panel{width:300px;max-width:calc(100vw - 36px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 30px rgba(16,24,40,.18);overflow:hidden}
+  .chat-head{background:var(--blue);color:#fff;padding:10px 14px;font-weight:700;font-size:14px}
+  .chat-log{height:220px;max-height:40vh;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.45}
+  .chat-msg{flex:none;max-width:85%;margin:0;padding:8px 11px;border-radius:10px;background:var(--bg-soft);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
+  .chat-msg.mine{align-self:flex-end;background:var(--blue);color:#fff}
+  .chat-form{display:flex;gap:8px;margin:0;padding:10px;border-top:1px solid var(--line)}
+  .chat-form input{flex:1;min-width:0;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--r)}
+  .chat .chat-form button{border-radius:var(--r);padding:8px 14px}
+  .chat-note{margin:0;padding:0 12px 10px;font-size:11px;line-height:1.4;color:#5b6577}
+</style>
+<div class="chat" hidden>
+  <div class="chat-panel" id="chat-panel" hidden>
+    <div class="chat-head">Chat</div>
+    <div class="chat-log" aria-live="polite">
+      <p class="chat-msg">Hi. Ask me about Jaime. Answers come from Google Gemini (AI) and can be wrong. Please do not share private information. Up to 10 messages, 500 characters each.</p>
+    </div>
+    <form class="chat-form">
+      <input type="text" name="message" aria-label="Your message" placeholder="Type a message" maxlength="500" autocomplete="off" required>
+      <button type="submit">Send</button>
+    </form>
+    <p class="chat-note">Asistente de IA · puede equivocarse · los mensajes los procesa gemini</p>
+  </div>
+  <button type="button" class="chat-toggle" aria-expanded="false" aria-controls="chat-panel">Chat</button>
+</div>
+<script>
+  // Opens and closes the chat box, and sends each message to my Worker.
+  // Text is always added as plain text, never as HTML.
+  (function () {
+    var address = "https://modulo-5.mikecrv2019.workers.dev/chat";
+    var box = document.querySelector(".chat");
+    if (!box || !window.fetch || !window.FormData) return;
+    var panel = box.querySelector(".chat-panel");
+    var toggle = box.querySelector(".chat-toggle");
+    var log = box.querySelector(".chat-log");
+    var form = box.querySelector(".chat-form");
+    var input = form.querySelector("input");
+    var button = form.querySelector("button");
+    var failed = "Something went wrong. Please try again.";
+    // The code my Worker gives this conversation. It is kept while this browser tab stays open.
+    var conversation = "";
+    var full = false;
+    try { conversation = sessionStorage.getItem("chat-conversation") || ""; } catch (e) {}
+
+    // Remembers the code, and locks the box when my Worker says no messages are left.
+    function follow(answer) {
+      if (answer.conversation) {
+        conversation = answer.conversation;
+        try { sessionStorage.setItem("chat-conversation", conversation); } catch (e) {}
+      }
+      if (answer.remaining === 0) {
+        full = true;
+        input.disabled = true;
+        input.placeholder = "Message limit reached";
+      }
+    }
+
+    function add(text, mine) {
+      var line = document.createElement("p");
+      line.className = mine ? "chat-msg mine" : "chat-msg";
+      line.textContent = text;
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+      return line;
+    }
+
+    function show(open) {
+      panel.hidden = !open;
+      toggle.textContent = open ? "Close" : "Chat";
+      toggle.setAttribute("aria-expanded", String(open));
+      if (open) input.focus();
+    }
+
+    toggle.addEventListener("click", function () { show(panel.hidden); });
+    box.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !panel.hidden) { show(false); toggle.focus(); }
+    });
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var text = input.value.trim();
+      if (!text || button.disabled) return;
+      var data = new FormData();
+      data.append("message", text);
+      if (conversation) data.append("conversation", conversation);
+      add(text, true);
+      input.value = "";
+      button.disabled = true;
+      // The answer can take a few seconds, so a placeholder is shown meanwhile.
+      var waiting = add("Typing…", false);
+      function show_answer(text) {
+        waiting.textContent = text;
+        log.scrollTop = waiting.offsetTop - log.offsetTop - 12;
+      }
+
+      fetch(address, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then(function (response) { return response.json(); })
+        .then(function (answer) { show_answer(answer.message || failed); follow(answer); })
+        .catch(function () { show_answer(failed); })
+        .then(function () { button.disabled = full; });
+    });
+
+    if (/\.github\.io$/.test(location.hostname)) box.classList.add("raised");
+    box.hidden = false;
+  })();
+</script>
 
 <script src="../../assets/feedback.js" defer></script>
 </body>
