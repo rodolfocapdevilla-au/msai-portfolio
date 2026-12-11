@@ -34,7 +34,9 @@
      Give any future form or chat the class "contact-form" or "chat-box". */
   html.on-github .contact-form,
   html.on-github .chat-box,
-  html.on-github .contact-form-heading { display: none !important; }
+  html.on-github .contact-form-heading,
+  html.on-github .privacy-note { display: none !important; }
+  .privacy-note { max-width: 560px; margin: -1rem 0 2rem; font-size: .85rem; color: var(--ink-soft); }
 
   /* Contact form, using the class colors. */
   .contact-form { display: grid; gap: .9rem; max-width: 560px; margin: 0 0 2rem; }
@@ -183,7 +185,8 @@
   <a class="badge" href="#top">Sebastian Hoyos</a>
   <a class="pill" href="#projects">Projects</a>
   <a class="pill" href="#education">Education &amp; Experience</a>
-  <a class="pill" href="../../">All students</a>
+  <!-- Full address, so it also works on my own workers.dev address (../../ came back to this page there). -->
+  <a class="pill" href="https://rodolfocapdevilla-au.github.io/msai-portfolio/">All students</a>
   <span class="spacer"></span>
   <a class="pill" href="https://atlantisuniversity.edu/program/master-of-science-in-artificial-intelligence/" target="_blank" rel="noopener">MS in AI</a>
 </nav>
@@ -193,7 +196,7 @@
        preload="metadata" fetches only the start of the file, so phones know its length. -->
   <figure class="my-clip">
     <video src="my-clip.mp4?v=2" poster="my-clip-poster.jpg" controls preload="metadata" playsinline></video>
-    <figcaption>A 27-second clip I made: me replacing a phone screen at Geeks Hollywood, where I work as a repair technician.</figcaption>
+    <figcaption>A 27-second clip I made: me replacing a phone screen.</figcaption>
   </figure>
 
   <div class="cols">
@@ -231,7 +234,7 @@
         <article class="card">
           <img src="project-repair-tracker.jpg" alt="Illustration of a phone being repaired next to a repair ticket with status steps">
           <h3>Repair order tracker (in progress)</h3>
-          <p>A repair-order web app for Geeks Hollywood, the phone repair shop where I work as a technician. I designed the intake flow, ticket numbers, status tracking and customer ticket lookup, and built it with AI tools in Node.js, Express and SQLite. The result is a working prototype now in testing, with its code public on my GitHub.</p>
+          <p>A repair-order web app built for Geeks Hollywood, a phone repair shop. I designed the intake flow, ticket numbers, status tracking and customer ticket lookup, and built it with AI tools in Node.js, Express and SQLite. The result is a working prototype now in testing, with its code public on my GitHub.</p>
         </article>
 
         <article class="card">
@@ -248,15 +251,22 @@
         <div>
           <h3>Education</h3>
           <ul class="chain">
-            <li>MS in Artificial Intelligence (2026 – present)<div class="where">Atlantis University</div></li>
+            <li>MS in Artificial Intelligence (MSAI), 2026 – present<div class="where">Atlantis University</div></li>
             <li>Associate degree (2023 – 2025)<div class="where">United International College</div></li>
+          </ul>
+          <h3>Skills</h3>
+          <ul class="chain">
+            <li>AI-assisted app development<div class="where">Claude, ChatGPT, Gemini, Lovable</div></li>
+            <li>Web app prototyping<div class="where">Node.js, Express, SQLite, GitHub</div></li>
+            <li>Device diagnostics and repair<div class="where">Smartphones and laptops</div></li>
+            <li>Languages<div class="where">Spanish (native), English (professional)</div></li>
           </ul>
         </div>
         <div>
-          <h3>Experience</h3>
+          <h3>Selected Experience</h3>
           <ul class="chain">
-            <li>Admissions &amp; Marketing (2026 – present)<div class="where">Atlantis University</div></li>
-            <li>Repair Technician (2025 – present)<div class="where">Geeks Hollywood</div></li>
+            <li>Admissions &amp; Marketing<div class="where">Atlantis University · Lead management in Zoho CRM, bilingual email campaigns and the admissions WhatsApp Business account</div></li>
+            <li>Repair Technician<div class="where">Geeks Hollywood · Smartphone and laptop diagnostics and repair, customer intake and sales</div></li>
           </ul>
         </div>
       </div>
@@ -292,6 +302,8 @@
         <p class="contact-error" role="alert" hidden></p>
         <button type="submit">Send</button>
       </form>
+      <!-- Privacy note: hidden on github.io, like the form and the chat. Keep it true to src/index.js. -->
+      <p class="privacy-note">Privacy: the contact form sends your name, email and message to Sebastian as an email, through the Resend email service. The chat sends each message you type to Google Gemini, which writes the answer. Cloudflare Turnstile checks that you are a person. Resend and Google handle that text under their own privacy terms. This site has no database, so it keeps no other copy.</p>
 
       <footer>
         MS in Artificial Intelligence · Atlantis University
@@ -305,7 +317,7 @@
 <div class="chat-box">
   <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with my assistant">
     <div class="chat-head">
-      <div>Ask my assistant<small>Questions about my work and studies</small></div>
+      <div>Ask my assistant<small>Questions about my projects and studies</small></div>
       <button type="button" class="chat-close" aria-label="Close chat">×</button>
     </div>
     <div class="chat-log" aria-live="polite">
