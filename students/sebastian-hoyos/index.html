@@ -34,7 +34,9 @@
      Give any future form or chat the class "contact-form" or "chat-box". */
   html.on-github .contact-form,
   html.on-github .chat-box,
-  html.on-github .contact-form-heading { display: none !important; }
+  html.on-github .contact-form-heading,
+  html.on-github .privacy-note { display: none !important; }
+  .privacy-note { max-width: 560px; margin: -1rem 0 2rem; font-size: .85rem; color: var(--ink-soft); }
 
   /* Contact form, using the class colors. */
   .contact-form { display: grid; gap: .9rem; max-width: 560px; margin: 0 0 2rem; }
@@ -61,8 +63,12 @@
     position: fixed; right: 20px; bottom: 20px; z-index: 50;
     display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
     font-family: var(--font);
+    /* The box is as big as the hidden panel: let taps pass through it to the page
+       (video controls, buttons). Only the Chat button and the open panel take taps. */
+    pointer-events: none;
   }
   .chat-toggle {
+    pointer-events: auto;
     display: inline-flex; align-items: center; gap: .5rem;
     font: inherit; font-weight: 700; color: #fff; cursor: pointer;
     padding: .8rem 1.15rem; border-radius: 999px;
@@ -141,6 +147,31 @@
     .chat-panel, .chat-toggle, .chat-msg { transition: none; animation: none; }
   }
 
+  /* My clip: the first thing under the top menu on every screen size.
+     16:9, never wider than 640px (so never taller than 360px), centred. */
+  .my-clip { max-width: 640px; margin: 0 auto 2.5rem; }
+  .my-clip video {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000;
+    border-radius: var(--r); border: 1px solid var(--line);
+  }
+  .my-clip figcaption { margin-top: .5rem; font-size: .9rem; color: var(--ink-soft); }
+
+  /* Nothing may stick out past the screen edge (clip keeps the sticky menu working). */
+  html, body { max-width: 100%; overflow-x: clip; }
+  video, iframe { max-width: 100%; }
+  /* The "Verify you are human" box: never wider than the space it is in. */
+  .cf-turnstile { max-width: 100%; }
+
+  @media (max-width: 860px) {
+    .wrap { padding-top: 24px; }
+  }
+  @media (max-width: 480px) {
+    /* Room at the bottom so the Chat button never hides the last buttons. */
+    body { padding-bottom: 76px; }
+    /* A smaller Chat button that stays inside the screen. */
+    .chat-toggle { padding: .6rem .95rem; font-size: .92rem; max-width: calc(100vw - 24px); }
+  }
+
   .contact-thanks {
     margin: 0 0 2rem; padding: 1rem 1.2rem; max-width: 560px; font-weight: 600;
     background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--r);
@@ -154,12 +185,20 @@
   <a class="badge" href="#top">Sebastian Hoyos</a>
   <a class="pill" href="#projects">Projects</a>
   <a class="pill" href="#education">Education &amp; Experience</a>
-  <a class="pill" href="../../">All students</a>
+  <!-- Full address, so it also works on my own workers.dev address (../../ came back to this page there). -->
+  <a class="pill" href="https://rodolfocapdevilla-au.github.io/msai-portfolio/">All students</a>
   <span class="spacer"></span>
   <a class="pill" href="https://atlantisuniversity.edu/program/master-of-science-in-artificial-intelligence/" target="_blank" rel="noopener">MS in AI</a>
 </nav>
 
 <div class="wrap" id="top">
+  <!-- My clip: first thing under the top menu. Plays only when tapped (no autoplay);
+       preload="metadata" fetches only the start of the file, so phones know its length. -->
+  <figure class="my-clip">
+    <video src="my-clip.mp4?v=2" poster="my-clip-poster.jpg" controls preload="metadata" playsinline></video>
+    <figcaption>A 27-second clip I made: me replacing a phone screen.</figcaption>
+  </figure>
+
   <div class="cols">
 
     <!-- ================= LEFT RAIL ================= -->
@@ -172,8 +211,8 @@
       <!-- ===== EDIT 3 of 5 — your four links. Every href must start with https:// ===== -->
       <a class="rail-link" href="https://www.linkedin.com/in/sebastian-hoyos-chartuni-809b81372">LinkedIn profile</a>
       <a class="rail-link" href="https://github.com/sebastianhoyosaidev">GitHub profile</a>
-      <a class="rail-link" href="https://drive.google.com/file/d/1jBhCtFJ4oEOe1xZPLeoNOEYctMskoniT/view?usp=sharing">Résumé</a>
-      <a class="rail-link" href="https://github.com/sebastianhoyosaidev/TrackingGHphones">Repair Tracker app</a>
+      <a class="rail-link" href="cv.pdf" download>Résumé</a>
+      <a class="rail-link" href="https://sebastian-hoyos.hoyos9195.workers.dev/#contact">Contact me</a>
     </aside>
 
     <!-- ================= MAIN COLUMN ================= -->
@@ -184,8 +223,8 @@
 
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">
-        Whether I’m taking apart a device, exploring financial markets, or building with AI,
-        I’m always curious about how things work and how they can work better.
+        I’m an artificial intelligence student who learns by building practical projects with AI tools.
+        Whether I’m taking apart a phone or building an app, I want to understand how things work and how they can work better.
       </p>
 
       <!-- ===== EDIT 5 of 5 — four project cards ===== -->
@@ -194,14 +233,25 @@
 
         <article class="card">
           <img src="project-repair-tracker.jpg" alt="Illustration of a phone being repaired next to a repair ticket with status steps">
-          <h3>Repair order tracker (in progress)</h3>
-          <p>A repair-order web app I am building for the phone repair shop where I work: fast intake with ticket numbers, status tracking, customer ticket lookup and a small dashboard. Node.js, Express and SQLite.</p>
+          <h3>Repair order tracker (prototype in development)</h3>
+          <p>A web app I am building with AI tools for Geeks Hollywood, a phone repair shop. Built so far: a Spanish intake form, ticket numbers, search, repair status steps, and a page where customers check the status of their repair. It uses Node.js, Express and SQLite. The project is still in development, and its code is private.</p>
         </article>
 
         <article class="card">
           <img src="project-tradingeek.jpg" alt="Illustration of a trading candlestick chart with a learning path rising to a flag">
-          <h3>Tradingeek – Ruta de Trading</h3>
-          <p>A learning app for technical trading that I am building with Lovable and AI tools, connected to GitHub.</p>
+          <h3>Tradingeek (personal project, under construction)</h3>
+          <p>A personal project to explore technical trading strategies with historical price data. I am building it with Lovable, and the code is in a private repository. It is still under construction.</p>
+        </article>
+
+        <article class="card">
+          <img src="my-clip-poster.jpg" alt="Frame from my phone repair clip with a yellow subtitle">
+          <h3>Video clipper</h3>
+          <p>A tool I built with Claude Code that turns a talk video into a short clip. It transcribes the video with Faster Whisper, cuts the chosen moment with FFmpeg, blurs scannable codes, removes pauses, adds subtitles and makes a vertical version. The clip at the top of this page came from it.</p>
+        </article>
+
+        <article class="card">
+          <h3>This page and its AI assistant</h3>
+          <p>My portfolio page runs on Cloudflare Workers. Its contact form is checked by Cloudflare Turnstile and sent by email through Resend. On my Cloudflare address it also has a chat assistant built on Google Gemini that answers only from the text of this page, in 150 words or fewer, with up to 10 messages per conversation.</p>
         </article>
 
       </div>
@@ -212,15 +262,23 @@
         <div>
           <h3>Education</h3>
           <ul class="chain">
-            <li>MS in Artificial Intelligence (2026 – present)<div class="where">Atlantis University</div></li>
+            <li>MS in Artificial Intelligence (MSAI), 2026 – present<div class="where">Atlantis University</div></li>
             <li>Associate degree (2023 – 2025)<div class="where">United International College</div></li>
+          </ul>
+          <h3>Skills</h3>
+          <ul class="chain">
+            <li>AI-assisted app development<div class="where">Claude, Claude Code, ChatGPT, Gemini, Lovable</div></li>
+            <li>Web app prototyping<div class="where">Node.js, Express, SQLite, Cloudflare Workers, GitHub</div></li>
+            <li>AI video tools<div class="where">Faster Whisper, FFmpeg</div></li>
+            <li>Device diagnostics and repair<div class="where">Smartphones and laptops</div></li>
+            <li>Languages<div class="where">Spanish (native), English (professional)</div></li>
           </ul>
         </div>
         <div>
-          <h3>Experience</h3>
+          <h3>Selected Experience</h3>
           <ul class="chain">
-            <li>Admissions &amp; Marketing (2026 – present)<div class="where">Atlantis University</div></li>
-            <li>Repair Technician (2025 – present)<div class="where">Geeks Hollywood</div></li>
+            <li>Admissions &amp; Marketing<div class="where">Atlantis University · Lead management in Zoho CRM, bilingual email campaigns and the admissions WhatsApp Business account</div></li>
+            <li>Repair Technician<div class="where">Geeks Hollywood · Smartphone and laptop diagnostics and repair, customer intake and sales</div></li>
           </ul>
         </div>
       </div>
@@ -245,9 +303,19 @@
         </div>
         <!-- Cloudflare Turnstile: adds a hidden "cf-turnstile-response" value to the form. -->
         <div class="cf-turnstile" data-sitekey="0x4AAAAAAGb6ipyyidvltVTV"></div>
+        <script>
+          /* The normal check box is 300px wide. If there is less room (narrow phones),
+             use Cloudflare's compact box so it never sticks out past the screen edge. */
+          (function () {
+            var ts = document.currentScript.previousElementSibling;
+            if (ts.parentElement.clientWidth < 300) ts.setAttribute("data-size", "compact");
+          })();
+        </script>
         <p class="contact-error" role="alert" hidden></p>
         <button type="submit">Send</button>
       </form>
+      <!-- Privacy note: hidden on github.io, like the form and the chat. Keep it true to src/index.js. -->
+      <p class="privacy-note">Privacy: the contact form sends your name, email and message to Sebastian as an email, through the Resend email service. The chat sends each message you type to Google Gemini, which writes the answer. Cloudflare Turnstile checks that you are a person. Resend and Google handle that text under their own privacy terms. This site has no database, so it keeps no other copy.</p>
 
       <footer>
         MS in Artificial Intelligence · Atlantis University
@@ -261,7 +329,7 @@
 <div class="chat-box">
   <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with my assistant">
     <div class="chat-head">
-      <div>Ask my assistant<small>Questions about my work and studies</small></div>
+      <div>Ask my assistant<small>Questions about my projects and studies</small></div>
       <button type="button" class="chat-close" aria-label="Close chat">×</button>
     </div>
     <div class="chat-log" aria-live="polite">
