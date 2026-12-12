@@ -10,5 +10,11 @@
   // Never deploy without .assetsignore.
   "assets": {
     "directory": "./"
-  }
+  },
+
+  // Let my Worker code read my page and my knowledge/ files as plain text.
+  // They are built into the Worker, not served: .assetsignore still keeps knowledge/ off the site.
+  "rules": [
+    { "type": "Text", "globs": ["**/*.md", "**/*.html"], "fallthrough": true }
+  ]
 }
