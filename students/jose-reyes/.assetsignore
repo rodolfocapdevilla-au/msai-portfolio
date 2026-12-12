@@ -1,0 +1,26 @@
+# Archivos y carpetas que NUNCA deben ir a internet.
+# Solo se publica mi página: index.html, photo.jpg, proyecto-*.jpg y resume.pdf.
+
+# Configuración y código del Worker
+wrangler.jsonc
+src/
+.assetsignore
+.gitignore
+
+# Carpetas privadas
+finances/
+knowledge/
+
+# Notas y textos
+*.md
+*.txt
+
+# Página vieja del CV (ya no se usa; el botón abre resume.pdf)
+cv.html
+
+# Secretos y herramientas descargadas
+.dev.vars
+.env
+.wrangler/
+node_modules/
+.DS_Store

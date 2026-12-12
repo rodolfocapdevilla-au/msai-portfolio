@@ -1,0 +1,20 @@
+// Ajustes de Cloudflare para la página de José Ángel Reyes Cañada.
+{
+  "name": "mai500jrc",
+  "main": "src/index.js",
+  // Conserva las variables guardadas en el panel de Cloudflare (CONTACT_TO) al hacer deploy.
+  "keep_vars": true,
+  // Guarda los registros del Worker (errores) para poder revisarlos en el panel de Cloudflare.
+  "observability": { "enabled": true },
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    // Esta carpeta es el sitio web. Lo que está en .assetsignore NO se publica.
+    "directory": "./",
+    // Permite que el Worker lea mi propia página para dársela al chat.
+    "binding": "ASSETS"
+  },
+  // Espacio KV "CHAT_COUNT": guarda cuántas respuestas dio el asistente hoy (tope diario).
+  "kv_namespaces": [{ "binding": "CHAT_COUNT", "id": "b3165973be7c4cca9e7100aefdd22bcb" }],
+  // Los archivos .md de knowledge se empaquetan como texto dentro del Worker.
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }]
+}
