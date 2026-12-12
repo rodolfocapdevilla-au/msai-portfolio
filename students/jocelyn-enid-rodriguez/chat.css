@@ -1,0 +1,156 @@
+/* Cuadro de chat (diapositiva 54). Usa las variables de color de assets/style.css.
+   Se coloca ENCIMA del botón rojo de Feedback (que está en right:18px; bottom:18px)
+   para no taparlo, y por debajo de su panel (z-index 9998) para que Feedback
+   siempre quede delante cuando se abre. */
+
+.chat {
+  --chat-gap: 78px;            /* distancia desde abajo: deja libre el botón de Feedback */
+  position: fixed;
+  right: 18px;
+  bottom: var(--chat-gap);
+  z-index: 9990;
+  font-family: var(--font);
+}
+
+/* Botón redondo para abrir el chat */
+.chat-launcher {
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .22);
+}
+.chat-launcher:hover { background: var(--blue-dark); }
+.chat-launcher svg { width: 26px; height: 26px; }
+
+/* Ventana del chat */
+.chat-panel {
+  width: 360px;
+  height: min(520px, calc(100vh - var(--chat-gap) - 24px));
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.chat-panel[hidden], .chat-launcher[hidden] { display: none; }
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 12px 12px 16px;
+  background: var(--blue);
+  color: #fff;
+}
+.chat-title { flex: 1; min-width: 0; }
+.chat-title h2 { margin: 0; font-size: 16px; line-height: 1.3; color: #fff; }
+.chat-title p { margin: 2px 0 0; font-size: 12.5px; opacity: .9; }
+.chat-icon-btn {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.chat-icon-btn:hover { background: rgba(255, 255, 255, .18); }
+
+/* Minimizado: solo queda visible la barra azul del encabezado */
+.chat.is-minimized .chat-panel { height: auto; }
+.chat.is-minimized .chat-log,
+.chat.is-minimized .chat-form { display: none; }
+
+.chat-log {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  background: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.chat-msg {
+  max-width: 85%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chat-msg.from-bot { align-self: flex-start; background: #fff; border: 1px solid var(--line); color: var(--ink); }
+.chat-msg.from-user { align-self: flex-end; background: var(--blue); color: #fff; }
+.chat-msg.is-error { background: #FDECEC; border-color: #F3C4C4; color: #8E1B1B; }
+.chat-msg.is-typing { color: var(--ink-soft); font-style: italic; }
+
+.chat-form {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.chat-input {
+  flex: 1;
+  min-height: 42px;
+  max-height: 120px;
+  resize: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: 400 15px/1.4 var(--font);   /* 15px o más: evita el zoom automático en iPhone */
+  color: var(--ink);
+}
+.chat-input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.chat-send {
+  border: 0;
+  border-radius: 10px;
+  padding: 0 16px;
+  background: var(--blue);
+  color: #fff;
+  font: 700 14px var(--font);
+  cursor: pointer;
+}
+.chat-send:hover { background: var(--blue-dark); }
+.chat-send:disabled { opacity: .55; cursor: default; }
+
+.chat-launcher:focus-visible,
+.chat-icon-btn:focus-visible,
+.chat-send:focus-visible { outline: 3px solid #FFB020; outline-offset: 2px; }
+
+/* Teléfonos: la ventana ocupa casi todo el ancho, siempre encima de Feedback */
+@media (max-width: 520px) {
+  .chat { right: 12px; --chat-gap: 74px; }
+  .chat:not(.is-closed) { left: 12px; }
+  .chat-panel { width: 100%; height: calc(100dvh - var(--chat-gap) - 16px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chat-panel { animation: chat-in .16s ease-out; }
+  @keyframes chat-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
+
+/* Aviso y contador (diapositiva 55) */
+.chat-foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0 12px 10px;
+  background: var(--bg);
+}
+.chat-notice { flex: 1; font-size: 11.5px; line-height: 1.4; color: var(--ink-soft); }
+.chat-notice p { margin: 0; }
+.chat-count { margin: 0; font-size: 11.5px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.chat-count.is-full { color: #8E1B1B; font-weight: 700; }
+.chat.is-minimized .chat-foot { display: none; }

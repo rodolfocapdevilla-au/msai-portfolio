@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Portfolio Architecture
+  Editable source. Render to PNG (2x) with headless Chrome, flags:
+    headless=new, hide-scrollbars, force-device-scale-factor=2,
+    window-size=1800,1150, screenshot=diagrama.png (input: architecture.svg)
+  Based on repository files at commit 9b5ded3, deployed as Cloudflare version af207068 (2026-12-12). Secret values are intentionally omitted.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1150" viewBox="0 0 1800 1150"
+     font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="13" fill="#1f2933">
+  <defs>
+    <marker id="a-run" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+    <marker id="a-pub" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker>
+    <marker id="a-inf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="none" stroke="#6b7280" stroke-width="1.5"/></marker>
+    <marker id="a-pend" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+    <marker id="a-bind" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <style>
+      .zone-title { font-size: 18px; font-weight: 700; }
+      .zone-sub { font-size: 12px; fill: #b91c1c; }
+      .box-title { font-size: 15px; font-weight: 700; }
+      .small { font-size: 12px; }
+      .muted { fill: #4b5563; }
+      .run { stroke: #1d4ed8; stroke-width: 2.2; fill: none; marker-end: url(#a-run); }
+      .pub { stroke: #374151; stroke-width: 2; stroke-dasharray: 8 5; fill: none; marker-end: url(#a-pub); }
+      .inf { stroke: #6b7280; stroke-width: 2; stroke-dasharray: 3 5; fill: none; marker-end: url(#a-inf); }
+      .pend { stroke: #b45309; stroke-width: 2.2; stroke-dasharray: 8 5; fill: none; marker-end: url(#a-pend); }
+      .bind { stroke: #6b7280; stroke-width: 1.8; stroke-dasharray: 2 4; fill: none; marker-end: url(#a-bind); }
+      .lbl-run { font-size: 12px; font-weight: 600; fill: #1d4ed8; }
+      .lbl-pub { font-size: 12px; font-weight: 600; fill: #374151; }
+      .lbl-inf { font-size: 12px; font-weight: 600; fill: #6b7280; }
+      .lbl-pend { font-size: 12px; font-weight: 600; fill: #b45309; }
+      .boundary { fill-opacity: 1; stroke: #dc2626; stroke-width: 2; stroke-dasharray: 10 6; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1150" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="30" y="36" font-size="24" font-weight="700">Portfolio Architecture</text>
+  <text x="30" y="58" class="muted" font-size="13">Deployed architecture and publication state · repository files at 9b5ded3, read-only checks and one authorized production test (2026-12-11/12)</text>
+
+
+  <!-- ============ ZONE A: Visitor device ============ -->
+  <rect x="30" y="95" width="265" height="515" rx="10" fill="#fafafa" class="boundary"/>
+  <text x="46" y="120" class="zone-title">Visitor device</text>
+  <text x="46" y="138" class="zone-sub">trust boundary · untrusted client</text>
+
+  <rect x="50" y="152" width="180" height="46" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="140" y="181" text-anchor="middle" class="box-title">Visitor</text>
+  <path d="M140,198 L140,213" stroke="#6b7280" stroke-width="1.5" marker-end="url(#a-bind)"/>
+
+  <rect x="50" y="215" width="228" height="375" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="64" y="240" class="box-title">Browser</text>
+  <text x="64" y="264" class="small">Live: Cloudflare Workers URL</text>
+  <text x="64" y="282" class="small">Class: GitHub Pages URL</text>
+  <text x="64" y="312" class="small">index.html · eduai-impact.html</text>
+  <text x="64" y="332" class="small">contact.js — form + validation</text>
+  <text x="64" y="352" class="small">chat.js — chat box; keeps the</text>
+  <text x="64" y="368" class="small">signed chat token in memory</text>
+  <text x="64" y="392" class="small">&lt;video&gt; my_clip.mp4 + poster</text>
+  <text x="64" y="408" class="small">subtitles: my_clip.en.vtt (default),</text>
+  <text x="64" y="424" class="small">my_clip.es.vtt</text>
+  <text x="64" y="448" class="small">feedback.js — class feedback</text>
+  <text x="64" y="464" class="small">widget (R7, class-owned)</text>
+  <text x="64" y="560" class="small muted">Responses return along</text>
+  <text x="64" y="576" class="small muted">the same path as requests.</text>
+
+  <!-- ============ ZONE B: Cloudflare (deployed) ============ -->
+  <rect x="470" y="95" width="650" height="515" rx="10" fill="#f0f9f1" class="boundary"/>
+  <text x="486" y="120" class="zone-title">Cloudflare — deployed (Workers + Static Assets)</text>
+  <text x="486" y="138" class="zone-sub">trust boundary · trusted runtime, secrets live here · deployed version af207068 (from commit 9b5ded3)</text>
+
+  <rect x="500" y="150" width="590" height="185" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/>
+  <text x="515" y="174" class="box-title">Worker "jocelyn-enid-rodriguez" (worker.js)</text>
+  <text x="515" y="198" class="small" font-weight="600">Routes (run_worker_first):</text>
+  <text x="515" y="218" class="small">• /api/contact → validate → Resend</text>
+  <text x="515" y="238" class="small">• /api/chat → guardrails → Gemini</text>
+  <text x="515" y="258" class="small">• my_clip.mp4 → video-range.js</text>
+  <text x="527" y="274" class="small">(Range → 206 Partial Content)</text>
+  <text x="515" y="298" class="small">Knowledge bundled at deploy:</text>
+  <text x="527" y="314" class="small">vision.md, voice.md + live page text</text>
+  <line x1="795" y1="190" x2="795" y2="322" stroke="#d1d5db"/>
+  <text x="810" y="198" class="small" font-weight="600">Chat token (conversation)</text>
+  <text x="810" y="218" class="small">HMAC-SHA-256 signature:</text>
+  <text x="810" y="236" class="small">authenticity + integrity,</text>
+  <text x="810" y="254" class="small" font-weight="700">not encryption</text>
+  <text x="810" y="276" class="small">Key derived with HKDF</text>
+  <text x="810" y="292" class="small">from GEMINI_API_KEY;</text>
+  <text x="810" y="308" class="small">never sent to the browser</text>
+
+  <!-- bindings Worker → resources -->
+  <path class="bind" d="M592,335 L592,393"/>
+  <text x="600" y="368" class="small muted">ASSETS.fetch</text>
+  <path class="bind" d="M795,335 L795,393"/>
+  <text x="803" y="368" class="small muted">get / put</text>
+  <path class="bind" d="M997,335 L997,393"/>
+  <text x="1005" y="368" class="small muted">env</text>
+
+  <rect x="500" y="395" width="185" height="195" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/>
+  <text x="512" y="419" class="box-title">Static Assets</text>
+  <text x="512" y="439" class="small">binding ASSETS</text>
+  <text x="512" y="459" class="small">dist/ from build.mjs</text>
+  <text x="512" y="475" class="small">(allowlist only)</text>
+  <text x="512" y="499" class="small">HTML, JS, CSS, images,</text>
+  <text x="512" y="515" class="small">resume.pdf, my_clip.mp4,</text>
+  <text x="512" y="531" class="small">my_clip.jpg, .vtt (en, es)</text>
+
+  <rect x="702" y="395" width="185" height="195" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/>
+  <text x="714" y="419" class="box-title">Workers KV</text>
+  <text x="714" y="439" class="small">CHAT_COUNT</text>
+  <text x="714" y="459" class="small">1 key per day · TTL 3 days</text>
+  <text x="714" y="475" class="small">cap: CHAT_DAILY_LIMIT = 50</text>
+  <text x="714" y="499" class="small" fill="#b45309" font-weight="700">⚠ Best-effort cap,</text>
+  <text x="714" y="515" class="small" fill="#b45309">not strictly guaranteed:</text>
+  <text x="714" y="531" class="small" fill="#b45309">read-then-write (not</text>
+  <text x="714" y="547" class="small" fill="#b45309">atomic), eventually</text>
+  <text x="714" y="563" class="small" fill="#b45309">consistent</text>
+
+  <rect x="904" y="395" width="186" height="195" rx="8" fill="#fff5f5" stroke="#dc2626" stroke-width="2"/>
+  <text x="916" y="419" class="box-title" fill="#b91c1c">🔒 Secrets</text>
+  <text x="916" y="443" class="small" font-family="Consolas, monospace">RESEND_API_KEY</text>
+  <text x="916" y="461" class="small" font-family="Consolas, monospace">CONTACT_TO</text>
+  <text x="916" y="479" class="small" font-family="Consolas, monospace">GEMINI_API_KEY</text>
+  <text x="916" y="507" class="small">Names only. Values are</text>
+  <text x="916" y="523" class="small">set in Cloudflare; never</text>
+  <text x="916" y="539" class="small">in the repo or this</text>
+  <text x="916" y="555" class="small">diagram.</text>
+
+  <!-- Runtime requests from the browser -->
+  <path class="run" d="M278,240 L498,240"/>
+  <text x="305" y="233" class="lbl-run">R2  POST /api/contact</text>
+  <path class="run" d="M278,278 L498,278"/>
+  <text x="305" y="271" class="lbl-run">R3  POST /api/chat</text>
+  <path class="run" d="M278,316 L498,316"/>
+  <text x="305" y="309" class="lbl-run">R4  GET my_clip.mp4</text>
+  <text x="305" y="334" class="small muted">Range request → 206</text>
+  <path class="run" d="M278,470 L498,470"/>
+  <text x="305" y="447" class="lbl-run">R1  GET page, JS,</text>
+  <text x="305" y="462" class="lbl-run">CSS, images, .vtt</text>
+  <text x="305" y="490" class="small muted">served without Worker</text>
+
+  <!-- ============ ZONE C: External services ============ -->
+  <rect x="1200" y="95" width="570" height="515" rx="10" fill="#f7f2fd" class="boundary"/>
+  <text x="1216" y="120" class="zone-title">External services</text>
+  <text x="1216" y="138" class="zone-sub">trust boundary · third-party APIs</text>
+
+  <rect x="1230" y="148" width="245" height="44" rx="8" fill="#ffffff" stroke="#6a3fa0" stroke-width="2"/>
+  <text x="1244" y="176" class="box-title">Google Fonts <tspan class="small" font-weight="400">(Inter)</tspan></text>
+  <rect x="1485" y="148" width="255" height="44" rx="8" fill="#ffffff" stroke="#6a3fa0" stroke-width="2"/>
+  <text x="1499" y="176" class="box-title">Google Apps Script <tspan class="small" font-weight="400">(R7)</tspan></text>
+
+  <rect x="1230" y="210" width="510" height="130" rx="8" fill="#ffffff" stroke="#6a3fa0" stroke-width="2"/>
+  <text x="1244" y="234" class="box-title">Resend Email API</text>
+  <text x="1244" y="256" class="small">POST https://api.resend.com/emails · auth: Bearer RESEND_API_KEY</text>
+  <text x="1244" y="274" class="small">from onboarding@resend.dev (Resend test domain)</text>
+  <text x="1244" y="292" class="small">to owner inbox (CONTACT_TO) · 1 test message delivered (2026-12-12)</text>
+  <rect x="1238" y="303" width="494" height="28" rx="5" fill="#e8f5e9" stroke="#2e7d32"/>
+  <text x="1248" y="322" class="small" fill="#1b5e20" font-weight="700">✓ Explicit User-Agent header: deployed (af207068) · production test passed</text>
+
+  <rect x="1230" y="352" width="510" height="112" rx="8" fill="#ffffff" stroke="#6a3fa0" stroke-width="2"/>
+  <text x="1244" y="376" class="box-title">Gemini Interactions API</text>
+  <text x="1244" y="398" class="small">POST generativelanguage.googleapis.com/v1beta/interactions</text>
+  <text x="1244" y="416" class="small">model gemini-3.8-flash · store: false</text>
+  <text x="1244" y="434" class="small">auth: x-goog-api-key (GEMINI_API_KEY)</text>
+  <text x="1244" y="452" class="small muted">free tier per code comments; billing status not verified</text>
+
+  <!-- Class feedback widget (R7): evidence and limits -->
+  <rect x="1230" y="474" width="510" height="122" rx="8" fill="#ffffff" stroke="#6a3fa0" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="1244" y="496" class="small" font-weight="700">R7 · Class feedback widget: feedback.js → Google Apps Script</text>
+  <text x="1244" y="515" class="small">Evidence: dist/assets/feedback.js:14, 119-136 (build copy),</text>
+  <text x="1244" y="532" class="small">loaded by index.html:326; source ../../assets/ is outside the folder</text>
+  <text x="1244" y="551" class="small">Browser: GET …/macros/s/…/exec?target=&lt;page&gt; · POST JSON</text>
+  <text x="1244" y="569" class="small">Viewer key kept in browser localStorage (feedback.js:19-22)</text>
+  <text x="1244" y="587" class="small muted">Unknown: what the script stores, who reads it · not called live</text>
+
+  <!-- Worker → external APIs -->
+  <path class="run" d="M1090,262 L1228,262"/>
+  <text x="1130" y="254" class="lbl-run">R2</text>
+  <path class="run" d="M1090,318 L1150,318 L1150,414 L1228,414"/>
+  <text x="1158" y="360" class="lbl-run">R3</text>
+  <text x="1158" y="376" class="small muted">POST</text>
+
+  <!-- ============ ZONE D: GitHub ============ -->
+  <rect x="30" y="680" width="760" height="375" rx="10" fill="#f9fafb" class="boundary"/>
+  <text x="290" y="705" class="zone-title">GitHub — third-party hosting</text>
+  <text x="290" y="722" class="zone-sub">trust boundary · class repo and Pages controlled by its owner</text>
+
+  <rect x="50" y="735" width="215" height="105" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/>
+  <text x="62" y="757" class="box-title">GitHub Pages</text>
+  <text x="62" y="775" class="small">class site · static only</text>
+  <text x="62" y="791" class="small">serves an older page</text>
+  <text x="62" y="807" class="small">(01b35bd via PR #139)</text>
+  <text x="62" y="827" class="small muted">source = main (inferred)</text>
+
+  <rect x="305" y="735" width="215" height="105" rx="8" fill="#ffffff" stroke="#6a3fa0" stroke-width="2"/>
+  <text x="317" y="757" class="box-title">Class repository</text>
+  <text x="317" y="775" class="small">rodolfocapdevilla-au/</text>
+  <text x="317" y="791" class="small">msai-portfolio · main</text>
+  <text x="317" y="811" class="small">last Pages deploy:</text>
+  <text x="317" y="827" class="small">Dec 3, 2026 (success)</text>
+
+  <rect x="560" y="735" width="210" height="105" rx="8" fill="#ffffff" stroke="#6a3fa0" stroke-width="2"/>
+  <text x="572" y="757" class="box-title">Pull request #185</text>
+  <text x="572" y="777" class="small">open · not merged</text>
+  <text x="572" y="795" class="small">no reviews yet</text>
+  <text x="572" y="815" class="small">head: 9b5ded3</text>
+
+  <rect x="560" y="905" width="210" height="130" rx="8" fill="#ffffff" stroke="#6a3fa0" stroke-width="2"/>
+  <text x="572" y="927" class="box-title">Your fork</text>
+  <text x="572" y="947" class="small">Jocelynenid/msai-portfolio</text>
+  <text x="572" y="967" class="small">branch: student/</text>
+  <text x="572" y="983" class="small">jocelyn-enid-rodriguez</text>
+  <text x="572" y="1003" class="small">pushed head: 9b5ded3</text>
+  <text x="572" y="1023" class="small lbl-pub">P1 git push from laptop</text>
+
+  <!-- publication flow -->
+  <path class="pub" d="M665,905 L665,842"/>
+  <text x="673" y="880" class="lbl-pub">P2  pull request</text>
+  <path class="pend" d="M560,788 L522,788"/>
+  <text x="541" y="862" text-anchor="middle" class="lbl-pend">P3  merge: pending (owner)</text>
+  <path class="pub" d="M305,788 L267,788"/>
+  <text x="285" y="862" text-anchor="middle" class="lbl-pub">P4  Pages build &amp; deploy</text>
+  <path class="run" d="M157,592 L157,733"/>
+  <text x="165" y="652" class="lbl-run">R6  GET class site (browser → Pages)</text>
+
+  <rect x="50" y="880" width="480" height="160" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+  <text x="62" y="902" class="box-title">Not verified / inferred</text>
+  <text x="62" y="924" class="small">• Pages source branch = main: inferred from deployment records</text>
+  <text x="62" y="944" class="small">• R3 Gemini and R5 fonts: not exercised live; Gemini</text>
+  <text x="74" y="960" class="small">billing status not verified (per code comments only)</text>
+  <text x="62" y="980" class="small">• R2: one authorized test only, not continuous monitoring</text>
+  <text x="62" y="1000" class="small">• R7: what Apps Script does with feedback; feedback.js source</text>
+  <text x="74" y="1016" class="small">is outside the folder (dist/ copy read, may be stale)</text>
+
+  <!-- ============ ZONE E: Developer laptop ============ -->
+  <rect x="830" y="680" width="470" height="375" rx="10" fill="#f1f5f9" class="boundary"/>
+  <text x="846" y="705" class="zone-title">Developer laptop — local</text>
+  <text x="846" y="722" class="zone-sub">trust boundary · no secret files in the project folder</text>
+
+  <rect x="850" y="735" width="430" height="195" rx="8" fill="#ffffff" stroke="#5b7083" stroke-width="2"/>
+  <text x="864" y="759" class="box-title">Working copy + tools</text>
+  <text x="864" y="781" class="small">Git · Claude Code · repo checkout</text>
+  <text x="864" y="801" class="small">Node: build.mjs → dist/ (allowlist)</text>
+  <text x="864" y="821" class="small">Wrangler CLI via npx (wrangler@4.171.0):</text>
+  <text x="876" y="837" class="small">wrangler dev · deploy · secret put</text>
+  <text x="864" y="857" class="small">Local tests: evidencias/ (git-ignored)</text>
+  <text x="864" y="877" class="small">dist/ and .wrangler/ are git-ignored</text>
+
+  <rect x="850" y="945" width="430" height="95" rx="8" fill="#f0f9f1" stroke="#2e7d32" stroke-width="2"/>
+  <text x="864" y="968" class="box-title" fill="#1b5e20">Publication state (2026-12-12)</text>
+  <text x="864" y="990" class="small">Pushed to fork: bac78ce, 7edc1bb, 9b5ded3 (in PR #185)</text>
+  <text x="864" y="1008" class="small">Deployed to Cloudflare: version af207068 (from 9b5ded3)</text>
+  <text x="864" y="1026" class="small" fill="#b45309" font-weight="700">Pending: PR #185 merge by the repository owner (P3)</text>
+
+  <!-- laptop → GitHub / Cloudflare -->
+  <path class="pub" d="M850,925 L772,925"/>
+  <text x="811" y="917" text-anchor="middle" class="lbl-pub">P1</text>
+  <path class="pub" d="M1180,735 L1180,652 L1000,652 L1000,614"/>
+  <text x="992" y="640" text-anchor="end" class="lbl-pub">P5  wrangler deploy</text>
+  <text x="992" y="656" text-anchor="end" class="small muted">→ af207068 (run 2026-12-12)</text>
+  <path class="inf" d="M1250,735 L1250,632 L1065,632 L1065,593"/>
+  <text x="1258" y="666" class="lbl-inf">D2  wrangler secret put <tspan class="small muted" font-weight="400">(documented)</tspan></text>
+
+  <!-- ============ LEGEND ============ -->
+  <rect x="1330" y="680" width="440" height="440" rx="10" fill="#ffffff" stroke="#9ca3af"/>
+  <text x="1346" y="706" class="zone-title">Legend</text>
+
+  <rect x="1346" y="722" width="34" height="20" rx="4" fill="#f1f5f9" stroke="#5b7083" stroke-width="2"/>
+  <text x="1392" y="737">Local (developer laptop)</text>
+  <rect x="1346" y="750" width="34" height="20" rx="4" fill="#f0f9f1" stroke="#2e7d32" stroke-width="2"/>
+  <text x="1392" y="765">Deployed (Cloudflare Worker, GitHub Pages)</text>
+  <rect x="1346" y="778" width="34" height="20" rx="4" fill="#f7f2fd" stroke="#6a3fa0" stroke-width="2"/>
+  <text x="1392" y="793">External service (third party)</text>
+  <rect x="1346" y="806" width="34" height="20" rx="4" fill="#fff4e0" stroke="#b45309" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="1392" y="821">Pending: local only, not published</text>
+  <rect x="1346" y="834" width="34" height="20" rx="4" fill="#fff5f5" stroke="#dc2626" stroke-width="2"/>
+  <text x="1392" y="849">🔒 Where credentials live (names only)</text>
+  <rect x="1346" y="862" width="34" height="20" rx="4" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 4"/>
+  <text x="1392" y="877">Trust boundary</text>
+
+  <path class="run" d="M1346,904 L1380,904"/>
+  <text x="1392" y="909">R — runtime request, arrow = request direction</text>
+  <path class="pub" d="M1346,932 L1380,932"/>
+  <text x="1392" y="937">P — publication flow</text>
+  <path class="pend" d="M1346,960 L1380,960"/>
+  <text x="1392" y="965">Pending step (not done yet)</text>
+  <path class="inf" d="M1346,988 L1380,988"/>
+  <text x="1392" y="993">D — documented / inferred, not re-verified</text>
+  <path class="bind" d="M1346,1016 L1380,1016"/>
+  <text x="1392" y="1021">Resource binding inside Cloudflare</text>
+
+  <text x="1346" y="1044" class="small" font-weight="700">Verified in code: R1–R7 · P links: Git history + GitHub API.</text>
+  <text x="1346" y="1061" class="small" font-weight="700">Confirmed in production (2026-12-11/12):</text>
+  <text x="1346" y="1077" class="small">R1, R2*, R4, R6 (live) · P1, P2, P4 (GitHub) · P5 (Wrangler)</text>
+  <text x="1346" y="1093" class="small">Code only: R3, R5, R7 · *R2: one authorized test</text>
+  <text x="1346" y="1111" class="small muted">Pages and the Worker are separate sites; only the Worker runs code.</text>
+
+  <!-- R5 and R7 leave the browser and run above the zones. Drawn last so the zone fills do not hide the lines or arrowheads. -->
+  <path class="run" d="M262,215 L262,86 L1440,86 L1440,146"/>
+  <text x="880" y="80" class="lbl-run">R5  GET fonts (CSS, woff2) → Google Fonts</text>
+  <path class="run" d="M235,215 L235,67 L1612,67 L1612,146"/>
+  <text x="1160" y="61" class="lbl-run">R7  GET / POST feedback → Google Apps Script</text>
+
+  <text x="30" y="1138" class="small muted">Source: repository files at 9b5ded3 · Cloudflare version af207068 · wrangler.jsonc, worker.js, build.mjs, server/*.js, index.html, dist/assets/feedback.js (build copy) · generated 2026-12-12 · secret values intentionally omitted</text>
+</svg>

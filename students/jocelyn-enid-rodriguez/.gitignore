@@ -1,0 +1,22 @@
+# Carpeta privada: nunca se sube al repositorio.
+/finances/
+
+# Generados por build.mjs y Wrangler: se recrean en cada deploy.
+/dist/
+/.wrangler/
+/node_modules/
+
+# Capturas de evidencia de pruebas (pueden mostrar correos personales): nunca al repositorio.
+/evidencias/
+contact*.png
+
+# Secretos locales de Wrangler (p. ej. la futura clave de Resend): nunca al repositorio.
+.dev.vars*
+.env*
+
+# Capturas académicas de las pruebas del chat (pueden mostrar datos de la cuenta): nunca al repositorio.
+chat*.png
+refusal.png
+secrets.png
+limite.png
+limit.png
