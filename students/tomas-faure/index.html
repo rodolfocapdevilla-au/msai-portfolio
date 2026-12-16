@@ -20,8 +20,17 @@
   .intro-clip { margin: 0 0 1.2rem; }
   .intro-clip video { display: block; max-width: 100%; max-height: 24rem; border-radius: .5rem; background: #000; }
   .intro-clip figcaption { margin-top: .4rem; font-size: .85rem; color: #555; }
+  /* On narrow screens, show my name and what I do before the photo and links. */
+  @media (max-width: 860px) {
+    .cols > main { order: -1; }
+    .wrap { padding-top: 12px; }
+    main h1 { margin: 0 0 .4rem; }
+    main .quote { font-size: 16px; line-height: 1.4; margin-bottom: 20px; }
+  }
   .only-github { display: none; }
   .on-github .only-github { display: block; }
+  /* The form is hidden on github.io, so its heading is hidden too. */
+  .on-github #contact { display: none; }
   .on-github .contact-form, .on-github .chat-box { display: none !important; }
   .contact-form input, .contact-form textarea { width: 100%; max-width: 32rem; padding: .6rem; font: inherit; box-sizing: border-box; }
   .contact-form label { font-weight: 600; }
@@ -77,17 +86,17 @@
       <!-- EDIT 1 — and here -->
       <h1>Tomas Faure</h1>
 
+      <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
+      <p class="quote">
+        I spent four years at ESPN / The Walt Disney Company producing TV, digitizing and cataloging content. Now I have an MBA and I am studying for an MS in Artificial Intelligence.
+      </p>
+
       <p class="only-github"><a href="https://tomas-faure.tomas-faure.workers.dev/">Write to me, or ask my assistant ›</a></p>
 
       <figure class="intro-clip">
         <video controls preload="metadata" playsinline src="my_clip.mp4" aria-label="Thirty-second introduction to Tomas Faure, with subtitles"></video>
         <figcaption>Thirty seconds about me. AI-generated video made from my photo, with a script I wrote and edited with a tool I built.</figcaption>
       </figure>
-
-      <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
-      <p class="quote">
-        With ongoing Master's studies in Artificial Intelligence, an MBA, and a Bachelor's degree in Communication Sciences, I combine strategic business thinking, analytical skills, and clear communication to drive innovation and deliver value.
-      </p>
 
       <!-- ===== EDIT 5 of 5 — four project cards ===== -->
       <h2 id="projects">Current Projects</h2>
