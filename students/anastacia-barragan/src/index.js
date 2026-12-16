@@ -25,13 +25,18 @@
 // 3. POST /chat receives a message from the chat box in the corner of the page. It refuses
 //    an empty message, one over 500 characters, and an 11th message in one conversation (it
 //    counts the earlier messages the page sends along). A message that passes is sent to Google
-//    Gemini (model gemini-3.8-flash) together with the earlier messages of the conversation,
+//    Gemini (model gemini-3.5-flash-lite) together with the earlier messages of the conversation,
 //    and Gemini's answer, cut to at most 150 words, is sent back to the page. The Gemini key is saved in Cloudflare as
 //    GEMINI_API_KEY and is only ever used here, in this Worker: the page never sees it, and it
 //    is never put in an answer or in the log. Nothing is saved. If Google is busy (or the
-//    network blips) the Worker waits a moment and tries once more; if gemini-3.8-flash is still
-//    busy it tries gemini-3.6-flash once. The log records Google's error word (for example
+//    network blips) the Worker waits a moment and tries once more; if gemini-3.5-flash-lite is
+//    still busy it tries gemini-3.8-flash once. The log records Google's error word (for example
 //    UNAVAILABLE). If anything goes wrong, the visitor sees "Something went wrong. Please try again."
+//
+// 4. Videos (*.mp4) in this folder. Cloudflare's assets feature only sends whole files, but
+//    Safari and iPhones ask for a video in pieces ("Range" requests) and may refuse to play it
+//    otherwise. wrangler.jsonc sends *.mp4 requests here first; this code reads the file from the
+//    folder and sends the whole file, or just the piece asked for (206 Partial Content).
 //
 // Everything else is 404.
 
@@ -65,12 +70,14 @@ const REPLY_MAX = 2000; // longest answer passed back to the page, in characters
 // How Google Gemini is asked (from Google's documentation for models.generateContent):
 // POST to the model's :generateContent address, the key in the x-goog-api-key header (never in
 // the address), the whole conversation in "contents", the rules in "system_instruction".
-const GEMINI_MODEL = "gemini-3.8-flash";
-// Tried once, only if GEMINI_MODEL is still busy after its own retry. Google lists it as a stable
-// model with no shutdown date (the previous generation of Flash), at the same price.
-const GEMINI_FALLBACK_MODEL = "gemini-3.6-flash";
+// The main model. Google lists it as stable, with no shutdown date; it is free on the free tier
+// and cheaper than 3.8 Flash on paid plans.
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
+// Tried once, only if GEMINI_MODEL is still busy (or too slow) after its own retry.
+const GEMINI_FALLBACK_MODEL = "gemini-3.8-flash";
 const GEMINI_MAX_OUTPUT_TOKENS = 1024; // keeps answers short and the cost small
-const GEMINI_THINKING_LEVEL = "low"; // "minimal" is not supported by this model and returns an error
+// Both models accept "low". (gemini-3.8-flash does not accept "minimal": it returns an error.)
+const GEMINI_THINKING_LEVEL = "low";
 const GEMINI_TIMEOUT_MS = 10000; // how long to wait for one try (a normal answer takes a few seconds)
 // Google answers these when it is busy or briefly unavailable, so one more try can work.
 // Anything else (a bad key, a bad request) would fail the same way again, so it is not retried.
@@ -569,9 +576,65 @@ async function handleChat(request, env) {
   return chatReply(200, "Message received.", { reply });
 }
 
+// Send a video from this folder, whole or one piece of it (see point 4 at the top).
+async function serveVideo(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return notFound();
+  }
+  // Ask the folder for the whole file (without the visitor's Range header).
+  const file = await env.ASSETS.fetch(new Request(request.url, { method: "GET" }));
+  if (!file.ok) {
+    return notFound();
+  }
+  const bytes = await file.arrayBuffer();
+  const total = bytes.byteLength;
+
+  const headers = new Headers();
+  headers.set("content-type", file.headers.get("content-type") || "video/mp4");
+  headers.set("accept-ranges", "bytes");
+  headers.set("cache-control", "public, max-age=3600");
+  const etag = file.headers.get("etag");
+  if (etag) headers.set("etag", etag);
+
+  // Only a single piece is supported ("bytes=start-end", "bytes=start-" or "bytes=-last");
+  // anything else gets the whole file, which is always allowed.
+  const range = request.headers.get("range");
+  const m = range && range.match(/^bytes=(\d*)-(\d*)$/);
+  if (!m || (m[1] === "" && m[2] === "")) {
+    headers.set("content-length", String(total));
+    return new Response(request.method === "HEAD" ? null : bytes, { status: 200, headers });
+  }
+
+  let start;
+  let end;
+  if (m[1] === "") {
+    // "bytes=-500": the last 500 bytes
+    start = Math.max(0, total - Number(m[2]));
+    end = total - 1;
+  } else {
+    start = Number(m[1]);
+    end = m[2] === "" ? total - 1 : Math.min(Number(m[2]), total - 1);
+  }
+  if (start >= total || start > end) {
+    headers.set("content-range", `bytes */${total}`);
+    return new Response(null, { status: 416, headers });
+  }
+
+  headers.set("content-range", `bytes ${start}-${end}/${total}`);
+  headers.set("content-length", String(end - start + 1));
+  return new Response(request.method === "HEAD" ? null : bytes.slice(start, end + 1), {
+    status: 206,
+    headers,
+  });
+}
+
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+
+    if (pathname.endsWith(".mp4") && env.ASSETS) {
+      return serveVideo(request, env);
+    }
 
     if (pathname === "/contact") {
       return handleContact(request, env);
