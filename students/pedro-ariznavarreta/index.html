@@ -53,6 +53,10 @@
     font: inherit;
     cursor: pointer;
   }
+  @media (max-width: 860px) {
+    .cols > main { grid-row: 1; min-width: 0; }
+    main h1 { font-size: clamp(28px, 8vw, 40px); overflow-wrap: anywhere; }
+  }
 </style>
 </head>
 <body>
@@ -94,7 +98,7 @@
 
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">
-        Data Analyst with over two years of experience in data analytics, automation, and enterprise data solutions at Deloitte and Accenture. Skilled in SQL, Python, Azure Databricks, PySpark, and Power BI. Currently pursuing an M.S. in Artificial Intelligence at Atlantis University.
+        I build data tools for companies. I spent over two years working on analytics, automation, and enterprise data solutions at Deloitte and Accenture. Skilled in SQL, Python, Azure Databricks, PySpark, and Power BI. Currently pursuing an M.S. in Artificial Intelligence at Atlantis University.
       </p>
 
       <!-- ===== EDIT 5 of 5 — project cards ===== -->
@@ -102,8 +106,8 @@
       <div class="cards">
 
         <article class="card">
-          <img src="../../assets/placeholder.jpg" alt="">
           <h3>AI Impact on the Spanish Labor Market</h3>
+          <img src="employment-spain.png" alt="Employment in Spain from 2011 to 2026, AI exposure and projected growth by occupation" style="display:block;width:100%;height:auto;aspect-ratio:auto;margin:12px 0">
           <p>This project examined how exposure to artificial intelligence relates to employment trends in Spain. I combined Spanish labor market data with AI exposure indicators and tested eight machine learning models. Random Forest was the best-performing individual model, and I built an ensemble of three models to estimate future employment trends.</p>
         </article>
 
