@@ -1,0 +1,29 @@
+<section class="interaction" id="contact">
+  <h2>Contact me</h2>
+  <form id="contact-form">
+    <label for="contact-name">Name</label>
+    <input id="contact-name" name="name" required maxlength="100" autocomplete="name">
+    <label for="contact-email">Email</label>
+    <input id="contact-email" name="email" type="email" required maxlength="254" autocomplete="email">
+    <label for="contact-message">Message</label>
+    <textarea id="contact-message" name="message" rows="4" required maxlength="5000"></textarea>
+    <div hidden>
+      <label for="contact-website">Leave this blank</label>
+      <input id="contact-website" name="website" autocomplete="off" tabindex="-1">
+    </div>
+    <button type="submit">Send message</button>
+  </form>
+  <p id="contact-status" role="status"></p>
+</section>
+<section class="interaction" id="chat">
+  <h2>Ask about my work</h2>
+  <div id="chat-log" role="log" aria-label="Conversation"></div>
+  <form id="chat-form">
+    <label for="chat-question">Your question</label>
+    <textarea id="chat-question" name="question" rows="2" required maxlength="500"></textarea>
+    <button type="submit">Ask</button>
+  </form>
+  <button id="chat-reset" class="secondary" type="button">Start a new conversation</button>
+  <p id="chat-status" role="status"></p>
+  <small>AI assistant · may be wrong · messages are processed by Google Gemini</small>
+</section>

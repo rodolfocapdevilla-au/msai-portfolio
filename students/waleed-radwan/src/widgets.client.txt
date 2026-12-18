@@ -1,0 +1,77 @@
+const contact = document.querySelector('#contact-form');
+const chat = document.querySelector('#chat-form');
+const contactStatus = document.querySelector('#contact-status');
+const chatStatus = document.querySelector('#chat-status');
+const log = document.querySelector('#chat-log');
+const reset = document.querySelector('#chat-reset');
+let conversation = null;
+
+async function post(path, data) {
+  const response = await fetch(path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+  });
+  return response.json();
+}
+
+contact.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = contact.querySelector('button');
+  button.disabled = true;
+  contactStatus.textContent = 'Sending…';
+  try {
+    const reply = await post('/api/contact', Object.fromEntries(new FormData(contact)));
+    contactStatus.textContent = reply.message;
+    if (reply.ok) contact.reset();
+  } catch {
+    contactStatus.textContent = 'The form could not send your message. Please try again.';
+  } finally {
+    button.disabled = false;
+  }
+});
+
+function addMessage(label, value) {
+  const item = document.createElement('p');
+  const speaker = document.createElement('strong');
+  speaker.textContent = label + ' ';
+  item.append(speaker, document.createTextNode(value));
+  log.append(item);
+  log.scrollTop = log.scrollHeight;
+}
+
+chat.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const question = chat.elements.question.value;
+  const button = chat.querySelector('button');
+  button.disabled = reset.disabled = true;
+  chatStatus.textContent = 'Thinking…';
+  let closed = false;
+  try {
+    const result = await post('/api/chat', { question, conversation });
+    if (!result.reply) {
+      chatStatus.textContent = result.message;
+      return;
+    }
+    conversation = result.conversation;
+    addMessage('You', question);
+    addMessage('Assistant', result.reply);
+    chat.reset();
+    closed = result.remaining === 0;
+    chatStatus.textContent = closed ? 'This conversation is full. Start a new one to keep chatting.' : '';
+  } catch {
+    chatStatus.textContent = 'Chat is temporarily unavailable. Please try again.';
+  } finally {
+    button.disabled = closed;
+    reset.disabled = false;
+  }
+});
+
+reset.addEventListener('click', () => {
+  conversation = null;
+  log.replaceChildren();
+  chat.reset();
+  chat.querySelector('button').disabled = false;
+  chatStatus.textContent = '';
+  chat.elements.question.focus();
+});
