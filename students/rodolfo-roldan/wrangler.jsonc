@@ -4,6 +4,9 @@
   "compatibility_date": "2026-12-02",
   // Keep variables added in the Cloudflare dashboard when I deploy again.
   "keep_vars": true,
+  // Lets src/index.js read the .md files in knowledge/ as text. They are built
+  // into the Worker's code, not served as public files.
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
   "assets": {
     "directory": "./",
     "binding": "ASSETS"

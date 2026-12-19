@@ -7,6 +7,12 @@
   // RESEND_API_KEY and CONTACT_TO are saved in Cloudflare itself, never in this folder.
   // keep_vars: publishing does not erase variables already set in the Cloudflare dashboard.
   "keep_vars": true,
+  // Workers AI: the AI model the chat uses runs inside Cloudflare and is reached as env.AI.
+  // It needs no key.
+  "ai": { "binding": "AI" },
+  // The chat assistant reads my page and my two knowledge files as plain text inside the Worker.
+  // (They are not published as files: .assetsignore keeps knowledge/ out of the website.)
+  "rules": [{ "type": "Text", "globs": ["**/*.md", "**/*.html"], "fallthrough": true }],
   "assets": {
     // This folder (index.html, the .jpg pictures, photo.jpg and the public
     // résumé PDF) is the website. Files listed in .assetsignore are left out.

@@ -25,6 +25,33 @@
   .contact .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .contact .status{margin:0;font-size:15px;min-height:1.4em}
   .contact .status.err{color:var(--red)}
+
+  /* Chat box (bottom right; only my own address, hidden on the class site) */
+  .chat{position:fixed;right:18px;bottom:18px;z-index:50;font-family:var(--font)}
+  .chat-toggle{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:13px 20px;
+    font:700 15px var(--font);cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.22)}
+  .chat-toggle:hover{background:var(--blue-dark)}
+  .chat-panel{position:absolute;right:0;bottom:56px;width:min(340px,calc(100vw - 36px));height:420px;
+    max-height:calc(100vh - 100px);background:var(--bg);border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:0 8px 28px rgba(0,0,0,.2);display:flex;flex-direction:column;overflow:hidden}
+  .chat-panel[hidden]{display:none}
+  .chat-head{background:var(--blue);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+  .chat-head strong{font-size:15px}
+  .chat-close{background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0 2px}
+  .chat-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--bg-soft)}
+  .chat-msg{white-space:pre-wrap;max-width:85%;padding:8px 12px;border-radius:14px;font-size:14.5px;line-height:1.45;
+    white-space:pre-wrap;overflow-wrap:anywhere}
+  .chat-msg.me{align-self:flex-end;background:var(--blue);color:#fff}
+  .chat-msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line)}
+  .chat-msg.err{align-self:flex-start;background:#fff;border:1px solid var(--red);color:var(--red)}
+  .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--bg)}
+  .chat-form input{flex:1;min-width:0;font:inherit;font-size:15px;border:1px solid var(--line);
+    border-radius:var(--r);padding:9px 11px}
+  .chat-form input:focus{outline:2px solid var(--blue);outline-offset:1px}
+  .chat-form button{background:var(--blue);color:#fff;border:0;border-radius:var(--r);padding:9px 14px;
+    font:700 14px var(--font);cursor:pointer}
+  .chat-form button:disabled{opacity:.6;cursor:default}
+  .chat-note{margin:0;padding:6px 10px 9px;font-size:12px;line-height:1.35;color:var(--muted,#555);text-align:center;background:var(--bg)}
 </style>
 </head>
 <body>
@@ -70,8 +97,18 @@
       </p>
 
       <!-- ===== EDIT 5 of 5 — four project cards ===== -->
-      <h2 id="projects">Current Projects</h2>
+      <h2 id="projects">Projects</h2>
       <div class="cards">
+
+        <article class="card">
+          <h3>Muon colliders and dark matter</h3>
+          <p>A muon collider is a proposed machine that would smash together muons, heavier cousins of the electron, to search for new particles such as dark matter. My contribution: at the Perimeter Institute (2019 to 2022) I developed numerical models and simulations of muon collider physics, the muon g&minus;2 anomaly and dark matter, work that produced 7 peer-reviewed publications.</p>
+        </article>
+
+        <article class="card">
+          <h3>Gravitational waves with dark matter experiments</h3>
+          <p>Some experiments built to look for dark matter could also detect high-frequency gravitational waves, tiny ripples in space and time. My contribution: at Fermilab (2022 to 2025) I proposed a new way to detect these waves with such experiments (BREAD and plasma haloscopes) and built the numerical models and simulations.</p>
+        </article>
 
         <article class="card">
           <img src="volgo.jpg" alt="Illustration of a conference audience reading live translations on their phones">
@@ -82,10 +119,44 @@
         <article class="card">
           <img src="weatherae.jpg" alt="Illustration of a rain forecast for Miami shown on a large screen">
           <h3>WeatherAE</h3>
-          <p>WeatherAE is a project that makes short-term rain forecasts for Miami. I trained 24 autoencoders, one for each hour of the day, on ten years of Open-Meteo weather data. The result is a working app built with Streamlit.</p>
+          <p>Is it about to rain in Miami? WeatherAE is an app that makes short-term rain forecasts to answer that. It learns patterns from ten years of past weather records. My contribution: I trained 24 small AI models (called autoencoders), one for each hour of the day, on Open-Meteo weather data, and built the app with Streamlit.</p>
         </article>
 
       </div>
+
+      <h2 id="publications">Selected Publications</h2>
+      <p>On neutrinos, muon colliders and dark matter, published under the name Rodolfo Capdevilla. <a href="https://inspirehep.net/authors/1275234" target="_blank" rel="noopener">All 38 records on INSPIRE-HEP</a> (more than 2,400 citations, November 2026).</p>
+      <ul class="chain">
+        <li><a href="https://inspirehep.net/literature/3153508" target="_blank" rel="noopener">Neutrino-Antineutrino Conversion from Ultralight Vector Dark Matter</a><div class="where">A. Berlin, R. Capdevilla, T. Cheng, M. Hostert, P. Machado · arXiv:2605.06777 (2026)</div></li>
+        <li><a href="https://inspirehep.net/literature/2843493" target="_blank" rel="noopener">Testing the neutrino content of the muon at muon colliders</a><div class="where">R. Capdevilla, F. Garosi, D. Marzocca, B. Stechauner · JHEP 04 (2025) 168</div></li>
+        <li><a href="https://inspirehep.net/literature/2787041" target="_blank" rel="noopener">Discovering Electroweak Interacting Dark Matter at Muon Colliders Using Soft Tracks</a><div class="where">R. Capdevilla, F. Meloni, J. Zurita · Phys. Rev. Lett. 134, 181802 (2025)</div></li>
+        <li><a href="https://inspirehep.net/literature/2860399" target="_blank" rel="noopener">Electroweak Symmetry Restoration and Radiation Amplitude Zeros</a><div class="where">R. Capdevilla, T. Han · Phys. Rev. Lett. 135, 101801 (2025)</div></li>
+        <li><a href="https://inspirehep.net/literature/2926224" target="_blank" rel="noopener">High-frequency gravitational wave detection by the BREAD experiment</a><div class="where">R. Capdevilla, R. Harnik, T. Kim, T. Krokotsch · Phys. Rev. D 112, 035031 (2025)</div></li>
+        <li><a href="https://inspirehep.net/literature/1842846" target="_blank" rel="noopener">No-lose theorem for discovering the new physics of (g&minus;2)&mu; at muon colliders</a><div class="where">R. Capdevilla, D. Curtin, Y. Kahn, G. Krnjaic · Phys. Rev. D 105, 015028 (2022)</div></li>
+      </ul>
+
+      <h2 id="talks">Selected Talks</h2>
+      <ul class="chain">
+        <li><a href="https://indico.uchicago.edu/event/479/contributions/2065/" target="_blank" rel="noopener">Guaranteed Deliverables for the Muon Collider</a><div class="where">USMCC Annual Meeting, University of Chicago · Aug 2025</div></li>
+        <li><a href="https://planitpurple.northwestern.edu/event/628235" target="_blank" rel="noopener">Towards a Muon Collider</a><div class="where">High-Energy Physics Seminar, Northwestern University · Apr 2025</div></li>
+        <li><a href="https://theory.slac.stanford.edu/events/2024-06-07-road-minimal-wimps-rodolfo-capdevilla-fermilab" target="_blank" rel="noopener">Road to Minimal WIMPs</a><div class="where">Theoretical Physics Seminar, SLAC National Accelerator Laboratory · Oct 2024</div></li>
+        <li><a href="https://indico.fnal.gov/event/64493/timetable/?view=standard" target="_blank" rel="noopener">Interplay between Theory and Experiment at the Muon Collider</a><div class="where">US Muon Collider Collaboration, Fermilab · Aug 2024</div></li>
+        <li><a href="https://indico.cern.ch/event/1325963/contributions/5837281/" target="_blank" rel="noopener">Soft Tracks for Higgsino Discovery</a><div class="where">International Muon Collider Collaboration Annual Meeting, CERN · Mar 2024</div></li>
+        <li><a href="https://summit-ai-2026-es.atlantisuniversity.online/" target="_blank" rel="noopener">Construye con IA: AI Summit 2026</a><div class="where">Workshop (in Spanish), Atlantis University, online · Sep 2026</div></li>
+        <li><a href="https://rodolfocapdevilla.com/artifacts/fontainebleau-slides.html" target="_blank" rel="noopener">Responsible AI for Hotel Leaders (slides)</a><div class="where">Fontainebleau Miami Beach · Jul 2026</div></li>
+      </ul>
+
+      <h2 id="teaching">Courses I Taught at Atlantis University in 2026</h2>
+      <ul class="chain">
+        <li>MAI 500 Artificial Intelligence<div class="where">Five sections, in English and Spanish</div></li>
+        <li>MAI 510 Deep Learning<div class="where">Summer A 2026</div></li>
+        <li>MAI 580 AI for Human-Computer Interaction<div class="where">Winter A 2026</div></li>
+        <li>MAI 630 Computer Vision<div class="where">Winter C 2026, in Spanish</div></li>
+        <li>AI 680<div class="where">Summer D 2026, with MAI 500, in Spanish</div></li>
+        <li>AI 681 Generative AI<div class="where">Fall B 2026, tutoring in Spanish</div></li>
+        <li>PHY 440 Solid State Physics<div class="where">Summer A 2026</div></li>
+        <li>EGN 410 Product Design<div class="where">Summer C 2026</div></li>
+      </ul>
 
       <h2 id="education">Education &amp; Experience</h2>
       <div class="split">
@@ -146,6 +217,26 @@
   </div>
 </div>
 
+<!-- Chat box: preview. It sends to my Worker, which does not use any model yet. Hidden on the class site. -->
+<div class="chat hide-on-class" id="chat">
+  <button type="button" class="chat-toggle" id="chat-toggle" aria-expanded="false" aria-controls="chat-panel">Chat</button>
+  <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with my assistant" hidden>
+    <div class="chat-head">
+      <strong>Ask my assistant</strong>
+      <button type="button" class="chat-close" id="chat-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite">
+      <div class="chat-msg bot">Hi. Type a message below.</div>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <label for="chat-input" style="position:absolute;left:-9999px">Your message</label>
+      <input id="chat-input" type="text" maxlength="500" autocomplete="off" placeholder="Type a message">
+      <button type="submit" id="chat-send">Send</button>
+    </form>
+    <p class="chat-note">Asistente de IA · puede equivocarse · los mensajes los procesa Gemini</p>
+  </div>
+</div>
+
 <script>
   /* Where am I? On the class site (GitHub Pages) or on my own address?
      .class-only      -> shown only on the class site
@@ -189,6 +280,57 @@
           }
         })
         .catch(function () { show('Something went wrong. Please try again.', true); btn.disabled = false; });
+    });
+  })();
+</script>
+<script>
+  /* Chat box: sends each message to my Worker (/api/chat) and shows the answer.
+     Everything is written with textContent, never as HTML. */
+  (function () {
+    var box = document.getElementById('chat');
+    if (!box) return;
+    var toggle = document.getElementById('chat-toggle');
+    var panel = document.getElementById('chat-panel');
+    var log = document.getElementById('chat-log');
+    var form = document.getElementById('chat-form');
+    var input = document.getElementById('chat-input');
+    var send = document.getElementById('chat-send');
+    var GENERIC = 'Something went wrong. Please try again.';
+    var history = []; // the conversation so far: { role, text }
+
+    function setOpen(open) {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) input.focus(); else toggle.focus();
+    }
+    toggle.addEventListener('click', function () { setOpen(panel.hidden); });
+    document.getElementById('chat-close').addEventListener('click', function () { setOpen(false); });
+    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+
+    function add(kind, text) {
+      var m = document.createElement('div');
+      m.className = 'chat-msg ' + kind;
+      m.textContent = text;
+      log.appendChild(m);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = input.value.trim();
+      if (!text) return;
+      add('me', text);
+      input.value = '';
+      send.disabled = true;
+      var sending = history.concat([{ role: 'user', text: text }]);
+      fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: sending }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (x) {
+          if (x.ok && x.d.reply) { history = sending.concat([{ role: 'assistant', text: x.d.reply }]); add('bot', x.d.reply); }
+          else add('err', x.d.error || GENERIC);
+        })
+        .catch(function () { add('err', GENERIC); })
+        .then(function () { send.disabled = false; input.focus(); });
     });
   })();
 </script>
