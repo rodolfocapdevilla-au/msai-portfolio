@@ -8,5 +8,8 @@
   "assets": {
     // Serve this folder. .assetsignore keeps config, code and notes off the internet.
     "directory": "./"
-  }
+  },
+  // Bundle .md files that src/index.js imports (knowledge/vision.md and knowledge/voice.md)
+  // into the Worker as text, so my assistant can read them. They are not published.
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }]
 }
