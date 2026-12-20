@@ -11,6 +11,49 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
+<script>
+  if (/(^|\.)github\.io$/i.test(location.hostname)) {
+    document.documentElement.classList.add("github-pages");
+  }
+</script>
+<style>
+  html:not(.github-pages) [data-github-pages-only],
+  html.github-pages [data-worker-only] {
+    display: none !important;
+  }
+
+  .contact-form {
+    display: grid;
+    gap: .5rem;
+    max-width: 32rem;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: .65rem;
+    border: 1px solid #64748b;
+    border-radius: .5rem;
+    font: inherit;
+  }
+
+  .contact-form textarea {
+    resize: vertical;
+  }
+
+  .contact-form button {
+    justify-self: start;
+    margin-top: .5rem;
+    padding: .65rem 1.25rem;
+    border: 0;
+    border-radius: .5rem;
+    background: #1d4ed8;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+  }
+</style>
 </head>
 <body>
 
@@ -44,6 +87,10 @@
     <main>
       <!-- EDIT 1 — and here -->
       <h1>Pedro Ariznavarreta</h1>
+      <!-- Mark future contact forms and chat boxes with data-worker-only. -->
+      <p data-github-pages-only>
+        <a href="https://pedro-ariznavarreta.pedro-ariznavarreta.workers.dev/">Write to me, or ask my assistant &rsaquo;</a>
+      </p>
 
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">
@@ -83,6 +130,42 @@
         </div>
       </div>
 
+      <section data-worker-only aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <form class="contact-form" action="/api/contact" method="post">
+          <label for="contact-name">Name</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" required>
+
+          <label for="contact-email">Email</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" required>
+
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="5" maxlength="5000" required></textarea>
+
+          <div hidden>
+            <label for="contact-website">Leave this field empty</label>
+            <input id="contact-website" name="website" type="text" autocomplete="off" tabindex="-1">
+          </div>
+
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGb6YBnfT2Gg3sTx" data-size="flexible" data-action="contact"></div>
+
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <section data-worker-only aria-labelledby="chat-heading">
+        <h2 id="chat-heading">Ask my assistant</h2>
+        <div id="chat-messages" role="log" aria-label="Conversation"></div>
+        <form id="portfolio-chat" class="contact-form">
+          <label for="chat-question">Your question about Pedro</label>
+          <textarea id="chat-question" maxlength="500" rows="3" required></textarea>
+          <div id="chat-turnstile" class="cf-turnstile" data-sitekey="0x4AAAAAAGb6YBnfT2Gg3sTx" data-size="flexible" data-action="chat"></div>
+          <button type="submit">Ask</button>
+        </form>
+        <p id="chat-status" role="status"></p>
+        <p><small>AI assistant · may be wrong · messages are processed by Google Gemini</small></p>
+      </section>
+
       <footer>
         MS in Artificial Intelligence · Atlantis University
       </footer>
@@ -92,5 +175,65 @@
 </div>
 
 <script src="../../assets/feedback.js" defer></script>
+<script>
+  if (!document.documentElement.classList.contains("github-pages")) {
+    const turnstileScript = document.createElement("script");
+    turnstileScript.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+    document.head.append(turnstileScript);
+  }
+</script>
+<script>
+  if (!document.documentElement.classList.contains("github-pages")) {
+    const chatForm = document.querySelector("#portfolio-chat");
+    const questionField = document.querySelector("#chat-question");
+    const chatMessages = document.querySelector("#chat-messages");
+    const chatStatus = document.querySelector("#chat-status");
+    const askButton = chatForm.querySelector("button");
+
+    function addChatMessage(speaker, message) {
+      const line = document.createElement("p");
+      const label = document.createElement("strong");
+      label.textContent = speaker + ": ";
+      line.append(label, message);
+      chatMessages.append(line);
+    }
+
+    chatForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const question = questionField.value.trim();
+      const token = new FormData(chatForm).get("cf-turnstile-response");
+      if (!question || !token) {
+        chatStatus.textContent = "Enter a question and complete the Turnstile check.";
+        return;
+      }
+
+      askButton.disabled = true;
+      chatStatus.textContent = "Waiting for the assistant…";
+      let finished = false;
+      try {
+        const response = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question, token }),
+        });
+        const { reply } = await response.json();
+        if (response.ok) {
+          addChatMessage("You", question);
+          addChatMessage("Assistant", reply);
+          questionField.value = "";
+          chatStatus.textContent = "";
+        } else {
+          chatStatus.textContent = reply;
+          finished = response.status === 409;
+        }
+      } catch {
+        chatStatus.textContent = "The assistant is temporarily unavailable. Please try again later.";
+      } finally {
+        askButton.disabled = finished;
+        window.turnstile?.reset("#chat-turnstile");
+      }
+    });
+  }
+</script>
 </body>
 </html>

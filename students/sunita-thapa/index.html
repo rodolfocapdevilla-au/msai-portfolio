@@ -11,6 +11,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
+
+<!-- github.io vs Cloudflare:
+     - .github-only    : shown only on github.io (e.g. the link to my Cloudflare page)
+     - forms, .chat, .hide-on-github : hidden on github.io (contact forms and chat boxes
+       only work on my Cloudflare page) -->
+<style>
+  .github-only { display: none; }
+  html.on-github .github-only { display: block; }
+  html.on-github form,
+  html.on-github .chat,
+  html.on-github .hide-on-github { display: none !important; }
+</style>
+<script>
+  if (location.hostname.endsWith("github.io")) {
+    document.documentElement.classList.add("on-github");
+  }
+</script>
 </head>
 <body>
 
@@ -45,6 +62,7 @@
     <main>
       <!-- EDIT 1 — and here -->
       <h1>Sunita Thapa</h1>
+      <p class="github-only"><a href="https://sunita-thapa.sunita-thapa.workers.dev">Write to me, or ask my assistant ›</a></p>
 
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">

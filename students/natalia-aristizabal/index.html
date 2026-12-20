@@ -10,6 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
+<script>
+  // On github.io: show the link to my Cloudflare site, hide contact forms and chat boxes.
+  if (/(^|\.)github\.io$/.test(location.hostname)) document.documentElement.classList.add("on-github-io");
+</script>
 <style>
   /* Bacteria swimming in the background (styles for my page only) */
   /* Pause button sits bottom-left: the class Feedback button uses the bottom-right corner */
@@ -22,6 +26,67 @@
   #bact-bar button:hover{background:#EEF4FF}
   .rail-link{background:#fff}  /* keeps my link buttons easy to read when bacteria swim behind them */
   @media (max-width:600px){#bact-bar span{display:none}}
+  /* Only on github.io: the line under my name that points to my Cloudflare site */
+  .github-only{display:none}
+  .on-github-io .github-only{display:block}
+  .assistant-link{margin:-12px 0 24px;font-size:17px;font-weight:600}
+  /* Rule: contact forms and chat boxes never show on github.io (they live on my Cloudflare site) */
+  .on-github-io .contact-form,
+  .on-github-io .chat-box,
+  .on-github-io [data-hide-on-github]{display:none !important}
+  /* Contact form (hidden on github.io by the rule above) */
+  .contact-form{display:grid;gap:14px;max-width:560px}
+  .contact-form label{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--ink)}
+  .contact-form input,.contact-form textarea{font:inherit;font-weight:400;font-size:15px;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+  .contact-form textarea{min-height:140px;resize:vertical}
+  .contact-form input:focus,.contact-form textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  .contact-form button{justify-self:start;font:inherit;font-weight:700;color:#fff;background:var(--blue);
+    border:0;border-radius:var(--r);padding:10px 22px;cursor:pointer}
+  .contact-form button:hover{background:var(--blue-dark)}
+  .contact-form button:disabled{opacity:.6;cursor:wait}
+  .contact-form[hidden]{display:none}
+  .contact-form .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+  .contact-note{margin:0;max-width:560px;padding:12px 14px;border-radius:var(--r);font-size:15px}
+  .contact-note:focus{outline:none}
+  #contact-thanks{background:#E8F6EF;color:#1D5E45;border:1px solid #BFE3D1}
+  #contact-error{background:#FDECEA;color:#8A2A20;border:1px solid #F4C7C1;margin-top:12px}
+  /* Without JavaScript the server sends the visitor back to #contact-thanks or #contact-error */
+  #contact-thanks:target,#contact-error:target{display:block}
+  #contact:has(#contact-thanks:target) .contact-form{display:none}
+  /* Chat box, bottom right (hidden on github.io by the rule above). chat.js sends to /api/chat. */
+  .chat-box{position:fixed;right:16px;bottom:16px;z-index:20;display:flex;flex-direction:column;
+    align-items:flex-end;gap:10px;font-size:15px}
+  .chat-box[hidden],.chat-panel[hidden],.chat-box.is-open .chat-toggle{display:none}
+  body:has(.fb-btn) .chat-box{bottom:72px}  /* if the class Feedback button is in this corner, sit above it */
+  .chat-toggle{display:inline-flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:14px;
+    color:#fff;background:var(--blue);border:0;border-radius:999px;padding:11px 16px;cursor:pointer;
+    box-shadow:0 4px 16px rgba(0,0,0,.18)}
+  .chat-toggle:hover{background:var(--blue-dark)}
+  .chat-toggle svg{width:18px;height:18px;flex:none}
+  .chat-panel{width:min(340px,calc(100vw - 32px));height:min(440px,calc(100vh - 120px));display:flex;
+    flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;
+    box-shadow:0 10px 32px rgba(0,0,0,.18);overflow:hidden}
+  .chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;
+    background:var(--blue);color:#fff;font-weight:700}
+  .chat-close{font:inherit;font-size:24px;line-height:1;color:#fff;background:none;border:0;cursor:pointer;padding:0 4px}
+  .chat-log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:#F7F9FC}
+  .chat-msg{margin:0;max-width:85%;padding:9px 12px;border-radius:12px;line-height:1.4;white-space:pre-wrap;
+    overflow-wrap:anywhere}
+  .chat-msg.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .chat-msg.me{align-self:flex-end;background:var(--blue);color:#fff}
+  .chat-msg.waiting{color:var(--ink-soft)}
+  .chat-msg.error{background:#FDECEA;border-color:#F4C7C1;color:#8A2A20}
+  .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
+  .chat-form input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:#fff;
+    border:1px solid var(--line);border-radius:var(--r);padding:9px 11px}
+  .chat-form input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  .chat-form button{font:inherit;font-weight:700;font-size:14px;color:#fff;background:var(--blue);border:0;
+    border-radius:var(--r);padding:9px 14px;cursor:pointer}
+  .chat-form button:hover{background:var(--blue-dark)}
+  .chat-form input:disabled,.chat-form button:disabled{opacity:.6}
+  .chat-msg{font-family:inherit}  /* replies are plain text, never shown as code */
+  .chat-note{margin:0;padding:0 12px 10px;background:#fff;font-size:12px;line-height:1.4;color:var(--ink-soft);text-align:center}
 </style>
 </head>
 <body>
@@ -56,6 +121,7 @@
     <main>
       <!-- EDIT 1 — and here -->
       <h1>Natalia Aristizabal</h1>
+      <p class="assistant-link github-only"><a href="https://natalia-aristizabal.natiaristi9.workers.dev/">Write to me, or ask my assistant ›</a></p>
 
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">
@@ -115,6 +181,30 @@
         </div>
       </div>
 
+      <!-- Contact form: hidden on github.io. It posts to /api/contact, which emails it to me (src/index.js).
+           contact.js sends it without leaving the page and shows the thank-you where the form was. -->
+      <section id="contact" data-hide-on-github>
+        <h2>Contact</h2>
+        <form class="contact-form" action="/api/contact" method="post">
+          <label>Name
+            <input type="text" name="name" autocomplete="name" maxlength="100" required>
+          </label>
+          <label>Email
+            <input type="email" name="email" autocomplete="email" maxlength="200" required>
+          </label>
+          <label>Message
+            <textarea name="message" maxlength="3000" required></textarea>
+          </label>
+          <!-- Anti-spam: people never see this box; robots fill it in and their message is dropped -->
+          <div class="hp" aria-hidden="true">
+            <label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <button type="submit">Send</button>
+        </form>
+        <p id="contact-thanks" class="contact-note" tabindex="-1" role="status" hidden>Thank you! Your message was sent. I will write back soon.</p>
+        <p id="contact-error" class="contact-note" role="alert" hidden>Something went wrong. Please try again</p>
+      </section>
+
       <footer>
         MS in Artificial Intelligence · Atlantis University
       </footer>
@@ -123,7 +213,33 @@
   </div>
 </div>
 
+<!-- Chat box, bottom right. Hidden on github.io (class chat-box). chat.js shows it and sends
+     each message to /api/chat. Not connected to any AI model yet. -->
+<div class="chat-box" id="chat-box" hidden>
+  <div class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with Natalia's assistant" hidden>
+    <div class="chat-head">
+      <span>Natalia's assistant</span>
+      <button type="button" class="chat-close" aria-label="Close chat">&times;</button>
+    </div>
+    <div class="chat-log" aria-live="polite">
+      <p class="chat-msg bot">Hi! I'm Natalia's assistant. Ask me about her studies, her work or her projects.</p>
+    </div>
+    <form class="chat-form" action="/api/chat" method="post">
+      <input type="text" name="message" maxlength="500" autocomplete="off" required
+             placeholder="Type your message…" aria-label="Your message">
+      <button type="submit">Send</button>
+    </form>
+    <p class="chat-note">AI assistant · may be wrong · messages are processed by Google</p>
+  </div>
+  <button type="button" class="chat-toggle" aria-expanded="false" aria-controls="chat-panel">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+    Ask my assistant
+  </button>
+</div>
+
 <script src="bacteria.js" defer></script>
+<script src="contact.js" defer></script>
+<script src="chat.js" defer></script>
 <script src="../../assets/feedback.js" defer></script>
 </body>
 </html>

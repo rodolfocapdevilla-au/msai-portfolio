@@ -11,6 +11,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
+
+<!-- Class site (github.io) vs my Cloudflare site:
+     The script marks the page when it is opened on github.io. The rules below then
+     SHOW the link to my assistant (it only works on Cloudflare) and HIDE anything that
+     needs the Cloudflare Worker, such as a contact form or a chat box.
+     To hide something on github.io, give it the class "hide-on-github-io". -->
+<script>
+  if (/(^|\.)github\.io$/.test(location.hostname)) {
+    document.documentElement.classList.add("on-github-io");
+  }
+</script>
+<style>
+  .github-io-only { display: none; }
+  .on-github-io .github-io-only { display: block; }
+  .on-github-io .hide-on-github-io { display: none !important; }
+  .assistant-link { margin: 4px 0 18px; font-weight: 600; }
+</style>
 </head>
 <body>
 
@@ -45,6 +62,9 @@
     <main>
       <!-- EDIT 1 — and here -->
       <h1>Leonardo Bologni</h1>
+
+      <!-- Shown only on github.io (see the script in the head). -->
+      <p class="assistant-link github-io-only"><a href="https://leonardo-bologni.leonardo-bolognidimauro.workers.dev/">Write to me, or ask my assistant ›</a></p>
 
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">

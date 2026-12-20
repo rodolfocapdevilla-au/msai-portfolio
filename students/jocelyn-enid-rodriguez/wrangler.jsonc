@@ -1,0 +1,45 @@
+// Worker de Cloudflare para la página de Jocelyn Enid Rodriguez.
+// Sirve los archivos estáticos de dist/, el formulario (/api/contact) y el chat (/api/chat).
+// Secretos (RESEND_API_KEY, CONTACT_TO, GEMINI_API_KEY): solo en Cloudflare, nunca aquí.
+{
+  "name": "jocelyn-enid-rodriguez",
+  "compatibility_date": "2026-12-01",
+
+  // Código del servidor: atiende /api/*. No se publica como archivo.
+  "main": "./worker.js",
+
+  // Los .md que importa el Worker (knowledge/vision.md y knowledge/voice.md) se
+  // incorporan como texto DENTRO del código del Worker. No se publican: dist/ no
+  // los contiene (build.mjs prohíbe knowledge/ y todos los .md).
+  "rules": [
+    { "type": "Text", "globs": ["**/*.md"], "fallthrough": true }
+  ],
+
+  // Antes de cada deploy, Wrangler arma dist/ con la lista blanca de build.mjs.
+  "build": {
+    "command": "node build.mjs"
+  },
+
+  // Contador diario del chat (diapositiva 71). Namespace KV "CHAT_COUNT" (nivel gratuito).
+  // El id identifica el namespace; no es una credencial (sin acceso a la cuenta no sirve).
+  "kv_namespaces": [
+    { "binding": "CHAT_COUNT", "id": "7d98d78f80bc43c585a36eadd4356224" }
+  ],
+
+  // Configuración NO secreta. CHAT_DAILY_LIMIT = consultas a Gemini por día para
+  // todo el sitio. Valor DEFINITIVO: 50 (la prueba con 3 se hizo el 5 de diciembre de 2026).
+  // (Si falta o no es válido, server/daily-limit.js usa 50.)
+  "vars": {
+    "CHAT_DAILY_LIMIT": "50"
+  },
+
+  // Lo único que se sirve como archivo es el contenido de dist/.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // /api/* siempre pasa por el Worker; el resto se sirve directamente desde dist/.
+    // Excepción (Módulo 6.2): el video pasa por el Worker solo para responder a Range
+    // con 206 (los archivos estáticos de Cloudflare no lo hacen). Ver server/video-range.js.
+    "run_worker_first": ["/api/*", "/students/jocelyn-enid-rodriguez/my_clip.mp4"]
+  }
+}

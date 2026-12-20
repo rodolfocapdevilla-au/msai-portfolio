@@ -1,0 +1,14 @@
+# Files and folders that must never be put on the internet.
+wrangler.jsonc
+src/
+knowledge/
+finances/
+.wrangler/
+*.md
+.gitignore
+.assetsignore
+
+# Also kept private for safety: secret settings and downloaded tools.
+.dev.vars
+node_modules/
+.DS_Store

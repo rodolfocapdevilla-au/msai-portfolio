@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prih Bukhari — MS in Artificial Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+  /* Class 6.1: the link to the live site shows only on the class site
+     (github.io); the form and the chat box show only on the live site. */
+  .worker-link { display: none; }
+  html.on-github-io .worker-link { display: block; }
+  .worker-only { display: none; }
+  html:not(.on-github-io) .worker-only { display: block; }
+  .honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  #contact-form label { display: block; margin: 0 0 12px; font-weight: 600; }
+  #contact-form input, #contact-form textarea { display: block; width: 100%; margin-top: 4px; padding: 8px; font: inherit; }
+  #contact-form textarea { min-height: 110px; }
+  #contact-form button { padding: 8px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+  .chat-box { position: fixed; right: 16px; bottom: 16px; width: 320px; max-width: calc(100vw - 32px); background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 10px; z-index: 50; box-shadow: 0 4px 16px rgba(0,0,0,.15); }
+  .chat-log { max-height: 260px; overflow-y: auto; margin-bottom: 8px; }
+  .chat-log p { margin: 6px 0; }
+  .chat-log .from-user { font-weight: 600; }
+  #chat-form { display: flex; flex-wrap: wrap; gap: 6px; }
+  #chat-input { flex: 1; padding: 8px; font: inherit; }
+  .chat-note { font-size: 12px; color: #555; margin: 8px 0 0; }
+</style>
+<script>
+  // Show the live-site link only on github.io; hide the form and chat there.
+  document.documentElement.classList.toggle("on-github-io", /\.github\.io$/.test(location.hostname));
+</script>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="badge" href="#top">Prih Bukhari</a>
+  <a class="pill" href="#projects">Projects</a>
+  <a class="pill" href="#education">Education &amp; Experience</a>
+  <a class="pill" href="../../">All students</a>
+  <span class="spacer"></span>
+  <a class="pill" href="https://atlantisuniversity.edu/program/master-of-science-in-artificial-intelligence/" target="_blank" rel="noopener">MS in AI</a>
+</nav>
+
+<div class="wrap" id="top">
+  <div class="cols">
+
+    <!-- ================= LEFT RAIL ================= -->
+    <aside>
+      <div class="photo-card">
+        <img src="photo.jpg" alt="Photograph of Prih Bukhari">
+      </div>
+
+      <a class="rail-link" href="https://www.linkedin.com/in/prih-bukhari-ms-mba-865360275/">LinkedIn profile</a>
+      <a class="rail-link" href="https://github.com/prihbukhari-crypto">GitHub profile</a>
+      <a class="rail-link" href="resume.pdf">Résumé</a>
+      <a class="rail-link" href="https://www.instagram.com/harazsouthflorida">Haraz Coffee House on Instagram</a>
+    </aside>
+
+    <!-- ================= MAIN COLUMN ================= -->
+    <main>
+      <h1>Prih Bukhari</h1>
+
+      <p class="quote">
+        I run a coffee house in Pembroke Pines and I'm learning to build the AI systems that will run the next one. I like work where the numbers have to match what actually happened on the floor.
+      </p>
+
+      <p class="worker-link"><a href="https://prih-bukhari.prihbukhari.workers.dev/">Write to me, or ask my assistant ›</a></p>
+
+      <h2 id="projects">Current Projects</h2>
+      <div class="cards">
+
+        <article class="card">
+          <img src="project-haraz.svg" alt="">
+          <h3>Haraz Coffee House</h3>
+          <p>Haraz is a Yemeni coffee house in Pembroke Pines, Florida, with a second counter at FIU in Sweetwater. I manage the Pines shop: staffing, suppliers, the daily calendar of tastings and influencer visits, and the standard every plate goes out under. The shop now runs on numbers I built myself: a 2,000-trial staffing simulation and a featured-drink test that only earns a permanent slot by beating the drink it replaces.</p>
+        </article>
+        <article class="card">
+          <img src="project-whisper-yolo.svg" alt="">
+          <h3>Whisper and YOLO, Run by Hand</h3>
+          <p>For my AI coursework I ran two models myself instead of reading about them: OpenAI Whisper for speech to text and YOLO for object detection. I transcribed a 20-minute talk, built the question set from it, and ran YOLO at 0.2 confidence on three street scenes, checking every detection against the image. The work was graded 100 out of 100, with the note that the write-up put the summary first and tied the ethics questions to my own coffee house.</p>
+        </article>
+        <article class="card">
+          <img src="project-governance.svg" alt="">
+          <h3>AI Governance: UnitedHealth Group</h3>
+          <p>A presentation on what happens when an insurer lets an algorithm decide care, built around UnitedHealth Group's nH Predict tool and the lawsuit over denied claims. I covered the governance failure: the override log, the release gate, and the audit trail a team could actually put in a ticket on Monday. The case is still in discovery, so every claim in the deck is framed as the plaintiffs allege it, not as settled fact.</p>
+        </article>
+        <article class="card">
+          <img src="project-staffing.svg" alt="">
+          <h3>Haraz Staffing Simulation</h3>
+          <p>A Monte Carlo simulation of one busy week at the coffee house: 2,000 trials of covers, event days, service times and staff absence against a 220-hour roster. The typical week needs 225 hours and the worst tenth needs 255, so the roster alone covers the week only 40 percent of the time. The decision it supports is concrete: roster to 255 hours or hold 35 hours on call, and check the most sensitive assumption, productive minutes per staff-hour, with a three-day time study.</p>
+        </article>
+
+      </div>
+
+      <h2 id="education">Education &amp; Experience</h2>
+      <div class="split">
+        <div>
+          <h3>Education</h3>
+          <ul class="chain">
+            <li>MS in Artificial Intelligence<div class="where">Atlantis University</div></li>
+            <li>MBA Candidate<div class="where">In progress</div></li>
+            <li>Master's in Media<div class="where">Completed</div></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Experience</h3>
+          <ul class="chain">
+            <li>Restaurant Manager<div class="where">Haraz Coffee House</div></li>
+            <li>Lecturer &amp; Communication Specialist<div class="where">5+ Years Fostering Student Success</div></li>
+          </ul>
+        </div>
+      </div>
+
+      <section id="contact" class="worker-only" aria-label="Contact">
+        <h2>Write to me</h2>
+        <form id="contact-form" action="/api/contact" method="post" novalidate>
+          <label>Name
+            <input type="text" name="name" maxlength="100" required>
+          </label>
+          <label>Email
+            <input type="email" name="email" maxlength="200" required>
+          </label>
+          <label>Message
+            <textarea name="message" maxlength="5000" required></textarea>
+          </label>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGcu0JPlUIjmXMZe"></div>
+          <label class="honeypot" aria-hidden="true">Leave this empty
+            <input type="text" name="website" tabindex="-1" autocomplete="off">
+          </label>
+          <button type="submit">Send</button>
+          <p class="form-note" id="contact-note" role="status"></p>
+        </form>
+      </section>
+
+      <footer>
+        MS in Artificial Intelligence · Atlantis University
+      </footer>
+    </main>
+
+  </div>
+</div>
+
+<div id="chat" class="chat-box worker-only" aria-label="Ask Prih's assistant">
+  <div class="chat-log" id="chat-log" aria-live="polite"></div>
+  <form id="chat-form">
+    <input type="text" id="chat-input" name="message" maxlength="500" placeholder="Ask about Prih…" autocomplete="off">
+    <button type="submit">Send</button>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGcu0JPlUIjmXMZe"></div>
+  </form>
+  <p class="chat-note">AI assistant · may be wrong · messages are processed by Google Gemini</p>
+</div>
+
+<script src="../../assets/feedback.js" defer></script>
+<script>
+(function () {
+  // The Turnstile widget drops a hidden input named cf-turnstile-response
+  // into its form (or next to the widget). Read that token for the request.
+  function turnstileToken(scope) {
+    var input = scope.querySelector('input[name="cf-turnstile-response"]');
+    return input ? input.value : "";
+  }
+
+  // ---- Contact form: POST /api/contact, stay on the page. ----
+  var contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    contactForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var note = document.getElementById("contact-note");
+      var fd = new FormData(contactForm);
+      var data = {
+        name: fd.get("name") || "",
+        email: fd.get("email") || "",
+        message: fd.get("message") || "",
+        website: fd.get("website") || "",
+        turnstileToken: turnstileToken(contactForm)
+      };
+      try {
+        var res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        var out = await res.json().catch(function () { return {}; });
+        if (res.ok && out.ok) {
+          // Show a short thank-you where the form was.
+          contactForm.innerHTML = "<p>Thank you — your message is on its way.</p>";
+        } else {
+          note.textContent = out.error || "Something went wrong. Please try again.";
+        }
+      } catch (e) {
+        note.textContent = "Something went wrong. Please try again.";
+      }
+      if (window.turnstile) { try { turnstile.reset(); } catch (e) {} }
+    });
+  }
+
+  // ---- Chat box: POST /api/chat, plain text only, 10 messages max. ----
+  var chatForm = document.getElementById("chat-form");
+  var chatInput = document.getElementById("chat-input");
+  var chatLog = document.getElementById("chat-log");
+  var chatBox = document.getElementById("chat");
+  var history = []; // { role: "user" | "model", text: string }
+  function addLine(text, fromUser) {
+    var p = document.createElement("p");
+    if (fromUser) p.className = "from-user";
+    p.textContent = text; // plain text, never code or HTML
+    chatLog.appendChild(p);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+  if (chatForm) {
+    chatForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      var message = chatInput.value.trim();
+      if (!message || history.length >= 10) return;
+      addLine(message, true);
+      chatInput.value = "";
+      try {
+        var res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            message: message,
+            history: history,
+            turnstileToken: turnstileToken(chatBox)
+          })
+        });
+        var out = await res.json().catch(function () { return {}; });
+        if (res.ok && out.reply) {
+          addLine(out.reply, false);
+          history.push({ role: "user", text: message });
+          history.push({ role: "model", text: out.reply });
+        } else {
+          addLine(out.error || "Something went wrong. Please try again.", false);
+        }
+      } catch (e) {
+        addLine("Something went wrong. Please try again.", false);
+      }
+      if (history.length >= 10) {
+        chatInput.disabled = true;
+        addLine("This conversation has reached 10 messages. Please start a new conversation.", false);
+      }
+      if (window.turnstile) { try { turnstile.reset(); } catch (e) {} }
+    });
+  }
+})();
+</script>
+</body>
+</html>
