@@ -252,6 +252,21 @@
     .rail-link { transition: none; }
   }
 
+  /* Menu links (Projects, Education & Experience, Contact): stop below the sticky menu,
+     so it never covers the heading the visitor jumped to. */
+  main h2[id] { scroll-margin-top: 96px; }
+  @media (max-width: 640px) { main h2[id] { scroll-margin-top: 16px; } }
+
+  /* Skills: full width under Education and Experience, in two columns. */
+  .split .skills-wide { grid-column: 1 / -1; }
+  .split .skills-wide > h3 { margin-top: 0; }
+  .split .skills-wide > .chain { columns: 2; column-gap: 40px; }
+  .split .skills-wide > .chain > li { break-inside: avoid; }
+  @media (max-width: 700px) { .split .skills-wide > .chain { columns: 1; } }
+  /* The Video clipper picture is a 16:9 video frame: show all of it instead of cropping it to 4:3. */
+  .card img.frame-16x9 { object-fit: contain; background: #000; }
+  /* Footer: my four links again, so a visitor at the bottom does not have to scroll back up. */
+  .footer-links { margin: 0 0 8px; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -285,8 +300,8 @@
       </div>
 
       <!-- ===== EDIT 3 of 5 — your four links. Every href must start with https:// ===== -->
-      <a class="rail-link" href="https://www.linkedin.com/in/sebastian-hoyos-chartuni-809b81372">LinkedIn profile</a>
-      <a class="rail-link" href="https://github.com/sebastianhoyosaidev">GitHub profile</a>
+      <a class="rail-link" href="https://www.linkedin.com/in/sebastian-hoyos-chartuni-809b81372" target="_blank" rel="noopener">LinkedIn profile</a>
+      <a class="rail-link" href="https://github.com/sebastianhoyosaidev" target="_blank" rel="noopener">GitHub profile</a>
       <a class="rail-link" href="cv.pdf" download>Résumé</a>
       <a class="rail-link" href="https://sebastian-hoyos.hoyos9195.workers.dev/#contact">Contact me</a>
     </aside>
@@ -295,7 +310,7 @@
     <main>
       <!-- EDIT 1 — and here -->
       <h1>Sebastian Hoyos</h1>
-      <p class="contact-line github-only"><a href="https://sebastian-hoyos.hoyos9195.workers.dev">Write to me, or ask my assistant ›</a></p>
+      <p class="contact-line github-only"><a href="https://sebastian-hoyos.hoyos9195.workers.dev/#contact">Write to me, or ask my assistant ›</a></p>
 
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">
@@ -320,7 +335,7 @@
         </article>
 
         <article class="card">
-          <img src="my-clip-poster.jpg?v=3" alt="Frame from my phone repair clip: me holding an opened phone in a repair shop">
+          <img class="frame-16x9" src="my-clip-poster.jpg?v=3" alt="Frame from my phone repair clip: me holding an opened phone in a repair shop">
           <h3>Video clipper</h3>
           <p>A tool I built with Claude Code that turns a talk video into a short clip. It transcribes the video with Faster Whisper, cuts the chosen moment with FFmpeg, blurs scannable codes, removes pauses, adds subtitles and makes a vertical version. The clip at the top of this page came from it.</p>
         </article>
@@ -341,6 +356,15 @@
             <li>MS in Artificial Intelligence (MSAI), 2026 – present<div class="where">Atlantis University</div></li>
             <li>Associate degree (2023 – 2025)<div class="where">United International College</div></li>
           </ul>
+        </div>
+        <div>
+          <h3>Selected Experience</h3>
+          <ul class="chain">
+            <li>Admissions &amp; Marketing<div class="where">Atlantis University · Lead management in Zoho CRM, bilingual email campaigns and the admissions WhatsApp Business account</div></li>
+            <li>Repair Technician<div class="where">Geeks Hollywood · Smartphone and laptop diagnostics and repair, customer intake and sales</div></li>
+          </ul>
+        </div>
+        <div class="skills-wide">
           <h3>Skills</h3>
           <ul class="chain">
             <li>AI-assisted app development
@@ -353,13 +377,6 @@
               <ul class="tags"><li class="tag">Smartphones and laptops</li></ul></li>
             <li>Languages
               <ul class="tags"><li class="tag">Spanish (native)</li><li class="tag">English (professional)</li></ul></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Selected Experience</h3>
-          <ul class="chain">
-            <li>Admissions &amp; Marketing<div class="where">Atlantis University · Lead management in Zoho CRM, bilingual email campaigns and the admissions WhatsApp Business account</div></li>
-            <li>Repair Technician<div class="where">Geeks Hollywood · Smartphone and laptop diagnostics and repair, customer intake and sales</div></li>
           </ul>
         </div>
       </div>
@@ -399,6 +416,12 @@
       <p class="privacy-note">Privacy: the contact form sends your name, email and message to Sebastian as an email, through the Resend email service. The chat sends each message you type to Google Gemini, which writes the answer. Cloudflare Turnstile checks that you are a person. Resend and Google handle that text under their own privacy terms. This site has no database, so it keeps no other copy.</p>
 
       <footer>
+        <p class="footer-links">
+          <a href="https://www.linkedin.com/in/sebastian-hoyos-chartuni-809b81372" target="_blank" rel="noopener">LinkedIn</a> ·
+          <a href="https://github.com/sebastianhoyosaidev" target="_blank" rel="noopener">GitHub</a> ·
+          <a href="cv.pdf" download>Résumé</a> ·
+          <a href="https://sebastian-hoyos.hoyos9195.workers.dev/#contact">Contact</a>
+        </p>
         MS in Artificial Intelligence · Atlantis University
       </footer>
     </main>
