@@ -267,6 +267,10 @@
   .card img.frame-16x9 { object-fit: contain; background: #000; }
   /* Footer: my four links again, so a visitor at the bottom does not have to scroll back up. */
   .footer-links { margin: 0 0 8px; font-weight: 600; }
+  /* Real screenshot inside a project card: whole picture, never cropped. */
+  .card .card-shot { margin: 14px 0 0; }
+  .card .card-shot img { aspect-ratio: auto; object-fit: contain; border: 1px solid var(--line); margin-bottom: 6px; }
+  .card .card-shot figcaption { font-size: 13px; color: var(--ink-soft); }
 </style>
 </head>
 <body>
@@ -326,6 +330,10 @@
           <img src="project-repair-tracker.jpg" alt="Illustration of a phone being repaired next to a repair ticket with status steps">
           <h3>Repair order tracker (prototype in development)</h3>
           <p>A web app I am building with AI tools for Geeks Hollywood, a phone repair shop. Built so far: a Spanish intake form, ticket numbers, search, repair status steps, and a page where customers check the status of their repair. It uses Node.js, Express and SQLite. The project is still in development, and its code is private.</p>
+          <figure class="card-shot">
+            <img src="project-repair-tracker-order.jpg" alt="Screenshot of one repair order in the tracker: ticket GH-1419, status In repair, the problem, the price, and its history of status steps">
+            <figcaption>One order in the prototype, with its status and history. Sample data; name, phone and technician covered.</figcaption>
+          </figure>
         </article>
 
         <article class="card">
