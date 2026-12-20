@@ -257,12 +257,6 @@
   main h2[id] { scroll-margin-top: 96px; }
   @media (max-width: 640px) { main h2[id] { scroll-margin-top: 16px; } }
 
-  /* Skills: full width under Education and Experience, in two columns. */
-  .split .skills-wide { grid-column: 1 / -1; }
-  .split .skills-wide > h3 { margin-top: 0; }
-  .split .skills-wide > .chain { columns: 2; column-gap: 40px; }
-  .split .skills-wide > .chain > li { break-inside: avoid; }
-  @media (max-width: 700px) { .split .skills-wide > .chain { columns: 1; } }
   /* The Video clipper picture is a 16:9 video frame: show all of it instead of cropping it to 4:3. */
   .card img.frame-16x9 { object-fit: contain; background: #000; }
   /* Footer: my four links again, so a visitor at the bottom does not have to scroll back up. */
@@ -364,15 +358,6 @@
             <li>MS in Artificial Intelligence (MSAI), 2026 – present<div class="where">Atlantis University</div></li>
             <li>Associate degree (2023 – 2025)<div class="where">United International College</div></li>
           </ul>
-        </div>
-        <div>
-          <h3>Selected Experience</h3>
-          <ul class="chain">
-            <li>Admissions &amp; Marketing<div class="where">Atlantis University · Lead management in Zoho CRM, bilingual email campaigns and the admissions WhatsApp Business account</div></li>
-            <li>Repair Technician<div class="where">Geeks Hollywood · Smartphone and laptop diagnostics and repair, customer intake and sales</div></li>
-          </ul>
-        </div>
-        <div class="skills-wide">
           <h3>Skills</h3>
           <ul class="chain">
             <li>AI-assisted app development
@@ -385,6 +370,13 @@
               <ul class="tags"><li class="tag">Smartphones and laptops</li></ul></li>
             <li>Languages
               <ul class="tags"><li class="tag">Spanish (native)</li><li class="tag">English (professional)</li></ul></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Selected Experience</h3>
+          <ul class="chain">
+            <li>Admissions &amp; Marketing<div class="where">Atlantis University · Lead management in Zoho CRM, bilingual email campaigns and the admissions WhatsApp Business account</div></li>
+            <li>Repair Technician<div class="where">Geeks Hollywood · Smartphone and laptop diagnostics and repair, customer intake and sales</div></li>
           </ul>
         </div>
       </div>
