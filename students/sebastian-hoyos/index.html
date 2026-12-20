@@ -176,6 +176,82 @@
     margin: 0 0 2rem; padding: 1rem 1.2rem; max-width: 560px; font-weight: 600;
     background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--r);
   }
+
+  /* ================= Visual polish (December 2026) =================
+     Only spacing, hierarchy and readability. Uses the class colors and font;
+     the shared assets/style.css is NOT changed. */
+
+  /* --- Top menu --- */
+  .nav { gap: 10px; }
+  /* 19px bold counts as "large text", so white on the class red passes the contrast rule. */
+  .nav .badge { font-size: 19px; }
+  /* Hover: the class light grey instead of light blue, so the blue text keeps enough contrast. */
+  .nav a.pill:hover { background: var(--bg-soft); }
+  .nav a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .wrap a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+  /* --- Intro: clip, name, one line --- */
+  .my-clip { margin-bottom: 3rem; }
+  .my-clip figcaption { text-align: center; }
+  main h1 { margin-bottom: 16px; }
+  .contact-line { margin: -4px 0 20px; }
+  .quote { max-width: 62ch; margin-bottom: 48px; }
+
+  /* --- Photo and links on the left --- */
+  .photo-card { margin-bottom: 20px; }
+  .rail-link {
+    margin-top: 10px; padding: 13px 16px;
+    transition: border-color .15s ease, background .15s ease;
+  }
+  .rail-link:hover { background: var(--bg-soft); border-color: var(--blue); }
+
+  /* --- Section spacing --- */
+  main h2 { margin-top: 64px; }
+  main h2:first-of-type { margin-top: 0; }
+
+  /* --- Project cards: same spacing and easier reading in every card --- */
+  .cards { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+  .card { display: flex; flex-direction: column; padding: 16px 16px 20px; }
+  .card img { margin-bottom: 14px; }
+  .card h3 { line-height: 1.35; margin: 0 0 8px; }
+  .card p { margin: 0; font-size: 15px; line-height: 1.6; }
+
+  /* --- Education, Skills, Experience --- */
+  .split .chain + h3 { margin-top: 32px; }
+  .split .chain li { padding: 12px 0; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; padding: 0; list-style: none; }
+  /* Written this way so the class list style (line under each item) does not apply to tags. */
+  .split .chain .tags .tag {
+    font-size: 13px; line-height: 1.4; padding: 3px 10px; border-radius: 999px;
+    color: var(--ink-soft); background: var(--bg-soft); border: 1px solid var(--line);
+  }
+
+  /* Form error: dark text with a red bar (red text alone was below the contrast rule). */
+  .contact-form .contact-error { color: var(--ink); border-left: 4px solid var(--red); padding-left: 10px; }
+
+  /* --- Phones and tablets --- */
+  @media (max-width: 860px) {
+    /* Photo smaller and centred; the four links in two neat columns. */
+    aside { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    aside .photo-card { grid-column: 1 / -1; width: 100%; max-width: 240px; margin: 0 auto 8px; }
+    aside .rail-link { margin-top: 0; display: flex; align-items: center; justify-content: center; }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding-left: 16px; padding-right: 16px; }
+    /* On phones the menu scrolls away with the page, so it never covers the text. */
+    .nav { position: static; padding: 10px 12px; gap: 8px; }
+    .nav .badge { padding: 10px 14px; }
+    .nav a.pill { padding: 8px 12px; }
+    .nav .spacer { display: none; }
+    h1 { font-size: 34px; }
+    main h2 { font-size: 24px; margin-top: 48px; }
+    .quote { font-size: 17px; padding-left: 14px; }
+    .cards { grid-template-columns: 1fr; gap: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rail-link { transition: none; }
+  }
+
 </style>
 </head>
 <body>
@@ -195,8 +271,8 @@
   <!-- My clip: first thing under the top menu. Plays only when tapped (no autoplay);
        preload="metadata" fetches only the start of the file, so phones know its length. -->
   <figure class="my-clip">
-    <video src="my-clip.mp4?v=2" poster="my-clip-poster.jpg" controls preload="metadata" playsinline></video>
-    <figcaption>A 27-second clip I made: me replacing a phone screen.</figcaption>
+    <video src="my-clip.mp4?v=3" poster="my-clip-poster.jpg?v=3" controls preload="metadata" playsinline></video>
+    <figcaption>A 35-second clip I made: me replacing a phone screen.</figcaption>
   </figure>
 
   <div class="cols">
@@ -244,7 +320,7 @@
         </article>
 
         <article class="card">
-          <img src="my-clip-poster.jpg" alt="Frame from my phone repair clip with a yellow subtitle">
+          <img src="my-clip-poster.jpg?v=3" alt="Frame from my phone repair clip: me holding an opened phone in a repair shop">
           <h3>Video clipper</h3>
           <p>A tool I built with Claude Code that turns a talk video into a short clip. It transcribes the video with Faster Whisper, cuts the chosen moment with FFmpeg, blurs scannable codes, removes pauses, adds subtitles and makes a vertical version. The clip at the top of this page came from it.</p>
         </article>
@@ -267,11 +343,16 @@
           </ul>
           <h3>Skills</h3>
           <ul class="chain">
-            <li>AI-assisted app development<div class="where">Claude, Claude Code, ChatGPT, Gemini, Lovable</div></li>
-            <li>Web app prototyping<div class="where">Node.js, Express, SQLite, Cloudflare Workers, GitHub</div></li>
-            <li>AI video tools<div class="where">Faster Whisper, FFmpeg</div></li>
-            <li>Device diagnostics and repair<div class="where">Smartphones and laptops</div></li>
-            <li>Languages<div class="where">Spanish (native), English (professional)</div></li>
+            <li>AI-assisted app development
+              <ul class="tags"><li class="tag">Claude</li><li class="tag">Claude Code</li><li class="tag">ChatGPT</li><li class="tag">Gemini</li><li class="tag">Lovable</li></ul></li>
+            <li>Web app prototyping
+              <ul class="tags"><li class="tag">Node.js</li><li class="tag">Express</li><li class="tag">SQLite</li><li class="tag">Cloudflare Workers</li><li class="tag">GitHub</li></ul></li>
+            <li>AI video tools
+              <ul class="tags"><li class="tag">Faster Whisper</li><li class="tag">FFmpeg</li></ul></li>
+            <li>Device diagnostics and repair
+              <ul class="tags"><li class="tag">Smartphones and laptops</li></ul></li>
+            <li>Languages
+              <ul class="tags"><li class="tag">Spanish (native)</li><li class="tag">English (professional)</li></ul></li>
           </ul>
         </div>
         <div>
