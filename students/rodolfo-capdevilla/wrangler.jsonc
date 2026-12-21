@@ -1,0 +1,9 @@
+{
+  "name": "rodolfo-capdevilla",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],
+  "assets": {
+    "directory": "./"
+  }
+}

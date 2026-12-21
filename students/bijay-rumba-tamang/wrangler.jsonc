@@ -1,0 +1,14 @@
+{
+  // The Worker's name. It becomes the first part of the workers.dev address.
+  "name": "bijay-rumba-tamang",
+
+  // The code Cloudflare runs when a request does not match a public file.
+  "main": "src/index.js",
+  "compatibility_date": "2026-06-01",
+
+  // This whole folder is published, EXCEPT what .assetsignore lists.
+  // Never deploy without .assetsignore.
+  "assets": {
+    "directory": "./"
+  }
+}

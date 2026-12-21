@@ -1,0 +1,15 @@
+# Files Cloudflare must never serve as public files.
+wrangler.jsonc
+src/
+knowledge/
+finances/
+.wrangler/
+*.md
+.gitignore
+.assetsignore
+
+# Extra safety: files that can hold keys, and files I did not write.
+.dev.vars*
+.env*
+node_modules/
+.DS_Store

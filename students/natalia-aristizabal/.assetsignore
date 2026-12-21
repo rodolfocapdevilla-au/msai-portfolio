@@ -1,0 +1,9 @@
+# Never publish these as part of the website
+wrangler.jsonc
+src/
+knowledge/
+finances/
+.wrangler/
+*.md
+.gitignore
+.assetsignore
