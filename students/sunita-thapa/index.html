@@ -37,9 +37,6 @@
   .chat-log .you { align-self: flex-end; background: #111; color: #fff; }
   .chat-log .bot { align-self: flex-start; background: rgba(0,0,0,.06); }
   .note { font-size: .85em; opacity: .75; margin: 10px 0 0; }
-
-  /* On phones, show my name, buttons and one line before the photo */
-  @media (max-width: 860px) { .cols > main { order: -1; } }
 </style>
 <script>
   if (location.hostname.endsWith("github.io")) {
@@ -78,6 +75,12 @@
 
     <!-- ================= MAIN COLUMN ================= -->
     <main>
+      <!-- My 30-second clip: plays only when clicked (no autoplay), works on phones too. -->
+      <video class="clip" src="clip.mp4" poster="clip-poster.jpg" controls playsinline preload="none"
+             width="720" height="1280"
+             style="display:block;width:100%;max-width:320px;height:auto;border-radius:12px;margin:0 0 16px;background:#000">
+        Your browser cannot play this video.
+      </video>
       <!-- EDIT 1 — and here -->
       <h1>Sunita Thapa</h1>
       <p class="github-only"><a href="https://sunita-thapa.magarsamaira249.workers.dev">Write to me, or ask my assistant ›</a></p>
@@ -87,13 +90,6 @@
       <p class="quote">
         I worked the front desk at The Setai, a five-star hotel in Miami Beach, after three years in hotels in South Korea. Now I am studying for an MS in Artificial Intelligence.
       </p>
-
-      <!-- My 30-second clip: plays only when clicked (no autoplay), works on phones too. -->
-      <video class="clip" src="clip.mp4" poster="clip-poster.jpg" controls playsinline preload="none"
-             width="720" height="1280"
-             style="display:block;width:100%;max-width:320px;height:auto;border-radius:12px;margin:0 0 16px;background:#000">
-        Your browser cannot play this video.
-      </video>
 
       <!-- ===== EDIT 5 of 5 — four project cards ===== -->
       <h2 id="projects">Work &amp; Projects</h2>
