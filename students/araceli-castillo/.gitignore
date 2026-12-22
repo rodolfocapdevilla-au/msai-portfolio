@@ -1,0 +1,10 @@
+# Private: never send to GitHub.
+finances/
+knowledge/
+*.md
+
+# Cloudflare working files and secrets.
+.wrangler/
+.dev.vars
+node_modules/
+.DS_Store

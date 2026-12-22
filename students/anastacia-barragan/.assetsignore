@@ -1,0 +1,8 @@
+wrangler.jsonc
+src/
+knowledge/
+finances/
+.wrangler/
+*.md
+.gitignore
+.assetsignore

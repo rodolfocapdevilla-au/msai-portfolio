@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<rect width="800" height="600" fill="#EAF2EC"/>
+<g stroke="#2E7D52" stroke-width="12" fill="none" stroke-linecap="round"><path d="M400 140 v240 M240 180 h320 M400 380 h-70 M400 380 h70"/><path d="M240 180 l-70 130 a70 70 0 0 0 140 0 z" fill="#2E7D52" stroke="none"/><path d="M560 180 l-70 130 a70 70 0 0 0 140 0 z" fill="#2E7D52" stroke="none"/><path d="M330 440 h140"/></g>
+<text x="40" y="540" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700" fill="#1E3D2B">AI Governance</text>
+</svg>

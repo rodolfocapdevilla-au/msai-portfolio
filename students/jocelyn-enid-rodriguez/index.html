@@ -42,6 +42,81 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="chat.css">
+
+<!-- Estilos propios del formulario de contacto. Usan las variables de color del sitio de la clase. -->
+<style>
+  .contact{margin-top:56px}
+  .contact[hidden]{display:none}
+  .contact h2{margin-top:0}
+  .contact-intro{margin:0 0 20px;max-width:60ch;color:var(--ink-soft)}
+  .contact-form{
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:760px;
+    border:1px solid var(--line);border-radius:12px;padding:24px;background:var(--bg-soft);
+  }
+  .contact-field{display:flex;flex-direction:column;gap:6px}
+  .contact-field--full{grid-column:1 / -1}
+  .contact-field label{font-weight:600;font-size:14px}
+  .contact-field input,
+  .contact-field textarea{
+    width:100%;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  }
+  .contact-field textarea{min-height:160px;resize:vertical}
+  .contact-field input:focus,
+  .contact-field textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+  .contact-send{
+    justify-self:start;padding:14px 24px;font:inherit;font-weight:700;color:#fff;
+    background:var(--blue);border:0;border-radius:var(--r);cursor:pointer;
+  }
+  .contact-send:hover{background:var(--blue-dark)}
+  .contact-send:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .contact-send:disabled{opacity:.6;cursor:default}
+  /* Validación (diapositiva 45) */
+  .contact-error{margin:0;font-size:14px;line-height:1.45;color:#B42318}
+  .contact-error:empty{display:none}
+  .contact-field [aria-invalid="true"]{border-color:#B42318}
+  .contact-status{grid-column:1 / -1;margin:0;font-size:15px;line-height:1.5}
+  .contact-status:empty{display:none}
+  .contact-status.is-ok,
+  .contact-status.is-error{padding:12px 14px;border-radius:var(--r)}
+  .contact-status.is-ok{background:#E9F6EC;color:#1B5E27}
+  .contact-status.is-error{background:#FDECEC;color:#8E1B1B}
+  /* Agradecimiento que reemplaza al formulario tras un envío exitoso (diapositiva 46). */
+  .contact-thanks{
+    max-width:760px;padding:24px;border-radius:12px;
+    background:#E9F6EC;color:#1B5E27;border:1px solid #CDE9D3;
+  }
+  .contact-thanks:focus{outline:none}
+  .contact-thanks h3{margin:0 0 6px;font-size:20px;color:#1B5E27}
+  .contact-thanks p{margin:0}
+  /* Honeypot: fuera de la pantalla (no display:none, que algunos robots detectan). */
+  .contact-hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+  @media (max-width:700px){
+    .contact-form{grid-template-columns:1fr;padding:18px}
+    .contact-send{justify-self:stretch}
+  }
+  /* Video de presentación (Módulo 6.2): mismo marco que la fotografía (.photo-card). */
+  /* Ancho máximo 875 px (853 px de video + marco): el video 16:9 nunca pasa de 480 px de alto. */
+  .intro-video{
+    max-width:875px;margin:0 auto 48px;padding:10px;
+    border:1px solid var(--line);border-radius:16px;background:var(--bg-soft);
+  }
+  .intro-video video{
+    display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:480px;
+    border-radius:12px;background:#000;
+  }
+  .intro-video figcaption{
+    margin:10px 4px 2px;text-align:center;font-size:14px;line-height:1.5;color:var(--ink-soft);
+  }
+  @media (max-width:700px){
+    .intro-video{margin-bottom:32px;padding:6px;border-radius:12px}
+    .intro-video video{border-radius:8px}
+    /* Subtítulos algo más grandes en el teléfono (el navegador los dibuja a ~9 px):
+       12-14 px según el ancho; la línea más larga (42 caracteres) cabe en dos líneas. */
+    #intro-video::cue{font-size:clamp(12px,3.6vw,14px)}
+  }
+</style>
 </head>
 <body>
 
@@ -56,6 +131,18 @@
 </nav>
 
 <div class="wrap" id="top">
+  <!-- Video de presentación (Módulo 6.2): subtítulos separados (inglés por defecto, español opcional),
+       sin reproducción automática. Al terminar vuelve a la portada (script al final de la página). -->
+  <figure class="intro-video">
+    <video id="intro-video" controls playsinline preload="metadata" poster="my_clip.jpg" width="1280" height="720"
+           aria-label="Video introduction by Jocelyn Enid Rodriguez">
+      <source src="my_clip.mp4" type="video/mp4">
+      <track kind="subtitles" src="my_clip.en.vtt" srclang="en" label="English" default>
+      <track kind="subtitles" src="my_clip.es.vtt" srclang="es" label="Español">
+    </video>
+    <figcaption>A 32-second introduction to my work in education, leadership, and AI. Subtitles in English (default) and Spanish.</figcaption>
+  </figure>
+
   <div class="cols">
 
     <!-- ================= LEFT RAIL ================= -->
@@ -76,6 +163,11 @@
     <main>
       <!-- EDIT 1 — and here -->
       <h1>Jocelyn Enid Rodriguez</h1>
+
+      <!-- Solo en el sitio de la clase: build.mjs quita todo lo marcado data-site="class" de la versión en vivo. -->
+      <p data-site="class" style="margin:-12px 0 24px;font-weight:600">
+        <a href="https://jocelyn-enid-rodriguez.jocelyn-enid-rodriguez.workers.dev">Write to me, or ask my assistant ›</a>
+      </p>
 
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">
@@ -143,6 +235,36 @@
         </div>
       </div>
 
+      <section data-site="live" hidden id="contact" class="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <p class="contact-intro">Interested in my work in education, leadership, or responsible AI? Send me a message and I will get back to you.</p>
+        <form class="contact-form" action="/api/contact" method="post">
+          <div class="contact-field">
+            <label for="contact-name">Name</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="contact-name-error">
+            <p class="contact-error" id="contact-name-error"></p>
+          </div>
+          <div class="contact-field">
+            <label for="contact-email">Email</label>
+            <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="contact-email-error">
+            <p class="contact-error" id="contact-email-error"></p>
+          </div>
+          <div class="contact-field contact-field--full">
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="6" required maxlength="5000" aria-describedby="contact-message-error"></textarea>
+            <p class="contact-error" id="contact-message-error"></p>
+          </div>
+          <!-- Honeypot: fuera de la pantalla, fuera del orden de tabulación y oculto para lectores de pantalla.
+               Una persona nunca lo ve; si llega con texto, el Worker rechaza el envío. -->
+          <div class="contact-hp" aria-hidden="true">
+            <label for="contact-website">Leave this field empty</label>
+            <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="contact-send">Send message</button>
+          <p class="contact-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
       <footer>
         MS in Artificial Intelligence · Atlantis University
       </footer>
@@ -151,6 +273,58 @@
   </div>
 </div>
 
+<!-- Chat (diapositiva 54): escondido en el sitio de la clase; build.mjs lo muestra solo en el sitio en vivo. -->
+<aside data-site="live" hidden id="chat" class="chat is-closed" aria-label="Chat with Jocelyn's portfolio assistant">
+  <button type="button" class="chat-launcher" aria-label="Open chat" aria-controls="chat-panel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
+  </button>
+  <div class="chat-panel" id="chat-panel" hidden>
+    <div class="chat-head">
+      <div class="chat-title">
+        <h2>Portfolio assistant</h2>
+        <p>Ask about Jocelyn's work</p>
+      </div>
+      <button type="button" class="chat-icon-btn" data-chat="minimize" aria-label="Minimize chat" aria-controls="chat-log">–</button>
+      <button type="button" class="chat-icon-btn" data-chat="close" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-log" id="chat-log" role="log" aria-live="polite"></div>
+    <form class="chat-form" action="/api/chat" method="post">
+      <textarea id="chat-input" class="chat-input" aria-label="Your message" name="message" rows="1" maxlength="500" placeholder="Type your question…" aria-describedby="chat-count chat-notice" required></textarea>
+      <button type="submit" class="chat-send">Send</button>
+    </form>
+    <div class="chat-foot">
+      <div class="chat-notice" id="chat-notice">
+        <p>AI assistant · may make mistakes · messages are processed by Google Gemini.</p>
+        <p>Please don't share personal or sensitive information.</p>
+      </div>
+      <p class="chat-count" id="chat-count">0/500</p>
+    </div>
+  </div>
+</aside>
+
+<script>
+  // Video de presentación: al terminar vuelve a mostrar la portada (my_clip.jpg) sin
+  // reproducirse otra vez. load() regresa el video a su estado inicial con el poster;
+  // como no hay autoplay, se queda detenido. Se conserva el idioma de subtítulos elegido.
+  (function () {
+    var video = document.getElementById('intro-video');
+    if (!video) return;
+    video.addEventListener('ended', function () {
+      var chosen = 'off';
+      for (var i = 0; i < video.textTracks.length; i++) {
+        if (video.textTracks[i].mode === 'showing') chosen = video.textTracks[i].language;
+      }
+      video.addEventListener('loadedmetadata', function () {
+        for (var j = 0; j < video.textTracks.length; j++) {
+          video.textTracks[j].mode = video.textTracks[j].language === chosen ? 'showing' : 'disabled';
+        }
+      }, { once: true });
+      video.load();
+    });
+  })();
+</script>
 <script src="../../assets/feedback.js" defer></script>
+<script type="module" src="contact.js"></script>
+<script type="module" src="chat.js"></script>
 </body>
 </html>

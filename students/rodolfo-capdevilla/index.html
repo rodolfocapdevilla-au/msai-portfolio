@@ -11,6 +11,45 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
+<style>
+  /* Contact form (this page only) */
+  .contact-form{display:grid;gap:14px;max-width:560px;margin-top:14px}
+  .contact-form label{display:grid;gap:6px;font-weight:600}
+  .contact-form input,.contact-form textarea{
+    font:inherit;padding:12px;border:1px solid var(--line,#d0d7e2);border-radius:12px;width:100%;box-sizing:border-box
+  }
+  .contact-form textarea{min-height:140px;resize:vertical}
+  .contact-form button{
+    font:inherit;font-weight:700;padding:12px 20px;border:0;border-radius:12px;cursor:pointer;
+    background:var(--blue,#1d4ed8);color:#fff;justify-self:start
+  }
+
+  /* Chat box (this page only) */
+  .chat[hidden]{display:none}
+  .chat{
+    position:fixed;right:16px;bottom:16px;width:320px;max-width:calc(100vw - 32px);z-index:50;
+    display:flex;flex-direction:column;overflow:hidden;font-size:15px;
+    background:#fff;border:1px solid var(--line,#d0d7e2);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.18)
+  }
+  .chat-head{
+    display:flex;justify-content:space-between;align-items:center;padding:10px 14px;
+    background:var(--blue,#1d4ed8);color:#fff;font-weight:700
+  }
+  .chat-head button{font:inherit;font-size:18px;line-height:1;color:#fff;background:transparent;border:0;cursor:pointer}
+  .chat-log{height:220px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .chat-msg{padding:8px 12px;border-radius:12px;max-width:85%;overflow-wrap:anywhere}
+  .chat-me{align-self:flex-end;background:var(--blue,#1d4ed8);color:#fff}
+  .chat-bot{align-self:flex-start;background:#eef2f7}
+  .chat-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line,#d0d7e2)}
+  .chat-form input{
+    flex:1;min-width:0;font:inherit;padding:9px 12px;border:1px solid var(--line,#d0d7e2);border-radius:12px
+  }
+  .chat-form button{
+    font:inherit;font-weight:700;padding:9px 14px;border:0;border-radius:12px;cursor:pointer;
+    background:var(--blue,#1d4ed8);color:#fff
+  }
+  .chat.is-min .chat-log,.chat.is-min .chat-form{display:none}
+</style>
 </head>
 <body>
 
@@ -46,12 +85,15 @@
       <!-- EDIT 1 — and here -->
       <h1>Rodolfo Capdevilla</h1>
 
+      <!-- Shown only when this page is opened on github.io (see the script at the bottom) -->
+      <p class="only-on-github" hidden><a href="https://rodolfo-capdevilla.cloudflare-mario-roldan.workers.dev/">Write to me, or ask my assistant ›</a></p>
+
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">
         I am a scientist with ten years of experience doing research in high energy physics. Studying particle collider data brought me to the worlds of Machine Learning and AI. I now teach AI at Atlantis University; from simple workflows and agents to deep learning.
       </p>
 
-      <!-- ===== EDIT 5 of 5 — four project cards ===== -->
+      <!-- ===== EDIT 5 of 5 — three project cards ===== -->
       <h2 id="projects">Current Projects</h2>
       <div class="cards">
 
@@ -59,12 +101,6 @@
           <img src="../../assets/placeholder.jpg" alt="">
           <h3>Volgo: live translation for events</h3>
           <p>A speaker talks into a phone and the audience follows translated captions and voice in their own languages. I founded it and built the system with AI coding agents. It is live, with 27 languages.</p>
-        </article>
-
-        <article class="card">
-          <img src="../../assets/placeholder.jpg" alt="">
-          <h3>TinkerBee: a voice assistant that sees</h3>
-          <p>An assistant for security and inspection work that guides a person through a task step by step. I built it on a Raspberry Pi 5 with speech recognition, camera vision and Claude. It is a working prototype in daily use.</p>
         </article>
 
         <article class="card">
@@ -104,6 +140,23 @@
         </div>
       </div>
 
+      <!-- Contact form: hidden on github.io by the script at the bottom -->
+      <section class="hide-on-github" id="contact">
+        <h2>Contact</h2>
+        <form class="contact-form" action="/api/contact" method="post">
+          <label>Name
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>Email
+            <input type="email" name="email" autocomplete="email" required>
+          </label>
+          <label>Message
+            <textarea name="message" required></textarea>
+          </label>
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
       <footer>
         MS in Artificial Intelligence · Atlantis University
       </footer>
@@ -112,6 +165,75 @@
   </div>
 </div>
 
+<!-- Chat box: hidden on github.io by the script below. Not connected to any model yet. -->
+<aside class="chat hide-on-github" id="chat" aria-label="Chat with my assistant">
+  <div class="chat-head">
+    <span>Ask my assistant</span>
+    <button type="button" id="chat-toggle" aria-expanded="true" aria-label="Minimise the chat">▾</button>
+  </div>
+  <div class="chat-log" id="chat-log" role="log" aria-live="polite">
+    <div class="chat-msg chat-bot">Hello! Type a message below.</div>
+  </div>
+  <form class="chat-form" id="chat-form" action="/api/chat" method="post">
+    <input type="text" name="message" aria-label="Your message" placeholder="Type a message" maxlength="1000" autocomplete="off" required>
+    <button type="submit">Send</button>
+  </form>
+</aside>
+
+<script>
+  // On github.io: show what has class "only-on-github", hide what has class "hide-on-github".
+  // Put "hide-on-github" on any contact form or chat box, so it only appears on the Cloudflare page.
+  (function () {
+    var h = location.hostname;
+    if (h === "github.io" || h.slice(-10) === ".github.io") {
+      document.querySelectorAll(".only-on-github").forEach(function (el) { el.hidden = false; });
+      document.querySelectorAll(".hide-on-github").forEach(function (el) { el.hidden = true; });
+    }
+  })();
+</script>
+<script>
+  // Chat box: sends each message to /api/chat, the same way the contact form sends to /api/contact.
+  (function () {
+    var box = document.getElementById("chat");
+    if (!box) return;
+    var log = document.getElementById("chat-log");
+    var form = document.getElementById("chat-form");
+    var toggle = document.getElementById("chat-toggle");
+
+    function add(text, who) {
+      var d = document.createElement("div");
+      d.className = "chat-msg chat-" + who;
+      d.textContent = text;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    toggle.addEventListener("click", function () {
+      var minimised = box.classList.toggle("is-min");
+      toggle.textContent = minimised ? "▴" : "▾";
+      toggle.setAttribute("aria-expanded", String(!minimised));
+      toggle.setAttribute("aria-label", minimised ? "Open the chat" : "Minimise the chat");
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = form.elements.message;
+      var text = input.value.trim();
+      if (!text) return;
+      add(text, "me");
+      input.value = "";
+      fetch(form.action, { method: "POST", body: new URLSearchParams({ message: text }) })
+        .then(function (r) {
+          return r.text().then(function (t) {
+            var reply = "";
+            try { reply = JSON.parse(t).reply || ""; } catch (_) {}
+            add(reply || (r.ok ? "(no reply)" : "The assistant is not available right now."), "bot");
+          });
+        })
+        .catch(function () { add("The assistant is not available right now.", "bot"); });
+    });
+  })();
+</script>
 <script src="../../assets/feedback.js" defer></script>
 </body>
 </html>
