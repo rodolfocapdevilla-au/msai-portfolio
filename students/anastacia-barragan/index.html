@@ -20,6 +20,14 @@
   html.on-github [data-hide-on-github] { display: none !important; }
   .write-me { margin: -8px 0 20px; }
 
+  /* intro video at the top: plays only when clicked, kept short so it doesn't take over the page */
+  .intro-video { margin: 0 0 28px; }
+  .intro-video video {
+    display: block; height: 360px; max-height: 60vh; width: auto; max-width: 100%;
+    border-radius: var(--r, 10px); background: #000;
+  }
+  .intro-video figcaption { margin-top: 8px; font-size: 15px; color: var(--ink-soft, #4A4A4A); }
+
   /* contact form */
   .contact-form { max-width: 560px; }
   .contact-form .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
@@ -137,6 +145,13 @@
 
     <!-- ================= MAIN COLUMN ================= -->
     <main>
+      <figure class="intro-video">
+        <video controls preload="none" playsinline poster="talk-clip-poster.jpg" width="720" height="1280">
+          <source src="talk-clip.mp4" type="video/mp4">
+        </video>
+        <figcaption>A 13-second video of me introducing myself, with subtitles.</figcaption>
+      </figure>
+
       <h1>Anastacia Barragan</h1>
 
       <p class="write-me only-on-github"><a href="https://anastacia-barragan.anastacia-barragan.workers.dev">Write to me, or ask my assistant ›</a></p>
