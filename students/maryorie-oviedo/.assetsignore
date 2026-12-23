@@ -1,0 +1,7 @@
+# Nothing goes on my live site unless it is listed here with a "!".
+*
+!index.html
+!photo.jpg
+!resume.pdf
+!my_clip.mp4
+!my_clip-poster.jpg

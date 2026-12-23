@@ -1,0 +1,12 @@
+{
+  "name": "maryorie-oviedo",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "observability": { "enabled": true },
+  // index.html and the knowledge files are bundled into the Worker as text for the chatbot.
+  "rules": [{ "type": "Text", "globs": ["**/*.md", "**/*.html"], "fallthrough": true }],
+  // What may be served is listed in .assetsignore.
+  // The clip goes through the Worker, which sends it in pieces: iPhones need that to play it.
+  "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/my_clip.mp4"] }
+}

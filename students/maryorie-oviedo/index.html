@@ -10,6 +10,29 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../assets/style.css">
+<style>
+[hidden]{display:none!important}
+.live-link{font-weight:600;margin:-12px 0 32px} .clip{margin:0 0 24px} @media (max-width:860px){.cols{display:flex;flex-direction:column;align-items:stretch;gap:0} .cols>main{display:contents} .cols>main>*{order:3} .cols>main>h1{order:0;margin-top:0} .cols>main>.live-link,.cols>main>.quote,.cols>main>.clip{order:1} .cols>aside{order:2;margin-bottom:32px}} /* on a phone: name, one line, clip, then photo */
+.contact{max-width:560px}
+.contact label,.chat label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+.contact input,.contact textarea,.chat textarea{width:100%;border:1px solid #8A94A6;border-radius:8px;padding:10px 12px;font:inherit;color:var(--ink);background:#fff}
+.contact input,.contact textarea{margin-bottom:16px}
+.contact textarea{min-height:140px;resize:vertical}
+.contact .extra{position:absolute;left:-9999px}
+.send{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:12px 22px;font:inherit;font-weight:700;cursor:pointer}
+.send:hover{background:var(--blue-dark)}
+.send:disabled{opacity:.6;cursor:default}
+.status{margin:14px 0 0;color:#B42323;font-weight:600}
+.chat{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:min(360px,calc(100vw - 36px))}
+.chat-panel{width:100%;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 30px rgba(16,24,40,.2);padding:16px;max-height:calc(100vh - 100px);overflow:auto}
+.chat-panel h2{font-size:18px;margin:0 0 10px}
+.chat-log{height:300px;max-height:34vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.chat-log p{flex-shrink:0;margin:0;padding:9px 12px;border-radius:10px;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:90%}
+.chat-log .them{background:#F0F3F8;align-self:flex-start}
+.chat-log .you{background:var(--blue);color:#fff;align-self:flex-end;max-height:120px;overflow-y:auto}
+.chat textarea{min-height:62px;max-height:120px;resize:vertical;margin-bottom:8px;display:block}
+.chat small{display:block;font-size:12px;line-height:1.45;color:var(--ink-soft);margin-top:10px}
+</style>
 </head>
 <body>
 
@@ -17,7 +40,7 @@
   <a class="badge" href="#top">Maryorie Oviedo</a>
   <a class="pill" href="#projects">Projects</a>
   <a class="pill" href="#education">Education &amp; Experience</a>
-  <a class="pill" href="../../">All students</a>
+  <a class="pill" href="https://rodolfocapdevilla-au.github.io/msai-portfolio/">All students</a>
   <span class="spacer"></span>
   <a class="pill" href="https://atlantisuniversity.edu/program/master-of-science-in-artificial-intelligence/" target="_blank" rel="noopener">MS in AI</a>
 </nav>
@@ -35,7 +58,7 @@
       <!-- ===== EDIT 3 of 5 — your four links. Every href must start with https:// ===== -->
       <a class="rail-link" href="https://www.linkedin.com/in/maryorie-oviedo-72b056452">LinkedIn profile</a>
       <a class="rail-link" href="https://github.com/maryorieoviedo">GitHub profile</a>
-      <a class="rail-link" href="https://drive.google.com/file/d/1nhZ3LoKWga0MFVS0CcyyuflWpVDpMsh-/view?usp=sharing">Résumé</a>
+      <a class="rail-link" href="resume.pdf">Résumé</a>
       <a class="rail-link" href="https://www.mokajewelryus.com/">Moka Jewelry</a>
     </aside>
 
@@ -43,38 +66,36 @@
     <main>
       <!-- EDIT 1 — and here -->
       <h1>Maryorie Oviedo</h1>
-
       <!-- ===== EDIT 4 of 5 — one or two true sentences. Not a job title. ===== -->
       <p class="quote">
         I love turning small brands into stories people remember. I built Moka Jewelry from scratch, and now I want to learn how AI can help small businesses grow.
       </p>
+      <figure class="clip"><video src="my_clip.mp4" poster="my_clip-poster.jpg" width="720" height="1062" controls playsinline preload="none" aria-label="Maryorie Oviedo talks about Moka Jewelry, in Spanish, with subtitles" style="display:block;width:auto;height:auto;max-width:100%;max-height:min(460px,65vh);aspect-ratio:720/1062;border-radius:12px;background:#000"></video><figcaption style="margin-top:8px;font-size:.95rem">Behind the scenes of a Moka Jewelry campaign, in my own words (27 seconds, in Spanish with subtitles).</figcaption></figure>
+      <!-- Shown only on the class site, where the form and the chat cannot work -->
+      <p class="live-link" data-show="class-site" hidden><a href="https://maryorie-oviedo.maryorieoviedo1990.workers.dev/">Write to me, or ask my assistant ›</a></p>
 
       <!-- ===== EDIT 5 of 5 — four project cards ===== -->
-      <h2 id="projects">Current Projects</h2>
+      <h2 id="projects">Projects</h2>
       <div class="cards">
 
         <article class="card">
-          <div style="aspect-ratio:4/3;border-radius:8px;margin-bottom:12px;background:#1E6FE0" aria-hidden="true"></div>
           <h3>Moka Jewelry brand</h3>
-          <p>I founded and run my own jewelry brand, from brand identity to social media and online store.</p>
+          <p>Moka Jewelry is a jewelry brand with its own online store at mokajewelryus.com. I founded it and built it from scratch: brand identity, creative direction, social media and e-commerce. The result is a small brand with its own name, its own look and its own store.</p>
         </article>
 
         <article class="card">
-          <div style="aspect-ratio:4/3;border-radius:8px;margin-bottom:12px;background:#E23B3B" aria-hidden="true"></div>
           <h3>Marketing agency</h3>
-          <p>I founded a marketing agency where I lead digital strategy and client acquisition.</p>
+          <p>A marketing agency under my own name, for businesses that want help with their brand and their digital presence. I founded it in 2020, with a focus on digital strategy, brand development and client acquisition. It comes from the same idea as my other projects: turning small brands into stories people remember.</p>
         </article>
 
         <article class="card">
-          <div style="aspect-ratio:4/3;border-radius:8px;margin-bottom:12px;background:#1857B4" aria-hidden="true"></div>
           <h3>Seasonal campaigns at City Mall</h3>
-          <p>I planned seasonal campaigns and promotions that brought more visitors and sales to the mall.</p>
+          <p>City Mall is a shopping center run by Lady Lee Corporation, where I was Marketing Manager from 2014 to 2020. I planned the seasonal campaigns and promotions and managed the relationships with the stores in the mall. Six years of campaigns built to bring more visitors and more sales to the mall and its brands.</p>
         </article>
 
         <article class="card">
-          <div style="aspect-ratio:4/3;border-radius:8px;margin-bottom:12px;background:#4A4A4A" aria-hidden="true"></div>
           <h3>Student admissions at United International College</h3>
-          <p>I coordinate admissions and guide students through enrollment.</p>
+          <p>Admissions and marketing coordination at United International College. It covers reviewing application documents and guiding each student through the admission requirements and enrollment. The goal is for students to reach their first day with their paperwork complete and one person they can ask.</p>
         </article>
 
       </div>
@@ -85,7 +106,7 @@
         <div>
           <h3>Education</h3>
           <ul class="chain">
-            <li>MS in Artificial Intelligence<div class="where">Atlantis University</div></li>
+            <li>MS in Artificial Intelligence<div class="where">Atlantis University · in progress</div></li>
             <li>Master's degree in Business Administration<div class="where">UIC · 2026</div></li>
             <li>Master's degree in Corporate Communication<div class="where">UNITEC · 2014 to 2016</div></li>
             <li>Bachelor's degree in Communication Sciences and Advertising<div class="where">USAP · 2009 to 2013</div></li>
@@ -94,12 +115,32 @@
         <div>
           <h3>Experience</h3>
           <ul class="chain">
-            <li>Admissions and Marketing Coordinator<div class="where">United International College · July 2025 to present</div></li>
-            <li>Business Owner<div class="where">Marketing Agency and Jewelry Brand · October 2020 to present</div></li>
+            <li>Admissions and Marketing Coordinator<div class="where">United International College</div></li>
+            <li>Business Owner<div class="where">Marketing Agency and Jewelry Brand</div></li>
             <li>Marketing Manager at City Mall<div class="where">Lady Lee Corporation · June 2014 to September 2020</div></li>
           </ul>
         </div>
       </div>
+
+      <!-- Shown only on my live address -->
+      <section data-show="live" hidden>
+        <h2 id="contact">Contact</h2>
+        <form class="contact" id="contact-form" novalidate>
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email">
+          <label for="message">Message</label>
+          <textarea id="message" name="message"></textarea>
+          <div class="extra" aria-hidden="true">
+            <label for="leave_blank">Leave this box empty</label>
+            <input id="leave_blank" name="leave_blank" tabindex="-1" autocomplete="off">
+          </div><div class="cf-turnstile" data-sitekey="0x4AAAAAAGb8icVhK9ToSVnX" data-theme="light" style="min-height:65px;margin-bottom:16px"></div>
+          <button class="send" type="submit">Send</button>
+          <p class="status" id="contact-status" role="alert"></p>
+        </form>
+        <p id="contact-thanks" role="status" tabindex="-1" hidden>Thank you. Your message was sent, and I will read it soon.</p>
+      </section>
 
       <footer>
         MS in Artificial Intelligence · Atlantis University
@@ -109,6 +150,145 @@
   </div>
 </div>
 
+<!-- Shown only on my live address -->
+<section id="chat" class="chat" data-show="live" aria-label="Chat with my assistant" hidden>
+  <div class="chat-panel" id="chat-panel" hidden>
+    <h2>Ask about Maryorie</h2>
+    <div class="chat-log" id="chat-log" role="log" tabindex="0" aria-label="Conversation">
+      <p class="them">Hello. I am Maryorie's AI assistant. Ask me about Maryorie's work, studies or projects.</p>
+    </div>
+    <form id="chat-form" novalidate>
+      <label for="question">Your question</label>
+      <textarea id="question" name="question" rows="2"></textarea><div id="chat-check" style="min-height:65px;margin-bottom:8px"></div>
+      <button class="send" type="submit">Ask</button>
+    </form>
+    <small>AI assistant · may be wrong · messages are processed by Google Gemini</small>
+    <small>Google may use what you type to improve its products, so please do not share private information.</small>
+  </div>
+  <button class="send" id="chat-toggle" type="button" aria-expanded="false" aria-controls="chat-panel">Ask my assistant</button>
+</section>
+
+<script>
+(function () {
+  var onClassSite = /(^|\.)github\.io$/.test(location.hostname);
+  document.querySelectorAll('[data-show]').forEach(function (el) {
+    el.hidden = el.dataset.show !== (onClassSite ? 'class-site' : 'live');
+  });
+  if (onClassSite) return;
+
+  var WENT_WRONG = 'Something went wrong. Please try again.';
+  function $(id) { return document.getElementById(id); }
+  function post(path, data) {
+    return fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (r) { return r.json(); })
+      .catch(function () { return { ok: false, message: WENT_WRONG }; });
+  }
+
+  // Contact form. Every rule is checked in worker.js.
+  var form = $('contact-form');
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var button = form.querySelector('button');
+    button.disabled = true;
+    $('contact-status').textContent = '';
+    post('/api/contact', Object.fromEntries(new FormData(form))).then(function (result) {
+      button.disabled = false;
+      if (!result.ok) { $('contact-status').textContent = result.message || WENT_WRONG; if (window.turnstile) turnstile.reset(); return; }
+      form.hidden = true;
+      $('contact-thanks').hidden = false;
+      $('contact-thanks').focus();
+    });
+  });
+
+  // Chat. Replies are added with textContent, so they are never run as HTML.
+  var questions = [];
+  var chatForm = $('chat-form'), box = $('question'), log = $('chat-log');
+  function say(who, words) {
+    var p = document.createElement('p');
+    p.className = who;
+    p.textContent = words;
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+    return p;
+  }
+  function toggle(open) {
+    $('chat-panel').hidden = !open; showChatCheck();
+    $('chat-toggle').setAttribute('aria-expanded', open);
+    $('chat-toggle').textContent = open ? 'Close' : 'Ask my assistant';
+    (open ? box : $('chat-toggle')).focus();
+  }
+  $('chat-toggle').addEventListener('click', function () { toggle($('chat-panel').hidden); });
+  $('chat').addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !$('chat-panel').hidden) toggle(false);
+  });
+  box.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      chatForm.requestSubmit();
+    }
+  });
+  chatForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var button = chatForm.querySelector('button');
+    var question = box.value.trim();
+    if (!question || button.disabled) return;
+    button.disabled = true;
+    box.value = '';
+    say('you', question);
+    var waiting = say('them', 'Thinking…');
+    chatToken().then(function (token) { return post('/api/chat', { questions: questions.concat(question), 'cf-turnstile-response': token }); }).then(function (result) {
+      waiting.textContent = result.message || WENT_WRONG;
+      log.scrollTop = log.scrollHeight;
+      if (result.ok) questions.push(question); else if (!box.value) box.value = question;
+      button.disabled = false;
+      if (chatCheck) turnstile.reset(chatCheck); // each check is good for one question
+    });
+  });
+
+  // The check in the chat box is drawn the first time the box is open.
+  var chatCheck;
+  function showChatCheck() {
+    if (chatCheck || !window.turnstile || $('chat-panel').hidden) return;
+    var area = $('chat-check');
+    chatCheck = turnstile.render(area, {
+      sitekey: document.querySelector('.cf-turnstile').dataset.sitekey,
+      theme: 'light',
+      size: area.clientWidth < 300 ? 'compact' : 'flexible'
+    });
+  }
+  // Gives the result of the check, waiting up to 15 seconds for it.
+  function chatToken() {
+    return new Promise(function (done) {
+      var tries = 0;
+      (function look() {
+        var token = chatCheck && turnstile.getResponse(chatCheck);
+        if (token || ++tries > 60) done(token || ''); else setTimeout(look, 250);
+      })();
+    });
+  }
+
+  // The chat button steps aside while it would cover the controls of my clip.
+  var film = document.querySelector('.clip video');
+  function stepAside() {
+    var c = film.getBoundingClientRect(), b = $('chat-toggle').getBoundingClientRect();
+    var covers = b.top < c.bottom + 8 && b.bottom > c.top && b.left < c.right && b.right > c.left;
+    $('chat-toggle').style.visibility = covers && $('chat-panel').hidden ? 'hidden' : '';
+  }
+  ['scroll', 'resize', 'load'].forEach(function (name) { window.addEventListener(name, stepAside, { passive: true }); });
+  $('chat-toggle').addEventListener('click', stepAside);
+  stepAside();
+
+  // Cloudflare Turnstile, the "are you human?" check on the form and the chat. Only needed on my live address.
+  var check = document.createElement('script');
+  check.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+  check.async = true;
+  check.onload = showChatCheck;
+  document.head.appendChild(check);
+})();
+</script>
 <script src="../../assets/feedback.js" defer></script>
 </body>
 </html>
