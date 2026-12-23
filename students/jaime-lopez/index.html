@@ -42,26 +42,41 @@
   <a class="pill" href="#projects">Projects</a>
   <a class="pill" href="#education">Education &amp; Experience</a>
   <a class="pill" href="#contact">Contact</a>
-  <a class="pill" href="../../">All students</a>
+  <a class="pill" href="https://rodolfocapdevilla-au.github.io/msai-portfolio/" target="_blank" rel="noopener">All students</a>
   <span class="spacer"></span>
   <a class="pill" href="https://atlantisuniversity.edu/program/master-of-science-in-artificial-intelligence/" target="_blank" rel="noopener">MS in AI</a>
 </nav>
 
 <div class="wrap" id="top">
-  <!-- ===== Short video. It only plays when the visitor presses play ===== -->
+  <!-- ===== Short video, optional. It stays folded until the visitor opens it ===== -->
   <!-- Subtitles are separate files (English is the default). The visitor picks them in the player's menu -->
-  <style>.clip video::cue{font-size:13px;line-height:1.3}</style>
-  <figure class="clip" style="margin:0 0 28px;text-align:center">
+  <style>
+    .clip video::cue{font-size:13px;line-height:1.3}
+    .clip-box{margin:0 0 24px;text-align:center}
+    .clip-box summary{display:inline-block;list-style:none;cursor:pointer;padding:9px 18px;border:1px solid #E4E8EF;border-radius:999px;font-weight:600;font-size:14px;color:var(--blue)}
+    .clip-box summary::-webkit-details-marker{display:none}
+    .clip-box[open] summary{margin-bottom:14px}
+  </style>
+  <details class="clip-box">
+  <summary>▶ Optional: watch a 24-second video</summary>
+  <figure class="clip" style="margin:0;text-align:center">
     <video controls playsinline preload="none" poster="my_clip-poster.jpg" width="404" height="720"
            aria-label="24-second clip from a talk about trading, spoken in Spanish, with English and Spanish subtitles"
            style="display:inline-block;width:auto;height:360px;max-width:100%;border-radius:12px;background:#000">
       <source src="my_clip.mp4" type="video/mp4">
       <track kind="subtitles" src="my_clip.en.vtt" srclang="en" label="English" default>
       <track kind="subtitles" src="my_clip.es.vtt" srclang="es" label="Español">
-      Your browser cannot play this video. <a href="my_clip.mp4">Download the clip</a>.
+      Your browser cannot play this video. <a href="my_clip.mp4" target="_blank" rel="noopener">Download the clip</a>.
     </video>
     <figcaption style="margin-top:8px;font-size:14px;color:#5b6577">A 24-second clip from a talk about trading, in Spanish, that I cut and subtitled with AI tools.<br>Subtitles in English or Spanish: choose in the video player's menu.</figcaption>
   </figure>
+  </details>
+  <script>
+    // Folding the video away also pauses it.
+    document.querySelector(".clip-box").addEventListener("toggle", function () {
+      if (!this.open) this.querySelector("video").pause();
+    });
+  </script>
 
   <div class="cols">
 
@@ -73,9 +88,9 @@
       </div>
 
       <!-- ===== EDIT 3 of 5 — your four links. Every href must start with https:// ===== -->
-      <a class="rail-link" href="https://www.linkedin.com/in/jaime-lopezf">LinkedIn profile</a>
-      <a class="rail-link" href="https://github.com/mikecrv2019-bit">GitHub profile</a>
-      <a class="rail-link" href="resume.pdf">Résumé</a>
+      <a class="rail-link" href="https://www.linkedin.com/in/jaime-lopezf" target="_blank" rel="noopener">LinkedIn profile</a>
+      <a class="rail-link" href="https://github.com/mikecrv2019-bit" target="_blank" rel="noopener">GitHub profile</a>
+      <a class="rail-link" href="resume.pdf" target="_blank" rel="noopener">Résumé</a>
     </aside>
 
     <!-- ================= MAIN COLUMN ================= -->
@@ -84,7 +99,7 @@
       <h1>Jaime Lopez</h1>
 
       <!-- Only on the class site (GitHub Pages). Hidden on my own Cloudflare address. -->
-      <p class="class-only" hidden style="margin:6px 0 14px;font-weight:600"><a href="https://modulo-5.mikecrv2019.workers.dev/#contact">Write to me ›</a></p>
+      <p class="class-only" hidden style="margin:6px 0 14px;font-weight:600"><a href="https://modulo-5.mikecrv2019.workers.dev/#contact" target="_blank" rel="noopener">Write to me ›</a></p>
       <script>
         // Shows the link above only when the page is opened on the class site.
         if (/\.github\.io$/.test(location.hostname)) document.querySelector(".class-only").hidden = false;
@@ -233,7 +248,7 @@
 <style>
   .chat{position:fixed;right:18px;bottom:18px;z-index:9000;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
   .chat[hidden],.chat-panel[hidden]{display:none}
-  /* On the class site the red Feedback button already sits in this corner, so the chat goes above it */
+  /* The red Feedback button sits in this corner, so the chat goes above it */
   .chat.raised{bottom:76px}
   .chat button{font:inherit;font-weight:600;font-size:14px;cursor:pointer;border:0;color:#fff;background:var(--blue)}
   .chat button:hover{background:var(--blue-dark)}
@@ -340,11 +355,12 @@
         .then(function () { button.disabled = full; });
     });
 
-    if (/\.github\.io$/.test(location.hostname)) box.classList.add("raised");
+    box.classList.add("raised");
     box.hidden = false;
   })();
 </script>
 
 <script src="../../assets/feedback.js" defer></script>
+<script src="feedback-language.js" defer></script>
 </body>
 </html>

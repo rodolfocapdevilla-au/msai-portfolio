@@ -12,6 +12,8 @@ import VOICE from "../knowledge/voice.md";
 // The class site's shared files, which my page links as ../../assets/...
 const CLASS_ASSETS = "https://rodolfocapdevilla-au.github.io/msai-portfolio/assets/";
 const SHARED_FILES = ["style.css", "feedback.js"];
+// My page's name on the class site, so the Feedback button knows whose page this is.
+const MY_SLUG = "jaime-lopez";
 
 // ---- Contact form rules ----
 // Longest text allowed in each box (counted in characters, after removing spaces at the ends).
@@ -110,6 +112,7 @@ export default {
     const match = url.pathname.match(/^\/assets\/([^/]+)$/);
     if (match && SHARED_FILES.includes(match[1]) && (request.method === "GET" || request.method === "HEAD")) {
       const upstream = await fetch(CLASS_ASSETS + match[1]);
+      if (match[1] === "feedback.js" && upstream.ok) return myFeedbackScript(upstream);
       return new Response(upstream.body, {
         status: upstream.status,
         headers: upstream.headers,
@@ -120,6 +123,17 @@ export default {
     return new Response("Not found", { status: 404 });
   },
 };
+
+// The class Feedback button only appears on addresses like /students/<name>. Here my page is
+// at the top of the site, so my copy of the script is told that this page is mine.
+// The class file itself is not changed.
+async function myFeedbackScript(upstream) {
+  const code = await upstream.text();
+  const headers = new Headers(upstream.headers);
+  // These described the original file, not the one I send.
+  for (const name of ["content-length", "content-encoding", "etag"]) headers.delete(name);
+  return new Response(code.replace(/var SLUG = [^;]*;/, `var SLUG = "${MY_SLUG}";`), { headers });
+}
 
 // Receives one chat message, checks it, counts it, asks Gemini, and returns the answer.
 // No email, and my Worker does not save the message: only how many each conversation has used.
