@@ -7,7 +7,13 @@
   // My page and its pictures are served straight from this folder.
   // Files listed in .assetsignore are kept off the internet.
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    // Lets src/index.js read my files (it uses this for my clip).
+    "binding": "ASSETS",
+    // My clip goes through src/index.js first, so it can answer "range requests"
+    // (send just the part of the video asked for, status 206). iPhone Safari needs
+    // that to play a video; the plain file server always sent the whole file.
+    "run_worker_first": ["/my-clip.mp4"]
   },
   // Lets src/index.js read my knowledge/*.md files as text. They are packed inside
   // the Worker's code when I deploy, so they never become public pages.
