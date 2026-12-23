@@ -87,6 +87,11 @@
   .chat-form input:disabled,.chat-form button:disabled{opacity:.6}
   .chat-msg{font-family:inherit}  /* replies are plain text, never shown as code */
   .chat-note{margin:0;padding:0 12px 10px;background:#fff;font-size:12px;line-height:1.4;color:var(--ink-soft);text-align:center}
+  /* video-clipper: the clip at the top of the page. Plays only when clicked. */
+  .clip-top{max-width:320px;margin:18px auto 4px;padding:0 16px}
+  .clip-top video{width:100%;height:auto;display:block;border-radius:14px;background:#000;
+    box-shadow:0 4px 18px rgba(0,0,0,.12)}
+  .clip-top p{margin:8px 0 0;font-size:13px;line-height:1.4;color:#555;text-align:center}
 </style>
 </head>
 <body>
@@ -99,6 +104,12 @@
   <span class="spacer"></span>
   <a class="pill" href="https://atlantisuniversity.edu/program/master-of-science-in-artificial-intelligence/" target="_blank" rel="noopener">MS in AI</a>
 </nav>
+
+<!-- video-clipper: 30-second clip. Plays only when clicked. -->
+<section class="clip-top" aria-label="Video clip">
+  <video src="clip.mp4" poster="clip-poster.jpg" controls playsinline preload="none" width="720" height="1280"></video>
+  <p>A 30-second clip from my MAI 500 class, shared with the professor's permission. Silences, crop and subtitles made with my own video-clipper skill.</p>
+</section>
 
 <div class="wrap" id="top">
   <div class="cols">
